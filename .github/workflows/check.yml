@@ -1,0 +1,48 @@
+# Checks that the list fits the files, and that themes work. Nothing in a plugin
+# or a theme runs here, and there are no secrets to take: the list is signed
+# elsewhere.
+name: Check the list
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    # It reads Flawtrail's own repository, which it can't while either of them is private.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: catalogue
+          fetch-depth: 0
+          persist-credentials: false
+      # A commit you have looked at. Raise it when the format of plugins or themes changes.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: flawtrail/flawtrail
+          ref: 2366aedeca6679bdce1fa5e4d127530cd69b7a89
+          path: flawtrail
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile --ignore-scripts --filter "@flawtrail/renderer..."
+        working-directory: flawtrail
+      - name: Compare the list with its files and with the list before
+        working-directory: catalogue
+        run: |
+          before=()
+          if git show "$BASE:catalog.json" > "$RUNNER_TEMP/before.json" 2>/dev/null; then before=(--before "$RUNNER_TEMP/before.json"); fi
+          node ../flawtrail/packages/plugin-kit/src/cli.ts catalog verify catalog.json "${before[@]}"
+      - name: Draw every theme, and say what is in it
+        working-directory: flawtrail
+        run: |
+          shopt -s nullglob
+          themes=("$GITHUB_WORKSPACE"/catalogue/themes/*.report-theme.json)
+          if (( ${#themes[@]} )); then pnpm theme:check "${themes[@]}"; fi
