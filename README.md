@@ -19,6 +19,7 @@ nobody has shared one yet, so `plugins/` and `themes/` are empty.
 | [Microsoft Teams](https://github.com/flawtrail/flawtrail/tree/main/plugins/teams) | The same in a Teams channel |
 | [HackerOne](https://github.com/flawtrail/flawtrail/tree/main/plugins/hackerone) | Brings accepted bug bounty reports, and shows where they stand |
 | [Bugcrowd](https://github.com/flawtrail/flawtrail/tree/main/plugins/bugcrowd) | The same for submissions on Bugcrowd |
+| [Bug bounty](https://github.com/flawtrail/flawtrail/tree/main/plugins/bounty) | For hunters: your reports to HackerOne and Bugcrowd in one place, whose turn it is and what each paid |
 | [CVE lookup](https://github.com/flawtrail/flawtrail/tree/main/plugins/cve-lookup) | Severity, likelihood of attacks and known attacks for the CVEs in a finding |
 | [More scanners](https://github.com/flawtrail/flawtrail/tree/main/plugins/scanners) | Imports Nmap, testssl.sh and OpenVAS / Greenbone |
 | [BloodHound](https://github.com/flawtrail/flawtrail/tree/main/plugins/bloodhound) | Turns BloodHound data into findings and attack paths |

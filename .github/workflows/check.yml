@@ -10,8 +10,6 @@ permissions:
   contents: read
 jobs:
   check:
-    # It reads Flawtrail's own repository, which it can't while either of them is private.
-    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -26,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: flawtrail/flawtrail
-          ref: 2366aedeca6679bdce1fa5e4d127530cd69b7a89
+          ref: 16bcf432e0c28d0ca7929a2fe45b45576bcf34ce # v0.1.0-beta.7
           path: flawtrail
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
