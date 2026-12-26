@@ -1,9 +1,38 @@
 {
-  "format": "flawtrail-catalog/1",
-  "name": "Flawtrail",
-  "sequence": 1,
-  "issued": "2026-12-25T07:27:35.000Z",
-  "expires": "2026-12-26T07:27:35.000Z",
-  "plugins": [],
-  "themes": []
+ "format": "flawtrail-catalog/1",
+ "name": "Flawtrail",
+ "sequence": 2,
+ "issued": "2026-12-26T18:41:56.369Z",
+ "expires": "2027-03-26T18:41:56.369Z",
+ "plugins": [
+  {
+   "id": "loose-ends",
+   "name": "Loose ends",
+   "description": "Finds empty sections and notes to yourself, such as TODO, before somebody else reads the finding.",
+   "publisher": "Flawtrail",
+   "icon": "list-checks",
+   "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#0e7490\"/><path d=\"M8 44h13c13 0 21-9 21-17a9 9 0 0 0-18 0c0 10 9 17 19 17\" fill=\"none\" stroke=\"#ecfeff\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><path d=\"M50 40l7-5M51 44h8M50 48l6 5\" stroke=\"#fcd34d\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>\n",
+   "category": "tools",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/plugins/tree/main/examples/loose-ends",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "c750c2c6045ae0156337dada94708e88988d1b3e0ebbabec363d56cb1d994517",
+     "size": 84943,
+     "file": "plugins/loose-ends-1.0.0.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-26T18:41:56.368Z",
+     "notes": "First version",
+     "permissions": [
+      "read:findings",
+      "read:drafts"
+     ],
+     "hosts": [],
+     "api": 1
+    }
+   ]
+  }
+ ],
+ "themes": []
 }

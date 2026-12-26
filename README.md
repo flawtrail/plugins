@@ -7,8 +7,8 @@ list. Flawtrail uses a file only when both fit.
 
 **Looking for the official plugins? They aren't here, because you have them already:** they
 come with every Flawtrail, and are installed from **Settings → Plugins → Browse** without
-this list or the internet. This repository is for everybody else's plugins and themes, and
-nobody has shared one yet, so `plugins/` and `themes/` are empty.
+this list or the internet. This repository is for everybody else's plugins and themes.
+Nobody has shared one yet, so there is only [an example](examples) to start your own from.
 
 | Official plugin | What it does |
 |---|---|
@@ -28,7 +28,8 @@ nobody has shared one yet, so `plugins/` and `themes/` are empty.
 | [Toolbox](https://github.com/flawtrail/flawtrail/tree/main/plugins/toolbox) | Names hashes, decodes text, reads JWTs, all in the browser |
 | [Example](https://github.com/flawtrail/flawtrail/tree/main/plugins/example) | Every way to extend Flawtrail, once. A place to start your own from |
 
-**This list isn't open yet.** It has no signature, so no Flawtrail reads it. Once it is
+**This list isn't open yet.** It has no signature, so no Flawtrail reads it. Until then, you
+can download a file from [`plugins/`](plugins) and install it from there. Once the list is
 signed, whoever runs a Flawtrail turns it on with two settings:
 
 ```sh
@@ -61,7 +62,8 @@ client's, in the pages Flawtrail shows you before it saves the file.
 ## Share a plugin
 
 [How to write one](https://github.com/flawtrail/flawtrail/blob/main/docs/PLUGIN-DEVELOPMENT.md)
-is in Flawtrail's own guides.
+is in Flawtrail's own guides, and [`examples/`](examples) has a small one to copy, with its
+tests. Your source stays in a repository of your own.
 
 1. Build the file with `flawtrail-plugin build --out plugins`.
 2. List it: `flawtrail-plugin catalog add catalog.json plugins/<file> --trust unreviewed --notes "What changed"`.

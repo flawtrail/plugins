@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: flawtrail/flawtrail
-          ref: 16bcf432e0c28d0ca7929a2fe45b45576bcf34ce # v0.1.0-beta.7
+          ref: e49000743f95c21db1dfc1f3127bce3781636959 # v0.1.0-beta.8
           path: flawtrail
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -38,6 +38,11 @@ jobs:
           before=()
           if git show "$BASE:catalog.json" > "$RUNNER_TEMP/before.json" 2>/dev/null; then before=(--before "$RUNNER_TEMP/before.json"); fi
           node ../flawtrail/packages/plugin-kit/src/cli.ts catalog verify catalog.json "${before[@]}"
+      - name: Build the examples again, and compare them with their files
+        working-directory: flawtrail
+        run: |
+          for folder in "$GITHUB_WORKSPACE"/catalogue/examples/*/; do node packages/plugin-kit/src/cli.ts build "$folder" --out "$RUNNER_TEMP/built"; done
+          for file in "$RUNNER_TEMP"/built/*; do cmp "$file" "$GITHUB_WORKSPACE/catalogue/plugins/${file##*/}"; done
       - name: Draw every theme, and say what is in it
         working-directory: flawtrail
         run: |

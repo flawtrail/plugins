@@ -1,0 +1,24 @@
+{
+  "id": "loose-ends",
+  "name": "Loose ends",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "Finds empty sections and notes to yourself, such as TODO, before somebody else reads the finding.",
+  "publisher": "Flawtrail",
+  "license": "MIT",
+  "source": "https://github.com/flawtrail/plugins/tree/main/examples/loose-ends",
+  "icon": "list-checks",
+  "category": "tools",
+  "permissions": ["read:findings", "read:drafts"],
+  "settings": [
+    {
+      "key": "words",
+      "label": "Words that shouldn't be left in a finding",
+      "type": "text",
+      "default": "TODO, TBD, FIXME, XXX, Lorem ipsum",
+      "help": "With a comma between them. Capitals count, so “TODO” leaves the address /todo alone."
+    }
+  ],
+  "panels": [{ "id": "looseEnds", "title": "Loose ends", "place": "finding" }],
+  "checks": [{ "id": "looseEnds", "label": "Empty sections and leftover notes", "at": "qa" }]
+}
