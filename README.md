@@ -5,9 +5,27 @@ What people running Flawtrail can add from **Settings → Plugins → Browse** a
 SHA-256 of each file, and `catalog.json.sig` is the keeper's signature on that
 list. Flawtrail uses a file only when both fit.
 
-The official plugins aren't here: they come with Flawtrail, and their source is in
-[flawtrail/flawtrail](https://github.com/flawtrail/flawtrail/tree/main/plugins). This is
-the place for everybody else's.
+**Looking for the official plugins? They aren't here, because you have them already:** they
+come with every Flawtrail, and are installed from **Settings → Plugins → Browse** without
+this list or the internet. This repository is for everybody else's plugins and themes, and
+nobody has shared one yet, so `plugins/` and `themes/` are empty.
+
+| Official plugin | What it does |
+|---|---|
+| [Jira](https://github.com/flawtrail/flawtrail/tree/main/plugins/jira) | Creates tickets for released findings and keeps the two in step |
+| [GitHub Issues](https://github.com/flawtrail/flawtrail/tree/main/plugins/github-issues) | The same with GitHub issues |
+| [GitHub](https://github.com/flawtrail/flawtrail/tree/main/plugins/github) | Links findings to source code and to the pull request that fixes them |
+| [Slack](https://github.com/flawtrail/flawtrail/tree/main/plugins/slack) | Posts releases, retests and deadlines in a channel |
+| [Microsoft Teams](https://github.com/flawtrail/flawtrail/tree/main/plugins/teams) | The same in a Teams channel |
+| [HackerOne](https://github.com/flawtrail/flawtrail/tree/main/plugins/hackerone) | Brings accepted bug bounty reports, and shows where they stand |
+| [Bugcrowd](https://github.com/flawtrail/flawtrail/tree/main/plugins/bugcrowd) | The same for submissions on Bugcrowd |
+| [CVE lookup](https://github.com/flawtrail/flawtrail/tree/main/plugins/cve-lookup) | Severity, likelihood of attacks and known attacks for the CVEs in a finding |
+| [More scanners](https://github.com/flawtrail/flawtrail/tree/main/plugins/scanners) | Imports Nmap, testssl.sh and OpenVAS / Greenbone |
+| [BloodHound](https://github.com/flawtrail/flawtrail/tree/main/plugins/bloodhound) | Turns BloodHound data into findings and attack paths |
+| [Planning](https://github.com/flawtrail/flawtrail/tree/main/plugins/planner) | Who tests what and when, with a warning when somebody is booked twice or away |
+| [Markdown export](https://github.com/flawtrail/flawtrail/tree/main/plugins/markdown-export) | Downloads an engagement as Markdown files |
+| [Toolbox](https://github.com/flawtrail/flawtrail/tree/main/plugins/toolbox) | Names hashes, decodes text, reads JWTs, all in the browser |
+| [Example](https://github.com/flawtrail/flawtrail/tree/main/plugins/example) | Every way to extend Flawtrail, once. A place to start your own from |
 
 **This list isn't open yet.** It has no signature, so no Flawtrail reads it. Once it is
 signed, whoever runs a Flawtrail turns it on with two settings:
