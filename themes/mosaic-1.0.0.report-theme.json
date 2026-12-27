@@ -1,0 +1,303 @@
+{
+ "format": "report-theme/1",
+ "id": "mosaic",
+ "name": "Mosaic",
+ "version": "1.0.0",
+ "description": "Your name in squares, and after it a dot for each finding, as large as it is serious. A ring is one that is fixed.",
+ "publisher": "Flawtrail",
+ "license": "MIT",
+ "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/mosaic",
+ "minFlawtrail": "0.1.0-beta.12",
+ "demo": [
+  "identity.companyName"
+ ],
+ "tokens": {
+  "code": {
+   "format": "flawtrail-theme-code@1",
+   "settings": {
+    "groups": [
+     {
+      "description": "The name is written in squares on the cover, and stands at the foot of every page.",
+      "fields": [
+       {
+        "token": "identity.companyName"
+       },
+       {
+        "help": "Empty: the whole name. A short one gives larger squares.",
+        "key": "word",
+        "label": "Another name in the squares",
+        "type": "text"
+       },
+       {
+        "default": true,
+        "help": "It is broken in two when there is room, and the squares are larger.",
+        "key": "halves",
+        "label": "Two rows for a long word",
+        "type": "boolean"
+       },
+       {
+        "default": "IBM Plex Sans",
+        "key": "letterFont",
+        "label": "Typeface in the squares",
+        "type": "font"
+       },
+       {
+        "label": "Logo on the cover",
+        "token": "identity.logoInverse"
+       },
+       {
+        "token": "identity.logoHeight"
+       }
+      ],
+      "icon": "stamp",
+      "section": "Brand",
+      "title": "Identity"
+     },
+     {
+      "description": "The dark squares, links and lighter shades follow from the colour of the dots.",
+      "fields": [
+       {
+        "label": "Dots",
+        "token": "colors.primary"
+       },
+       {
+        "default": "brand",
+        "help": "The colours of each severity are under Severity.",
+        "key": "colouring",
+        "label": "Colour the dots by",
+        "options": [
+         {
+          "label": "Your colour",
+          "value": "brand"
+         },
+         {
+          "label": "Severity",
+          "value": "severity"
+         }
+        ],
+        "type": "select"
+       },
+       {
+        "token": "colors.heading"
+       },
+       {
+        "token": "colors.text"
+       },
+       {
+        "label": "Paper",
+        "token": "colors.background"
+       }
+      ],
+      "section": "Brand",
+      "title": "Colours"
+     },
+     {
+      "fields": [
+       {
+        "default": 40,
+        "help": "Long titles are set smaller automatically.",
+        "key": "titleSize",
+        "label": "Title size",
+        "max": 56,
+        "min": 22,
+        "type": "number",
+        "unit": "pt"
+       },
+       {
+        "default": true,
+        "help": "Turn it off when the cover may be seen by people who shouldn't know the result. It has only the name then.",
+        "key": "coverFindings",
+        "label": "A dot for each finding",
+        "type": "boolean"
+       },
+       {
+        "token": "cover.showDate"
+       },
+       {
+        "token": "cover.showVersion"
+       },
+       {
+        "token": "cover.showCustomer"
+       },
+       {
+        "token": "cover.showAuthor"
+       },
+       {
+        "token": "cover.showReference"
+       },
+       {
+        "token": "cover.showLabel"
+       }
+      ],
+      "icon": "book-open",
+      "title": "Cover"
+     },
+     {
+      "fields": [
+       {
+        "default": true,
+        "help": "One page that shows which finding each dot is.",
+        "key": "overview",
+        "label": "Every finding after the cover",
+        "type": "boolean"
+       },
+       {
+        "default": true,
+        "key": "contents",
+        "label": "Table of contents",
+        "type": "boolean"
+       },
+       {
+        "token": "page.h1NewPage"
+       }
+      ],
+      "icon": "panel-top",
+      "title": "Pages"
+     },
+     {
+      "description": "Who to ask, in squares as on the cover.",
+      "fields": [
+       {
+        "default": true,
+        "key": "back",
+        "label": "Add a last page",
+        "type": "boolean"
+       },
+       {
+        "help": "Empty: “Questions about this report?”, in the report's language.",
+        "key": "backTitle",
+        "label": "Heading",
+        "type": "text"
+       },
+       {
+        "help": "Empty: that the people below can explain a finding or test again.",
+        "key": "backText",
+        "label": "Text",
+        "type": "textarea"
+       },
+       {
+        "key": "backEmail",
+        "label": "Email address",
+        "type": "text"
+       }
+      ],
+      "icon": "mail",
+      "title": "Last page"
+     },
+     {
+      "builtin": "severity"
+     },
+     {
+      "builtin": "type"
+     },
+     {
+      "builtin": "page"
+     },
+     {
+      "builtin": "tables"
+     },
+     {
+      "builtin": "watermark"
+     },
+     {
+      "builtin": "labels"
+     }
+    ]
+   },
+   "styles": ".sk-page, .sk-prose {\n  --mo: {{ mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84) }};\n  --mo-dot: {{ readable(onColor(tokens.colors.primary) === '#ffffff' ? mix(tokens.colors.primary, '#ffffff', 0.32) : tokens.colors.primary, mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84)) }};\n  --mo-lines: {{ mix(mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84), '#ffffff', 0.16) }};\n  --mo-text: {{ readable(tokens.colors.primary, tokens.colors.background) }};\n  --mo-tint: {{ mix(tokens.colors.primary, tokens.colors.background, 0.94) }};\n  --mo-line: 0.5pt solid {{ mix(mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84), tokens.colors.background, 0.72) }};\n  --d-link: var(--mo-text);\n}\n\n/* Cover */\n.mo-cover, .mo-back { display: flex; flex-direction: column; background: var(--mo); color: #ffffff; font-family: var(--d-font-body); }\n.mo-mosaic { display: block; flex: none; width: 100%; height: auto; }\n.mo-cover-text { display: flex; flex: 1; flex-direction: column; box-sizing: border-box; padding: 10mm 8mm 5mm; }\n.mo-cover-text h1 { margin: 0; font-family: var(--d-font-heading); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: break-word; }\n.mo-cover-sub { margin: 3mm 0 0; font-size: 15pt; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }\n.mo-cover-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 10mm; margin-top: auto; padding-top: 6mm; }\n.mo-cover-foot p { margin: 0; font-size: 8.5pt; line-height: 1.4; }\n.mo-logo { display: block; height: var(--d-logo-h); max-width: 70mm; object-fit: contain; object-position: left bottom; }\n.mo-cover-rows { display: flex; flex: none; box-sizing: border-box; min-height: 23mm; margin: 0; border-top: 0.5pt solid var(--mo-lines); font-size: 8.5pt; line-height: 1.35; }\n.mo-cover-rows > div { flex: 1 1 auto; max-width: 25%; padding: 4mm 3mm 5mm 4mm; }\n.mo-cover-rows > div:first-child { padding-left: 8mm; }\n.mo-cover-rows > div + div { border-left: 0.5pt solid var(--mo-lines); }\n.mo-cover-rows dd { margin: 0; font-weight: 650; }\n\n.mo-cover .sk-watermark span, .mo-back .sk-watermark span { color: #ffffff; }\n\n/* Every finding, a square each */\n.mo-overview { display: flex; flex-direction: column; font-family: var(--d-font-body); color: var(--d-text); }\n.mo-overview h1, .sk-toc-title { margin: 0; font-family: var(--d-font-heading); font-size: 32pt; font-weight: 700; line-height: 1.04; letter-spacing: -0.036em; color: var(--d-heading); }\n.mo-lead { margin: 2.5mm 0 8mm; font-size: 12pt; line-height: 1.4; color: var(--d-heading); }\n.mo-overview table { width: 100%; border-collapse: collapse; table-layout: fixed; }\n.mo-overview :is(th, td) { box-sizing: border-box; padding: 0; border: var(--mo-line); }\n.mo-overview th { padding: 2mm; font-weight: 400; text-align: left; vertical-align: bottom; color: var(--d-heading); }\n.mo-overview th strong { display: block; font-family: var(--d-font-heading); font-size: 19pt; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }\n.mo-overview th span { font-size: 9pt; line-height: 1.3; }\n.mo-overview [data-small=\"true\"] th { padding: 1mm 1.5mm; }\n.mo-overview [data-small=\"true\"] th strong { font-size: 11pt; }\n.mo-overview [data-small=\"true\"] th span { font-size: 7.5pt; }\n.mo-overview td { position: relative; }\n.mo-tile { display: block; }\n.mo-overview .mo-tile { position: absolute; inset: 0; width: 100%; height: 100%; }\n.mo-overview td a { position: absolute; bottom: 0.7mm; left: 1mm; font-size: 6.5pt; font-weight: 500; line-height: 1.2; color: #ffffff; text-decoration: none; }\n.mo-overview td a[data-fixed=\"true\"] { color: var(--mo); }\n.mo-about { display: flex; justify-content: space-between; gap: 8mm; margin: auto 0 0; font-size: 8.5pt; line-height: 1.45; }\n.mo-about dt { color: var(--d-muted); }\n.mo-about dd { margin: 0; font-weight: 600; color: var(--d-heading); text-wrap: balance; }\n\n/* Contents */\n.sk-toc-title { margin-bottom: 9mm; }\n.sk-toc-list { border-bottom: var(--mo-line); }\n.sk-toc-entry[data-level] { margin: 0; padding: 0; }\n.sk-toc-entry[data-level] a { align-items: stretch; gap: 0; padding: 0; }\n.sk-toc-num { display: grid; flex: none; place-content: center; box-sizing: border-box; width: 11mm; min-width: 0; }\n.sk-toc-text { flex: 1; padding: 1.1mm 4mm; }\n.sk-toc-page { display: grid; flex: none; place-content: center; box-sizing: border-box; width: 11mm; min-width: 0; font-variant-numeric: normal; }\n.sk-toc-entry[data-level=\"1\"] { border-top: var(--mo-line); }\n.sk-toc-entry[data-level=\"1\"] a { min-height: 11mm; font-size: 13pt; font-weight: 650; line-height: 1.25; letter-spacing: -0.018em; color: var(--d-heading); }\n.sk-toc-entry[data-level=\"1\"] .sk-toc-num { background: var(--mo); color: #ffffff; font-weight: 650; }\n.sk-toc-entry[data-level=\"1\"] .sk-toc-text { align-self: center; }\n.sk-toc-entry[data-level=\"1\"] .sk-toc-page { font-weight: 650; }\n.sk-toc-entry[data-level=\"2\"], .sk-toc-entry[data-level=\"3\"] { font-size: 9.5pt; line-height: 1.4; }\n\n/* A main section has its number in a square. */\n.sk-prose > h1 { position: relative; min-height: 15mm; box-sizing: border-box; padding: 2.6mm 5mm 3mm; border: var(--mo-line); line-height: 1.08; }\n.sk-prose > h1:has(> .sk-hnum) { padding-left: 20mm; }\n.sk-prose > h1 > .sk-hnum { position: absolute; inset: -0.25pt auto -0.25pt -0.25pt; display: grid; place-content: center; width: 15mm; min-width: 0; margin: 0; background: var(--mo); color: #ffffff; }\n.sk-prose > h2 { line-height: 1.18; }\n.sk-prose > h2 > .sk-hnum { display: none; }\n.sk-prose > .sk-cmp { margin-bottom: 6mm; }\n.sk-prose > p + .sk-cmp { margin-top: 6mm; }\n.sk-c-ref { font-variant-numeric: proportional-nums; }\n.sk-prose .sk-callout:not([data-tone=\"success\"], [data-tone=\"warning\"], [data-tone=\"danger\"]) { background: var(--mo-tint); }\n.sk-prose .sk-callout:not([data-tone=\"success\"], [data-tone=\"warning\"], [data-tone=\"danger\"]) > p:first-child > strong:first-child { color: var(--d-heading); }\n.sk-prose pre { background: none; border: var(--mo-line); }\n.sk-prose code { background: var(--mo-tint); border-color: transparent; }\n.sk-prose pre code { background: none; }\n\n/* How serious something is: a small tile and the word for it */\n.sk-prose td:has(> .sk-sev), .sk-prose .sk-c-findings th:nth-child(3), .sk-prose .sk-c-scale th:first-child { padding-inline: 1.5mm; }\n.sk-prose td > .sk-sev { font-size: 8pt; }\n/* In whole pixels, or the smallest dots would lose their shape. */\n.sk-sev { position: relative; padding: 0 0 0 18px; background: none; color: var(--d-heading); font-size: 1em; font-weight: 500; }\n.sk-sev::before, .sk-sev::after { content: \"\"; position: absolute; top: 50%; }\n.sk-sev::before { left: 0; width: 14px; height: 14px; margin-top: -7px; background: var(--mo); }\n.sk-sev::after { border-radius: 50%; background: var(--mo-dot); }\n{{#each [[\"critical\", 6], [\"high\", 5], [\"medium\", 3], [\"low\", 2], [\"info\", 1]] as level}}\n.sk-sev[data-sev=\"{{ level[0] }}\"]::after { left: {{ 7 - level[1] }}px; width: {{ level[1] * 2 }}px; height: {{ level[1] * 2 }}px; margin-top: -{{ level[1] }}px; {{#if s.colouring === \"severity\"}} background: {{ (s.colouring === 'severity' ? readable(tokens.severity[level[0]], mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84)) : readable(onColor(tokens.colors.primary) === '#ffffff' ? mix(tokens.colors.primary, '#ffffff', 0.32) : tokens.colors.primary, mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84))) }}; {{/if}} }\n{{/each}}\n.sk-c-sevsum-figs { gap: 0; border: var(--mo-line); }\n.sk-c-sevsum-fig[data-sev], .sk-c-sevsum-total { padding: 2.4mm 3mm 2.2mm; border: 0; }\n.sk-c-sevsum-fig + .sk-c-sevsum-fig, .sk-c-sevsum-total { border-left: var(--mo-line); }\n.sk-c-sevsum-n { font-weight: 700; letter-spacing: -0.03em; }\n.sk-c-sevsum-bar { display: none; }\n\n/* A finding */\n.mo-head { margin: 1.5mm 0 6mm; font-family: var(--d-font-body); }\n.mo-plate { display: grid; grid-template-columns: 38mm minmax(0, 1fr); border: var(--mo-line); }\n.mo-plate .mo-tile { width: 38mm; height: 38mm; }\n.mo-plate dl { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; margin: 0; }\n.mo-plate dl > div { display: flex; flex-direction: column; justify-content: flex-end; padding: 2mm 3.5mm; border-left: var(--mo-line); }\n.mo-plate dl > div:nth-child(n + 3) { border-top: var(--mo-line); }\n.mo-plate dl > div:last-child:nth-child(odd) { grid-column: 1 / -1; }\n.mo-plate dt { font-size: 8.5pt; line-height: 1.35; color: var(--d-muted); }\n.mo-plate dd { margin: 0; font-family: var(--d-font-heading); font-size: 15pt; font-weight: 650; line-height: 1.2; letter-spacing: -0.022em; color: var(--d-heading); }\n.mo-facts { margin: 0; font-size: 9pt; line-height: 1.4; }\n.mo-facts > div { display: grid; grid-template-columns: 34.5mm minmax(0, 1fr); column-gap: 7mm; padding: 1.1mm 0; border-bottom: var(--mo-line); }\n.mo-facts dt { color: var(--d-muted); }\n.mo-facts dd { margin: 0; color: var(--d-heading); overflow-wrap: anywhere; }\n.mo-mono { font-family: var(--d-font-mono); font-size: 7.5pt; line-height: 1.65; }\n.mo-part { padding-bottom: 4.5mm; }\n.mo-part[data-split=\"head\"], .mo-part[data-split=\"mid\"] { padding-bottom: 0; }\n.mo-part > :last-child { margin-bottom: 0; }\n.mo-part > h4 { margin: 0 0 1mm; font-family: var(--d-font-heading); font-size: 11pt; font-weight: 700; line-height: 1.35; letter-spacing: -0.012em; color: var(--d-heading); }\n/* What to do about it stands on the ground of the tiles. */\n.mo-fix {\n  --d-text: #ffffff; --d-heading: #ffffff; --d-muted: #ffffff; --d-link: #ffffff; --d-border: var(--mo-lines);\n  margin: 2mm 0 7mm; padding: 5.5mm 7mm 6mm; background: var(--mo); color: #ffffff;\n}\n.mo-fix[data-split] { padding-block: 5.5mm 6mm; }\n.mo-fix[data-split=\"head\"] { margin-bottom: 0; }\n.mo-fix[data-split=\"mid\"] { margin-block: 0; }\n.mo-fix[data-split=\"tail\"] { margin-top: 0; }\n\n/* Attack paths */\n.sk-c-path .sk-c-path-n { border: 0; border-radius: 0; background: var(--mo); color: #ffffff; }\n.sk-c-path .sk-c-path-end .sk-c-path-n { background: var(--mo-dot); box-shadow: none; }\n.sk-c-initials { border-radius: 0; background: var(--mo); color: #ffffff; }\n\n.mo-header, .mo-footer { font-family: var(--d-font-body); }\n.mo-header > :last-child, .mo-footer > :last-child { text-align: right; }\n.mo-page-no { position: absolute; right: 0; bottom: 0; display: grid; place-content: center; width: 14mm; height: 14mm; background: var(--mo); color: #ffffff; font-family: var(--d-font-heading); font-size: 10pt; font-weight: 650; }\n\n/* The last page */\n.mo-back-grid { display: grid; flex: 1; grid-template: minmax(min-content, 1.24fr) repeat(3, minmax(min-content, 1fr)) / repeat(3, minmax(0, 1fr)); }\n.mo-back-grid > div { box-sizing: border-box; padding: 8mm; border: 0 solid var(--mo-lines); border-width: 0.5pt 0 0 0.5pt; font-size: 9.5pt; line-height: 1.45; }\n.mo-back-grid strong { font-family: var(--d-font-heading); font-size: 13pt; font-weight: 650; line-height: 1.25; letter-spacing: -0.015em; }\n.mo-back-grid p { margin: 0; overflow-wrap: anywhere; }\n.mo-back-grid > div:nth-child(3n + 2) { border-left: 0; }\n.mo-back-title { grid-column: 1 / -1; }\n.mo-back-title h1 { margin: 0 0 5mm; font-family: var(--d-font-heading); font-size: 32pt; font-weight: 700; line-height: 1.04; letter-spacing: -0.036em; text-wrap: balance; }\n.mo-back-grid .mo-back-title { border: 0; }\n.mo-back-title p { max-width: 120mm; font-size: 11pt; line-height: 1.5; white-space: pre-line; }\n.mo-back a { color: inherit; }\n",
+   "templates": {
+    "back": "<div class=\"mo-back-grid\">\n  <div class=\"mo-back-title\">\n    <h1>{{ s.backTitle || t(\"covers.questions\") }}</h1>\n    <p>{{ s.backText || t(\"covers.ask\") }}</p>\n  </div>\n  <div v-for=\"p in report.team.slice(0, 8)\">\n    <strong>{{ p.name }}</strong>\n    <p v-if=\"p.role\">{{ p.role }}</p>\n    <p v-if=\"p.organisation\">{{ p.organisation }}</p>\n  </div>\n  <div v-if=\"s.backEmail\"><a :href=\"'mailto:' + s.backEmail\">{{ s.backEmail }}</a></div>\n  <div v-for=\"empty in [1, 2, 3, 4, 5, 6, 7, 8, 9].slice(min(8, report.team.length) + (s.backEmail ? 1 : 0))\"></div>\n</div>\n",
+    "contents": "<div class=\"sk-toc-title\" role=\"heading\" aria-level=\"1\">{{ t(\"contents\") }}</div>\n<ol class=\"sk-toc-list\">\n  <li v-for=\"e in toc\" class=\"sk-toc-entry\" :data-level=\"e.level\">\n    <a :href=\"e.href\">\n      <span class=\"sk-toc-num\">{{ e.level === 1 ? e.number : \"\" }}</span>\n      <span class=\"sk-toc-text\">{{ e.title }}</span>\n      <span class=\"sk-toc-page\" :data-for=\"e.id\"></span>\n    </a>\n  </li>\n</ol>\n",
+    "cover": "<report-page kind=\"cover\" class=\"mo-cover\">\n  <template v-for=\"shown in [s.coverFindings ? findings.filter((f) => f.status !== 'false_positive') : []]\">\n    <template v-for=\"fixed in [count(shown, (f) => (f.status === 'resolved' || (f.retest && f.retest.passed) ? true : false))]\">\n      <theme-mosaic :findings=\"shown\" :label=\"tokens.identity.companyName + (shown.length ? ': ' + ['critical', 'high', 'medium', 'low', 'info'].map((level) => ({ level: level, n: count(shown, (f) => f.severity === level) })).filter((x) => x.n).map((x) => x.n + ' ' + lower(t(x.level))).join(', ') : '')\" />\n      <div class=\"mo-cover-text\">\n        <h1 :style=\"{ fontSize: round(s.titleSize * (doc.title.length > 70 ? 0.56 : doc.title.length > 34 ? 0.74 : 1), 1) + 'pt' }\">{{ doc.title }}</h1>\n        <p v-if=\"doc.subtitle\" class=\"mo-cover-sub\">{{ doc.subtitle }}</p>\n        <div class=\"mo-cover-foot\">\n          <img v-if=\"tokens.identity.logoInverse\" :src=\"tokens.identity.logoInverse\" alt=\"\" class=\"mo-logo\" />\n          <p v-if=\"s.coverFindings\">\n            <template v-if=\"!shown.length\">{{ t(\"covers.nothing\") }}</template>\n            <template v-else>\n              {{ t(\"mosaic.legend\", { count: shown.length }) }}\n              <template v-if=\"fixed\">{{ \" \" }}{{ t(\"mosaic.ring\") }}</template>\n            </template>\n          </p>\n        </div>\n      </div>\n      <dl v-if=\"cover.rows.length\" class=\"mo-cover-rows\">\n        <div v-for=\"r in cover.rows\">\n          <dt>{{ r.label }}</dt>\n          <dd>{{ r.value }}</dd>\n        </div>\n      </dl>\n    </template>\n  </template>\n</report-page>\n",
+    "document": "<theme-cover />\n\n<report-page v-if=\"s.overview && findings.length\">\n  <theme-overview />\n</report-page>\n\n<report-flow v-if=\"s.contents && toc.length\" kind=\"toc\">\n  <theme-contents />\n</report-flow>\n\n<report-flow>\n  <report-body />\n</report-flow>\n\n<report-page v-if=\"s.back\" kind=\"cover\" class=\"mo-back\">\n  <theme-back />\n</report-page>\n",
+    "evidence": "<template v-for=\"e in finding.evidence\">\n  <figure v-if=\"e.image\" class=\"sk-figure sk-c-evidence-img\" data-align=\"center\">\n    <img :src=\"e.image\" :alt=\"e.caption\" decoding=\"sync\" />\n    <figcaption v-if=\"e.caption\">{{ e.caption }}</figcaption>\n  </figure>\n  <div v-else class=\"sk-c-evidence\" :data-kind=\"e.kind\">\n    <p v-if=\"e.caption\" class=\"sk-c-evidence-caption\" data-keep>{{ e.caption }}</p>\n    <template v-if=\"e.kind === 'http'\">\n      <template v-if=\"e.request\">\n        <p class=\"sk-c-evidence-label\" data-keep>{{ t(\"request\") }}</p>\n        <pre class=\"sk-c-raw\"><code class=\"hljs\"><report-code language=\"http\" :content=\"e.request\" /></code></pre>\n      </template>\n      <template v-if=\"e.response\">\n        <p class=\"sk-c-evidence-label\" data-keep>{{ t(\"response\") }}</p>\n        <pre class=\"sk-c-raw\"><code class=\"hljs\"><report-code language=\"http\" :content=\"e.response\" /></code></pre>\n      </template>\n    </template>\n    <template v-else-if=\"e.kind === 'text'\">\n      <pre v-if=\"e.body\" class=\"sk-c-raw\"><code>{{ e.body }}</code></pre>\n    </template>\n    <p v-else-if=\"e.body\">{{ e.body }}</p>\n  </div>\n</template>\n",
+    "finding": "<template v-for=\"fixed in [(finding.status === 'resolved' || (finding.retest && finding.retest.passed) ? true : false)]\">\n<div class=\"mo-finding\" :data-sev=\"finding.severity\">\n  <div class=\"mo-head\" data-atom data-keep>\n    <div class=\"mo-plate\">\n      <theme-tile :finding=\"finding\" :size=\"144\" />\n      <dl>\n        <div><dt>{{ t(\"severity\") }}</dt><dd>{{ finding.severityLabel }}</dd></div>\n        <div v-if=\"finding.cvss\"><dt>{{ t(\"cvss\") }} {{ finding.cvss.version }}</dt><dd>{{ finding.cvss.scoreText }}</dd></div>\n        <div v-if=\"finding.status\"><dt>{{ t(\"status\") }}</dt><dd>{{ finding.statusLabel }}</dd></div>\n        <div v-if=\"report.sla[finding.severity] && !fixed\"><dt>{{ t(\"timeToFix\") }}</dt><dd>{{ report.sla[finding.severity] }} {{ t(\"days\") }}</dd></div>\n      </dl>\n    </div>\n    <dl class=\"mo-facts\">\n      <div v-if=\"finding.ratingNote\"><dt>{{ t(\"rating\") }}</dt><dd>{{ finding.ratingNote }}</dd></div>\n      <div v-if=\"finding.affected.length\"><dt>{{ t(\"affected\") }}</dt><dd class=\"mo-mono\">{{ finding.affected.slice(0, 6).join(\", \") }}<template v-if=\"finding.affected.length > 6\">, +{{ finding.affected.length - 6 }}</template></dd></div>\n      <div v-for=\"x in finding.asked\"><dt>{{ x.label }}</dt><dd><a v-if=\"x.url\" :href=\"x.url\">{{ x.text }}</a><template v-else>{{ x.text }}</template></dd></div>\n      <div v-if=\"finding.system\"><dt>{{ t(\"system\") }}</dt><dd>{{ finding.system }}</dd></div>\n      <div v-if=\"finding.cwe\"><dt>{{ t(\"cwe\") }}</dt><dd>{{ finding.cwe }}</dd></div>\n      <div v-if=\"finding.owasp\"><dt>{{ t(\"owasp\") }}</dt><dd>{{ finding.owasp }}</dd></div>\n      <div v-if=\"finding.cvss\"><dt>{{ t(\"vector\") }}</dt><dd class=\"mo-mono\">{{ finding.cvss.vector }}</dd></div>\n    </dl>\n  </div>\n  <div v-if=\"finding.description\" class=\"mo-part\">\n    <h4>{{ t(\"description\") }}</h4>\n    <report-rich :content=\"finding.description\" />\n  </div>\n  <div v-if=\"finding.impact\" class=\"mo-part\">\n    <h4>{{ t(\"impact\") }}</h4>\n    <report-rich :content=\"finding.impact\" />\n  </div>\n  <div v-if=\"finding.steps\" class=\"mo-part\">\n    <h4>{{ t(\"stepsToReproduce\") }}</h4>\n    <report-rich :content=\"finding.steps\" />\n  </div>\n  <div v-if=\"finding.evidence.length\" class=\"mo-part\">\n    <h4>{{ t(\"evidence\") }}</h4>\n    <theme-evidence />\n  </div>\n  <div v-if=\"finding.affected.length > 6\" class=\"mo-part\">\n    <h4>{{ t(\"affected\") }}</h4>\n    <ul class=\"mo-mono\"><li v-for=\"a in finding.affected\">{{ a }}</li></ul>\n  </div>\n  <div v-if=\"finding.recommendation\" class=\"mo-part mo-fix\">\n    <h4>{{ t(\"recommendation\") }}</h4>\n    <report-rich :content=\"finding.recommendation\" />\n  </div>\n  <div v-if=\"finding.references.length\" class=\"mo-part\">\n    <h4>{{ t(\"references\") }}</h4>\n    <ul class=\"sk-c-refs\">\n      <li v-for=\"r in finding.references\"><a v-if=\"r.url\" :href=\"r.url\">{{ r.text }}</a><template v-else>{{ r.text }}</template></li>\n    </ul>\n  </div>\n  <div v-if=\"finding.retest\" class=\"mo-part\">\n    <h4>{{ t(\"retest\") }}</h4>\n    <p><strong>{{ t(finding.retest.passed ? \"fixed\" : \"notFixed\") }}.</strong> {{ t(\"retested\") }}{{ finding.retest.dateText ? \" \" + finding.retest.dateText : \"\" }}{{ finding.retest.tester ? \" \" + t(\"by\") + \" \" + finding.retest.tester : \"\" }}.</p>\n    <report-rich :content=\"finding.retest.note\" />\n  </div>\n</div>\n</template>\n",
+    "footer": "<div class=\"sk-chrome sk-page-footer mo-footer\">\n  <span>{{ tokens.identity.companyName }}</span>\n  <span></span>\n  <span>{{ doc.label }}</span>\n</div>\n<strong class=\"mo-page-no\">{{ page.number }}</strong>\n",
+    "header": "<div class=\"sk-chrome sk-page-header mo-header\">\n  <span>{{ doc.title }}</span>\n  <span></span>\n  <span>{{ doc.reference }}</span>\n</div>\n",
+    "mosaic": "<!-- Each word starts a row, and the dots go on where the last word ends. The squares are as large as the longest word and the number of findings let them be: a long word takes two rows when that makes them larger. Squares that are left over lie below, as on a page that isn't written full. Letters are smaller where one has something above it, such as an Å. -->\n<template v-for=\"sheet in [[{ A4: [210, 297], A5: [148, 210], Letter: [215.9, 279.4] }[tokens.page.size]].map((p) => tokens.page.orientation === 'landscape' ? [p[1], p[0]] : p)[0]]\">\n<template v-for=\"deep in [sheet[1] - max(78, sheet[1] * 0.29)]\">\n<template v-for=\"words in [upper((s.word || tokens.identity.companyName).trim()).split(' ').filter((w) => w).slice(0, 12).map((w) => letters(w))]\">\n<template v-for=\"dots in [props.findings.map((f) => ({ level: f.severity, number: f.number, weight: [{ critical: [9, 9.5, 10], high: [7, 8, 8.9], medium: [4, 5.5, 6.9], low: [2, 3, 3.9], info: [1.3, 1.3, 1.3] }[f.severity]].map((r) => f.cvss ? max(r[0], min(r[2], f.cvss.score)) : r[1])[0], fixed: (f.status === 'resolved' || (f.retest && f.retest.passed) ? true : false) }))]\">\n<template v-for=\"grid in [[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21].filter((n) => sheet[0] / n >= 14).map((n) => ({ across: n, size: sheet[0] / n, down: floor(deep / (sheet[0] / n)), named: sum(words, (w) => ceil(w.length / n)) * n - (words.length ? (n - (words[words.length - 1].length % n)) % n : 0) }))]\">\n<template v-for=\"g in [grid.find((x) => words.every((w) => w.length <= x.across || (s.halves && w.length >= (words.length === 1 ? 7 : 13) && ceil(w.length / 2) === x.across)) && x.named + dots.length <= x.across * x.down) || grid[grid.length - 1]]\">\n<template v-for=\"room in [max(0, g.across * g.down - g.named)]\">\n<template v-for=\"plain in [words.every((w) => w.every((c) => c <= 'Z' || ['Æ', 'Ø', 'Œ'].includes(c)))]\">\n  <svg class=\"mo-mosaic\" :viewBox=\"'0 0 ' + round(sheet[0] * 10) + ' ' + round(g.size * g.down * 10)\" :width=\"round(sheet[0] * 1.4)\" :height=\"round(g.size * g.down * 1.4)\" role=\"img\" :aria-label=\"props.label\">\n    <template v-for=\"size in [g.size * 10]\">\n      <rect :width=\"round(sheet[0] * 10)\" :height=\"round(size * g.down)\" :fill=\"mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84)\" />\n      <path :d=\"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].filter((n) => n < g.across).map((n) => 'M' + round(n * size, 1) + ' 0V' + round(size * g.down, 1)).join('') + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].filter((n) => n <= g.down).map((n) => 'M0 ' + round(n * size, 1) + 'H' + round(sheet[0] * 10)).join('')\" fill=\"none\" :stroke=\"mix(mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84), '#ffffff', 0.16)\" stroke-width=\"5\" />\n      <template v-for=\"(word, w) in words\">\n        <template v-for=\"above in [sum(words.slice(0, w), (x) => ceil(x.length / g.across))]\">\n          <template v-for=\"(c, i) in word\">\n            <text v-if=\"above + floor(i / g.across) < g.down\" :x=\"round((((c >= '֐' && c <= 'ࣿ') ? g.across - 1 - (i % g.across) : i % g.across) + 0.5) * size, 1)\" :y=\"round((above + floor(i / g.across) + (plain ? 0.768 : 0.79)) * size, 1)\" text-anchor=\"middle\" fill=\"#ffffff\" :font-family=\"fontStack(s.letterFont)\" :font-size=\"round(size * (plain ? 0.75 : 0.66), 1)\" font-weight=\"800\">{{ c }}</text>\n          </template>\n        </template>\n      </template>\n      <template v-for=\"(d, i) in dots.slice(0, dots.length > room ? max(0, room - 1) : room).sort((a, b) => a.number - b.number)\">\n        <template v-for=\"r in [(d.weight * size * 0.04)]\">\n          <circle :cx=\"round(((words.length && (words[words.length - 1][0] >= '֐' && words[words.length - 1][0] <= 'ࣿ') ? g.across - 1 - ((g.named + i) % g.across) : (g.named + i) % g.across) + 0.5) * size, 1)\" :cy=\"round((floor((g.named + i) / g.across) + 0.5) * size, 1)\" :r=\"round(d.fixed ? r - min(size * 0.045, r * 0.5) / 2 : r, 1)\" :fill=\"d.fixed ? 'none' : (s.colouring === 'severity' ? readable(tokens.severity[d.level], mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84)) : readable(onColor(tokens.colors.primary) === '#ffffff' ? mix(tokens.colors.primary, '#ffffff', 0.32) : tokens.colors.primary, mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84)))\" :stroke=\"d.fixed ? (s.colouring === 'severity' ? readable(tokens.severity[d.level], mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84)) : readable(onColor(tokens.colors.primary) === '#ffffff' ? mix(tokens.colors.primary, '#ffffff', 0.32) : tokens.colors.primary, mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84))) : 'none'\" :stroke-width=\"round(min(size * 0.045, r * 0.5), 1)\" />\n        </template>\n      </template>\n      <text v-if=\"room && dots.length > room\" :x=\"round((g.across - 0.5) * size, 1)\" :y=\"round((g.down - 0.4) * size, 1)\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"var(--d-font-heading)\" :font-size=\"round(size * 0.3, 1)\" font-weight=\"600\">+{{ dots.length - room + 1 }}</text>\n    </template>\n  </svg>\n</template>\n</template>\n</template>\n</template>\n</template>\n</template>\n</template>\n</template>\n",
+    "overview": "<div class=\"sk-page-body mo-overview\">\n  <h1>{{ t(\"countFindings\", { count: findings.length }) }}</h1>\n  <template v-for=\"fixed in [count(findings, (f) => (f.status === 'resolved' || (f.retest && f.retest.passed) ? true : false))]\">\n    <p class=\"mo-lead\">{{ t(\"mosaic.larger\") }}<template v-if=\"fixed\">{{ \" \" }}{{ fixed > 1 && fixed === findings.length ? t(\"mosaic.allFixed\") : t(\"mosaic.ringsFixed\", { count: fixed }) }}</template></p>\n  </template>\n  <template v-for=\"field in [[[{ A4: [210, 297], A5: [148, 210], Letter: [215.9, 279.4] }[tokens.page.size]].map((p) => tokens.page.orientation === 'landscape' ? [p[1], p[0]] : p)[0]].map((p) => [p[0] - tokens.page.margins.left - tokens.page.margins.right, p[1] - tokens.page.margins.top - tokens.page.margins.bottom - 62])[0]]\">\n  <template v-for=\"grid in [[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].filter((n) => n === 5 || field[0] / n >= 11).map((n) => ({ each: n - 2, size: field[0] / n }))]\">\n  <template v-for=\"g in [grid.find((x) => sum(['critical', 'high', 'medium', 'low', 'info'], (level) => max(1, ceil(count(findings, (f) => f.severity === level) / x.each))) * x.size <= field[1]) || grid[grid.length - 1]]\">\n  <template v-for=\"rows in [['critical', 'high', 'medium', 'low', 'info'].flatMap((level) => [findings.filter((f) => f.severity === level)].flatMap((list) => list.length ? list.filter((f, i) => i % g.each === 0).map((f, i) => ({ level: level, n: list.length, first: i === 0, list: list.slice(i * g.each, (i + 1) * g.each) })) : [{ level: level, n: 0, first: true, list: [] }]))]\">\n    <table :data-small=\"string(g.size < 17)\">\n      <colgroup><col :style=\"{ width: round(200 / (g.each + 2), 3) + '%' }\" /><col v-for=\"x in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].slice(0, g.each)\" :style=\"{ width: round(100 / (g.each + 2), 3) + '%' }\" /></colgroup>\n      <tbody>\n        <tr v-for=\"row in rows.slice(0, max(5, floor(field[1] / g.size)))\" :style=\"{ height: round(g.size, 2) + 'mm' }\">\n          <th><template v-if=\"row.first\"><strong>{{ row.n }}</strong>{{ \" \" }}<span>{{ t(row.level) }}</span></template></th>\n          <td v-for=\"x in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].slice(0, g.each)\"><template v-for=\"f in row.list.slice(x, x + 1)\"><theme-tile :finding=\"f\" :size=\"round(g.size * 3)\" :named=\"g.size < 22\" /><a :href=\"f.href\" :data-fixed=\"string((f.status === 'resolved' || (f.retest && f.retest.passed) ? true : false))\">{{ f.ref }}</a></template></td>\n        </tr>\n      </tbody>\n    </table>\n  </template>\n  </template>\n  </template>\n  </template>\n  <dl class=\"mo-about\">\n    <div v-if=\"report.engagement.startDate\"><dt>{{ t(\"testPeriod\") }}</dt><dd>{{ formatDate(report.engagement.startDate) }}<template v-if=\"report.engagement.endDate\"> – {{ formatDate(report.engagement.endDate) }}</template></dd></div>\n    <div v-if=\"report.systems.length\"><dt>{{ t(\"system\") }}</dt><dd>{{ report.systems.slice(0, 4).map((x) => x.name).join(\", \") }}<template v-if=\"report.systems.length > 4\">, +{{ report.systems.length - 4 }}</template></dd></div>\n    <div v-if=\"report.team.length\"><dt>{{ t(\"team\") }}</dt><dd>{{ report.team.slice(0, 5).map((x) => x.name).join(\", \") }}</dd></div>\n  </dl>\n</div>\n",
+    "tile": "<template v-for=\"d in [{ level: props.finding.severity, weight: [{ critical: [9, 9.5, 10], high: [7, 8, 8.9], medium: [4, 5.5, 6.9], low: [2, 3, 3.9], info: [1.3, 1.3, 1.3] }[props.finding.severity]].map((r) => props.finding.cvss ? max(r[0], min(r[2], props.finding.cvss.score)) : r[1])[0], fixed: (props.finding.status === 'resolved' || (props.finding.retest && props.finding.retest.passed) ? true : false) }]\">\n  <template v-for=\"r in [(d.weight * 100 * 0.04) * (props.named ? 0.72 : 1)]\">\n    <svg class=\"mo-tile\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"xMidYMid slice\" :width=\"props.size || 40\" :height=\"props.size || 40\" :role=\"props.label ? 'img' : 'presentation'\" :aria-label=\"props.label || ' '\">\n      <rect width=\"100\" height=\"100\" :fill=\"d.fixed ? mix(tokens.colors.primary, tokens.colors.background, 0.9) : mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84)\" />\n      <circle cx=\"50\" :cy=\"props.named ? 38 : 50\" :r=\"round(d.fixed ? r - min(100 * 0.045, r * 0.5) / 2 : r, 1)\" :fill=\"d.fixed ? 'none' : (s.colouring === 'severity' ? readable(tokens.severity[d.level], mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84)) : readable(onColor(tokens.colors.primary) === '#ffffff' ? mix(tokens.colors.primary, '#ffffff', 0.32) : tokens.colors.primary, mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84)))\" :stroke=\"d.fixed ? mix(tokens.colors.primary, '#0c0c14', onColor(tokens.colors.primary) === '#ffffff' ? 0.72 : 0.84) : 'none'\" :stroke-width=\"round(min(100 * 0.045, r * 0.5), 1)\" />\n    </svg>\n  </template>\n</template>\n"
+   }
+  },
+  "colors": {
+   "accent": "#e2573b",
+   "border": "#d8d5d5",
+   "heading": "#17171b",
+   "link": "#17171b",
+   "muted": "#5f5f68",
+   "palette": [
+    "#e2573b",
+    "#17171b",
+    "#f0a595",
+    "#3c7f8c",
+    "#5f5f68",
+    "#d3cdca"
+   ],
+   "primary": "#e2573b",
+   "secondary": "#f0a595",
+   "surface": "#f6f5f5",
+   "text": "#2d2d33"
+  },
+  "components": {
+   "calloutStyle": "tinted",
+   "radius": 0
+  },
+  "cover": {
+   "accentColor": "#e2573b",
+   "layout": "typographic"
+  },
+  "fonts": {
+   "body": "IBM Plex Sans",
+   "heading": "IBM Plex Sans"
+  },
+  "identity": {
+   "companyName": "Fjellvakt Security"
+  },
+  "page": {
+   "h1NewPage": false,
+   "margins": {
+    "bottom": 28,
+    "left": 20,
+    "right": 20,
+    "top": 27
+   }
+  },
+  "tables": {
+   "borderColor": "#c9c5c5",
+   "cellPadding": 1.8,
+   "fontSize": 9,
+   "headerBackground": "#f6f5f5",
+   "headerText": "#17171b",
+   "stripe": "#faf9f9",
+   "style": "grid"
+  },
+  "toc": {
+   "leaders": "none"
+  },
+  "typography": {
+   "baseSize": 10,
+   "h1": {
+    "letterSpacing": -0.034,
+    "size": 23,
+    "spaceAfter": 13,
+    "spaceBefore": 36,
+    "weight": 700
+   },
+   "h2": {
+    "letterSpacing": -0.024,
+    "size": 16,
+    "spaceAfter": 8,
+    "spaceBefore": 28,
+    "weight": 700
+   },
+   "h3": {
+    "letterSpacing": -0.014,
+    "size": 12,
+    "weight": 700
+   },
+   "lineHeight": 1.55
+  }
+ },
+ "components": [],
+ "assets": []
+}

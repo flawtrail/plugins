@@ -1,0 +1,54 @@
+{
+ "format": "report-theme/1",
+ "id": "technical",
+ "name": "Technical",
+ "version": "1.0.0",
+ "description": "Plex family, numbered everything, striped tables.",
+ "publisher": "Flawtrail",
+ "license": "MIT",
+ "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/technical",
+ "demo": [
+  "identity.companyName"
+ ],
+ "tokens": {
+  "colors": {
+   "accent": "#c2702b",
+   "heading": "#1a242c",
+   "link": "#2c4a63",
+   "palette": [
+    "#2c4a63",
+    "#4f8a8b",
+    "#c2702b",
+    "#7a8fa3",
+    "#5d7552",
+    "#a8443a"
+   ],
+   "primary": "#2c4a63",
+   "text": "#26313a"
+  },
+  "cover": {
+   "accentColor": "#2c4a63",
+   "layout": "split"
+  },
+  "fonts": {
+   "body": "IBM Plex Sans",
+   "heading": "IBM Plex Sans",
+   "mono": "JetBrains Mono"
+  },
+  "identity": {
+   "companyName": "Fjellvakt Security"
+  },
+  "tables": {
+   "style": "striped"
+  },
+  "toc": {
+   "depth": 3
+  },
+  "typography": {
+   "baseSize": 9.5,
+   "lineHeight": 1.5
+  }
+ },
+ "components": [],
+ "assets": []
+}

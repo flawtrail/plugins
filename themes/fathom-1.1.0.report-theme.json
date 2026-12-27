@@ -1,0 +1,289 @@
+{
+ "format": "report-theme/1",
+ "id": "fathom",
+ "name": "Fathom",
+ "version": "1.1.0",
+ "description": "A sea chart of the findings: the deeper, the more serious. Attack paths are drawn as courses, scores are put in words.",
+ "publisher": "Flawtrail",
+ "license": "MIT",
+ "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/fathom",
+ "minFlawtrail": "0.1.0-beta.12",
+ "demo": [
+  "identity.companyName"
+ ],
+ "tokens": {
+  "code": {
+   "format": "flawtrail-theme-code@1",
+   "settings": {
+    "groups": [
+     {
+      "description": "Shown on the chart, in the footer and on the back.",
+      "fields": [
+       {
+        "token": "identity.companyName"
+       },
+       {
+        "token": "identity.logo"
+       },
+       {
+        "token": "identity.logoHeight"
+       }
+      ],
+      "icon": "stamp",
+      "section": "Brand",
+      "title": "Identity"
+     },
+     {
+      "description": "The water has the five severity colours. Change them under Severity, and the whole chart follows.",
+      "fields": [
+       {
+        "label": "Lines and frames",
+        "token": "colors.primary"
+       },
+       {
+        "label": "Attack paths",
+        "token": "colors.accent"
+       },
+       {
+        "default": "#f3e4b4",
+        "key": "land",
+        "label": "Land",
+        "type": "color"
+       },
+       {
+        "token": "colors.heading"
+       },
+       {
+        "token": "colors.link"
+       }
+      ],
+      "section": "Brand",
+      "title": "Colours"
+     },
+     {
+      "fields": [
+       {
+        "default": 46,
+        "help": "Long titles are set smaller by themselves.",
+        "key": "titleSize",
+        "label": "Title size",
+        "max": 64,
+        "min": 24,
+        "type": "number",
+        "unit": "pt"
+       },
+       {
+        "default": true,
+        "help": "Turn it off when the cover may be seen by people who shouldn't know the result.",
+        "key": "coverFindings",
+        "label": "Findings and attack paths on the chart",
+        "type": "boolean"
+       },
+       {
+        "token": "cover.showDate"
+       },
+       {
+        "token": "cover.showVersion"
+       },
+       {
+        "token": "cover.showCustomer"
+       },
+       {
+        "token": "cover.showAuthor"
+       },
+       {
+        "token": "cover.showReference"
+       },
+       {
+        "token": "cover.showLabel"
+       }
+      ],
+      "icon": "map",
+      "title": "Cover"
+     },
+     {
+      "fields": [
+       {
+        "default": true,
+        "help": "One page after the cover: every finding by depth, and what to fix first.",
+        "key": "glance",
+        "label": "At a glance",
+        "type": "boolean"
+       },
+       {
+        "default": true,
+        "key": "contents",
+        "label": "Table of contents",
+        "type": "boolean"
+       },
+       {
+        "default": true,
+        "help": "Beside each finding, in words.",
+        "key": "explainScore",
+        "label": "Say what a CVSS score is made of",
+        "type": "boolean"
+       },
+       {
+        "default": true,
+        "help": "Shows how far into the report a page is.",
+        "key": "ruler",
+        "label": "Scale along the edge",
+        "type": "boolean"
+       },
+       {
+        "token": "page.h1NewPage"
+       }
+      ],
+      "icon": "panel-top",
+      "title": "Pages"
+     },
+     {
+      "description": "The last page of the report.",
+      "fields": [
+       {
+        "default": true,
+        "key": "back",
+        "label": "Add a back page",
+        "type": "boolean"
+       },
+       {
+        "help": "Empty: “Questions about this report”, in the report's language.",
+        "key": "backTitle",
+        "label": "Heading",
+        "type": "text"
+       },
+       {
+        "help": "Empty: that the people below can explain a finding or test again.",
+        "key": "backText",
+        "label": "Text",
+        "type": "textarea"
+       },
+       {
+        "key": "backEmail",
+        "label": "Email address",
+        "type": "text"
+       }
+      ],
+      "icon": "mail",
+      "title": "Back"
+     },
+     {
+      "builtin": "severity"
+     },
+     {
+      "builtin": "type"
+     },
+     {
+      "builtin": "page"
+     },
+     {
+      "builtin": "tables"
+     },
+     {
+      "builtin": "watermark"
+     },
+     {
+      "builtin": "labels"
+     }
+    ]
+   },
+   "styles": "/* Text stands in a column to the right. What names it hangs in the margin to\n   the left: section numbers, the parts of a finding, the depth gauge. */\n.fa-cover, .fa-back, .fa-glance, .sk-prose { --fa-margin: 42mm; }\n\n/* Cover: a chart with its frame, and what charts print below it. */\n.fa-cover { display: flex; flex-direction: column; padding: 8mm 8mm 9mm; color: var(--d-heading); background: var(--d-bg); }\n.fa-map { position: relative; flex: 1; min-height: 0; border: 0.75pt solid var(--d-primary); padding: 2.6mm; }\n/* The scale around the chart: ten steps along each side, every other one filled. */\n.fa-map::before {\n  content: \"\";\n  position: absolute;\n  inset: 0.7mm;\n  background:\n    linear-gradient(to right, var(--d-primary) 50%, transparent 50%) top left / 20% 1.2mm repeat-x,\n    linear-gradient(to left, var(--d-primary) 50%, transparent 50%) bottom left / 20% 1.2mm repeat-x,\n    linear-gradient(to bottom, var(--d-primary) 50%, transparent 50%) top left / 1.2mm 20% repeat-y,\n    linear-gradient(to top, var(--d-primary) 50%, transparent 50%) top right / 1.2mm 20% repeat-y;\n}\n.fa-chart { position: relative; display: block; width: 100%; height: 100%; outline: 0.75pt solid var(--d-primary); }\n.fa-map-head { position: absolute; inset: 14mm 14mm auto; }\n.fa-map-head strong { font-family: var(--d-font-body); font-size: 11pt; font-weight: 650; }\n.fa-logo { display: block; height: var(--d-logo-h); max-width: 70mm; object-fit: contain; object-position: left center; }\n.fa-map-head h1 { max-width: 128mm; margin: 11mm 0 0; font-family: var(--d-font-heading); font-weight: 500; line-height: 1.02; letter-spacing: -0.022em; text-wrap: balance; }\n.fa-map-head p { max-width: 90mm; margin: 4mm 0 0; font-family: var(--d-font-heading); font-size: 15pt; font-style: italic; line-height: 1.3; text-wrap: balance; }\n.fa-map-note { margin: 3mm 0 0; font-family: var(--d-font-heading); font-size: 9pt; font-style: italic; line-height: 1.4; color: var(--d-text); text-wrap: balance; }\n.fa-cover-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(27mm, 1fr)); gap: 3mm 6mm; margin: 6mm 0 0; font-family: var(--d-font-body); font-size: 9.5pt; line-height: 1.35; }\n.fa-cover-rows dt { color: var(--d-muted); }\n.fa-cover-rows dd { margin: 0; font-weight: 600; }\n\n/* At a glance */\n.fa-glance { font-family: var(--d-font-body); color: var(--d-text); }\n.fa-title, .sk-toc-title { margin: 0 0 6mm; font-family: var(--d-font-heading); font-size: var(--d-h1-size); font-weight: var(--d-h1-weight); line-height: 1.1; letter-spacing: -0.015em; color: var(--d-heading); }\n.fa-lead { margin: 0; font-family: var(--d-font-heading); font-size: 17pt; line-height: 1.3; color: var(--d-heading); text-wrap: balance; }\n.fa-reach { margin: 2.5mm 0 0; font-size: 11pt; line-height: 1.45; }\n.fa-reach strong { font-weight: 650; color: var(--d-heading); }\n.fa-profile { display: block; width: 100%; height: auto; margin: 9mm 0 0; }\n.fa-sub { margin: 9mm 0 2.5mm; font-family: var(--d-font-heading); font-size: 14pt; font-weight: 550; line-height: 1.2; color: var(--d-heading); }\n.fa-first { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.35; }\n.fa-first th, .fa-first td { padding: 1.7mm 4mm 1.7mm 0; border-bottom: 0.5pt solid var(--d-border); text-align: left; vertical-align: baseline; white-space: nowrap; }\n.fa-first th { font-weight: 600; color: var(--d-muted); }\n.fa-first .fa-first-title { font-weight: 600; color: var(--d-heading); white-space: normal; }\n.fa-first .fa-first-page { padding-right: 0; text-align: right; color: var(--d-muted); font-variant-numeric: tabular-nums; }\n.fa-voyage { position: absolute; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8mm; margin: 0; font-size: 9pt; line-height: 1.4; }\n.fa-voyage dt { color: var(--d-muted); }\n.fa-voyage dd { margin: 0; font-weight: 600; color: var(--d-heading); }\n\n/* Contents */\n.sk-toc-title { margin-left: var(--fa-margin); }\n.sk-toc-entry a { position: relative; padding-left: var(--fa-margin); }\n.sk-toc-entry[data-level] a { padding-left: var(--fa-margin); }\n.sk-toc-entry .sk-toc-num { position: absolute; left: 0; font-weight: 400; color: var(--d-muted); }\n.sk-toc-entry[data-level=\"1\"] { margin-top: 6mm; font-family: var(--d-font-heading); font-size: 14pt; font-weight: 500; }\n.sk-toc-entry[data-level=\"2\"] { margin-top: 2mm; font-family: var(--d-font-body); font-size: 10pt; font-weight: 400; line-height: 1.35; }\n.sk-toc-entry .sk-sev { flex: none; margin-left: 3mm; }\n\n/* Body: the column of text. Tables and drawings take the whole width. */\n.sk-prose > :is(h1, h2, h3, h4, p, ul, ol:not(.sk-toc-list), pre, blockquote, hr, .sk-callout), .sk-prose > .sk-cmp > :is(p, .sk-c-path, .sk-callout) { margin-left: var(--fa-margin); }\n.sk-prose > ul, .sk-prose > ol:not(.sk-toc-list), .fa-part > ul, .fa-part > ol { padding-left: 1.2em; }\n.sk-prose > h1, .sk-prose > h2, .sk-prose > h3 { position: relative; }\n.sk-prose > h1 { padding-top: 7mm; }\n/* Every main section starts below a length of the chart's scale. */\n.sk-prose > h1::before { content: \"\"; position: absolute; top: 0; left: calc(-1 * var(--fa-margin)); width: var(--d-content-w); height: 1.3mm; border: 0.5pt solid var(--d-primary); background: repeating-linear-gradient(to right, var(--d-primary) 0 10%, transparent 10% 20%); }\n.sk-prose > :is(h1, h2, h3) > .sk-hnum { position: absolute; left: calc(-1 * var(--fa-margin)); margin: 0; font-weight: 400; color: var(--d-muted); }\n.sk-prose > h2 { line-height: 1.22; }\n\n/* The serif is for headings and names. In tables and drawings it is the sans. */\n.sk-cmp > :not(.fa-finding), .fa-finding .sk-c-evidence, .sk-sev, .sk-prose table { --d-font-heading: var(--d-font-body); }\n.sk-prose > .sk-cmp { margin-bottom: 5mm; }\n\n/* A finding */\n.fa-finding-head { display: grid; grid-template-columns: calc(var(--fa-margin) - 4mm) minmax(0, 1fr); column-gap: 4mm; margin: 2mm 0 3mm; font-family: var(--d-font-body); }\n.fa-gauge { display: block; width: 38mm; height: 49mm; }\n.fa-vector { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; margin-bottom: 5mm; }\n.fa-vector dl { margin: 0; font-size: 9pt; line-height: 1.3; }\n.fa-vector dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto 12.5mm; align-items: center; column-gap: 2mm; padding: 1mm 0; border-bottom: 0.5pt solid var(--d-border); }\n.fa-vector dt { color: var(--d-text); }\n.fa-vector dd { margin: 0; font-weight: 600; color: var(--d-heading); }\n.fa-vector .fa-vector-name { display: block; padding: 0 0 1mm; border-color: var(--d-primary); }\n.fa-vector .fa-vector-name dt { font-family: var(--d-font-heading); font-size: 11pt; font-style: italic; color: var(--d-heading); }\n.fa-marks { display: flex; justify-content: flex-end; gap: 0.6mm; }\n.fa-marks i { width: 2.6mm; height: 2.6mm; border: 0.5pt solid var(--d-primary); border-radius: 50%; }\n.fa-marks i[data-on=\"true\"] { background: var(--d-primary); }\n.fa-facts { margin: 0; font-size: 9pt; line-height: 1.4; }\n.fa-facts > div { display: grid; grid-template-columns: 26mm minmax(0, 1fr); column-gap: 3mm; padding: 0.6mm 0; }\n.fa-facts dt { color: var(--d-muted); }\n.fa-facts dd { margin: 0; color: var(--d-heading); overflow-wrap: anywhere; }\n.fa-mono { font-family: var(--d-font-mono); font-size: 7.5pt; line-height: 1.65; }\n\n.fa-part { position: relative; padding-top: 4.5mm; }\n.fa-part[data-split=\"tail\"], .fa-part[data-split=\"mid\"] { padding-top: 0; }\n.fa-part > * { margin-left: var(--fa-margin); }\n.fa-part > :last-child { margin-bottom: 0; }\n/* What a part is called hangs beside it, on the line its text starts on. */\n.fa-part > h4 { position: absolute; left: 0; width: 38mm; margin: 0; font-family: var(--d-font-heading); font-size: 12pt; font-style: italic; font-weight: 500; line-height: 1.3; color: var(--d-heading); }\n/* What to do about it stands on firm ground. */\n.fa-ground { margin-top: 5mm; padding: 4mm 5mm 4mm 0; background: linear-gradient(to right, transparent var(--fa-margin), color-mix(in srgb, {{ s.land }} 62%, var(--d-bg)) var(--fa-margin)); }\n.fa-ground[data-split] { padding: 4mm 5mm 4mm 0; }\n.fa-ground > *:not(h4) { margin-left: calc(var(--fa-margin) + 5mm); }\n\n/* An attack path is drawn as a course. */\n.sk-c-path-steps > li::before { width: 0; background: none; border-left: 1.6pt dashed var(--d-accent); }\n.sk-c-path .sk-c-path-n { border: 1.4pt solid var(--d-accent); background: var(--d-bg); color: var(--d-heading); }\n.sk-c-path .sk-c-path-end .sk-c-path-n { background: var(--d-accent); box-shadow: inset 0 0 0 1.9mm var(--d-accent), inset 0 0 0 4mm var(--d-bg); }\n\n/* The scale along the edge of the pages, with a weight that sinks page by page */\n.fa-ruler { position: absolute; top: 24mm; right: 8mm; bottom: 24mm; width: 1.2mm; border-top: 1pt solid var(--d-primary); background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--d-primary) 22%, transparent) 0 var(--fa-step), color-mix(in srgb, var(--d-primary) 7%, transparent) var(--fa-step) calc(2 * var(--fa-step))); }\n.fa-ruler::before { content: \"\"; position: absolute; top: 0; left: calc(50% - 0.4pt); width: 0.8pt; height: var(--fa-here); background: var(--d-primary); }\n.fa-ruler::after { content: \"\"; position: absolute; top: calc(var(--fa-here) - 1.4mm); left: calc(50% - 1.4mm); box-sizing: border-box; width: 2.8mm; height: 2.8mm; border: 1.6pt solid var(--d-primary); border-radius: 50%; background: var(--d-bg); }\n.fa-header, .fa-footer { font-family: var(--d-font-body); }\n.fa-header > :last-child, .fa-footer > :last-child { text-align: right; }\n.fa-footer > :nth-child(2) { text-align: center; }\n.fa-page { font-weight: 650; color: var(--d-heading); font-variant-numeric: tabular-nums; }\n\n/* The back */\n.fa-back { color: {{ onColor(tokens.severity.critical) }}; background: var(--d-sev-critical); font-family: var(--d-font-body); }\n.fa-back-sea { position: absolute; inset: 0; opacity: 0.32; }\n.fa-back-sea svg { display: block; width: 100%; height: 100%; }\n.fa-back-text { position: absolute; top: 34mm; left: 22mm; width: 124mm; font-size: 11pt; line-height: 1.5; }\n.fa-back-text h1 { margin: 0 0 6mm; font-family: var(--d-font-heading); font-size: 26pt; font-weight: 500; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }\n.fa-back-text p { margin: 0 0 10mm; white-space: pre-line; }\n.fa-back-text table { width: 100%; margin: 0 0 10mm; border-collapse: collapse; font-size: 10pt; line-height: 1.35; }\n.fa-back-text th, .fa-back-text td { padding: 2mm 4mm 2mm 0; border-bottom: 0.5pt solid color-mix(in srgb, currentColor 40%, transparent); text-align: left; vertical-align: baseline; }\n.fa-back-text th { font-weight: 650; }\n.fa-back-text a { color: inherit; }\n.fa-back-company { position: absolute; bottom: 20mm; left: 22mm; font-size: 11pt; font-weight: 650; }\n",
+   "templates": {
+    "back": "<div class=\"fa-back-sea\">\n  <svg viewBox=\"700 900 1240 1330\" width=\"620\" height=\"665\" preserveAspectRatio=\"xMidYMid slice\" role=\"presentation\" aria-label=\" \"><theme-depth-lines /></svg>\n</div>\n<div class=\"fa-back-text\">\n  <h1>{{ s.backTitle || t('fathom.questions') }}</h1>\n  <p>{{ s.backText || t('fathom.ask') }}</p>\n  <table v-if=\"report.team.length\">\n    <tbody>\n      <tr v-for=\"p in report.team.slice(0, 8)\">\n        <th>{{ p.name }}</th>\n        <td>{{ p.role }}</td>\n        <td>{{ p.organisation }}</td>\n      </tr>\n    </tbody>\n  </table>\n  <p v-if=\"s.backEmail\"><a :href=\"'mailto:' + s.backEmail\">{{ s.backEmail }}</a></p>\n</div>\n<strong class=\"fa-back-company\">{{ tokens.identity.companyName }}</strong>\n",
+    "background": "<!-- A scale along the edge, one step per page. The line goes as deep as this page. -->\n<div v-if=\"s.ruler && page.kind !== 'cover' && page.total\" class=\"fa-ruler\" :style=\"{ '--fa-step': 100 / page.total + '%', '--fa-here': (100 * (page.number - 0.5)) / page.total + '%' }\"></div>\n",
+    "chart": "<!-- The sea from above. Every number is a finding: its CVSS score, written as charts write a depth. -->\n<template v-for=\"found in [['info', 'low', 'medium', 'high', 'critical'].map((level) => props.findings.filter((f) => f.severity === level).slice(0, 11).map((f, i) => ({ ref: f.ref, level: level, score: f.cvss ? f.cvss.score : null, x: {'info':[[1620,580],[400,940],[420,1940],[960,880],[220,1040],[1400,720],[380,1060],[800,940],[220,2160],[520,980],[1220,880]],'low':[[1360,920],[300,1520],[860,2140],[220,1280],[1040,1040],[500,1300],[520,2120],[1300,2160],[220,1660],[340,1380],[580,1200]],'medium':[[700,1380],[1430,1030],[1300,2000],[540,1660],[960,1240],[1460,1920],[860,2020],[600,1500],[680,2060],[420,1740],[560,1780]],'high':[[740,1770],[1130,1290],[820,1480],[1280,1840],[720,1620],[800,1880],[1280,1200],[960,1380],[1400,1780],[1120,1900],[1600,1120]],'critical':[[1010,1490],[1640,1290],[1300,1580],[1260,1420],[1460,1520],[1140,1580],[1480,1260],[940,1620],[1580,1440],[1140,1480],[1360,1360]]}[level][i][0], y: {'info':[[1620,580],[400,940],[420,1940],[960,880],[220,1040],[1400,720],[380,1060],[800,940],[220,2160],[520,980],[1220,880]],'low':[[1360,920],[300,1520],[860,2140],[220,1280],[1040,1040],[500,1300],[520,2120],[1300,2160],[220,1660],[340,1380],[580,1200]],'medium':[[700,1380],[1430,1030],[1300,2000],[540,1660],[960,1240],[1460,1920],[860,2020],[600,1500],[680,2060],[420,1740],[560,1780]],'high':[[740,1770],[1130,1290],[820,1480],[1280,1840],[720,1620],[800,1880],[1280,1200],[960,1380],[1400,1780],[1120,1900],[1600,1120]],'critical':[[1010,1490],[1640,1290],[1300,1580],[1260,1420],[1460,1520],[1140,1580],[1480,1260],[940,1620],[1580,1440],[1140,1480],[1360,1360]]}[level][i][1] })))]\">\n  <template v-for=\"marks in [found[0].concat(found[1], found[2], found[3], found[4])]\">\n    <svg class=\"fa-chart\" viewBox=\"0 0 1940 2230\" width=\"300\" height=\"345\" preserveAspectRatio=\"xMidYMin slice\" role=\"img\" :aria-label=\"t('fathom.chart')\">\n      <rect width=\"1940\" height=\"2230\" :fill=\"s.land\" />\n      <path d=\"M0 728q50-3 75-4q25-2 50-13q24-11 50-15q25-4 50-3q25 0 49 4q23 3 46 8q23 5 46 10q23 5 49 3q25-2 50-1q25 1 50 1q25-1 45-13q20-13 40-28q20-16 45-23q25-7 48 0q22 6 40-9q18-15 13-40q-6-25-22-45q-17-20-20-45q-3-25 5-50q8-25 24-45q16-20 42-25q25-5 50-10q24-5 48-15q24-10 51-17q26-8 51-7q25 1 50 3q25 1 50 0q25-2 50-2q25 0 50 4q25 4 50-1q25-5 50-12q25-8 50-16q25-8 45-23q20-15 35-33q15-18 35-35q20-18 45-15q25 3 49 14q23 10 50 8q26-3 51-9q25-7 50-11q25-5 50-4q25 0 50-7q25-7 45-21q20-14 41-25q21-11 40-30q19-19 29-36M0 612q50-19 75-25q25-6 49-1q24 4 45 14q21 9 46 11q25 2 50 2q25 0 49 9q24 8 45 17q21 9 46 9q25 0 50-7q25-7 50-17q25-10 44-27q19-17 32-37q12-20 14-45q2-25 5-50q3-25 16-50q12-25 26-45q14-20 26-40q11-20 27-37q15-18 40-21q25-3 48 3q23 5 50 3q27-2 52-14q25-12 45-24q20-12 45-23q25-12 49-19q23-8 50-5q26 3 46 16q20 13 45 18q25 5 47-6q22-11 45-20q23-10 48-17q25-8 40-29q15-22 32-38q17-17 40-24q23-8 48-4q25 3 50 11q25 8 50 16q25 7 50 7q25-1 50-4q25-4 50-11q25-7 45-20q20-14 38-31q17-17 45-57M0 401q50 5 70 19q20 13 45 18q25 5 50 9q25 4 50 13q25 9 45 30q20 20 40 35q20 15 45 13q25-3 45-17q20-15 45-25q25-10 45-28q20-18 31-38q11-20 25-44q14-25 24-50q9-26 13-51q4-25 5-50q1-25-1-50q-3-25-20-39q-17-14-37-29q-20-15-30-36q-11-21-35-30q-25-10-25-26q0-17 24-6q24 11 40 31q16 19 31 37q15 18 35 35q20 17 45 21q25 4 50 5q25 0 50 4q25 3 50 13q25 10 50 21q25 10 50-1q25-11 43-28q18-17 40-31q22-14 46-25q23-11 45-19q21-9 45-15q24-7 45-18q21-12 46-49\" fill=\"none\" stroke=\"var(--d-primary)\" stroke-opacity=\"0.11\" stroke-width=\"2\" />\n      <path d=\"M1789 360q51-8 76-4q25 3 48 9q22 5 27 8l0 0l0 47l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 10l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-40 0l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-50l0-34q36-36 45-61q9-25 22-45q12-20 33-34q20-14 45-21q25-7 50-9q25-2 48-14q23-12 40-28q17-17 40-25q23-9 47-14q23-5 47-7q23-3 45 5q21 7 40 27q18 19 37 35q19 15 45 22q26 6 51 3q25-3 44-21q18-19 40-29q21-10 46-6q25 4 49 5q23 1 45-11q21-13 36-33q15-21 25-43q10-22 13-47q3-25 10-50q6-25 21-45q15-20 29-40q13-20 30-34q17-15 42-8q25 7 45 23q20 16 45 18q25 2 50-8q25-11 50-19q25-9 50-11q25-2 50 3q25 4 50 15q25 10 49 11q24 0 50-6q26-7 51-18q25-12 40-30q15-18 28-37q13-19 30-35q17-16 42-24q25-9 49-19q24-11 45-21zM1720 747q-46 23-57 43q-11 20 2 40q12 20 34 35q21 14 45 25q23 10 50 14q26 3 46-7q20-11 21-34q1-23-13-43q-15-20-31-36q-17-16-37-29q-20-13-60-8zM330 1950q-50 9-68 25q-18 15-32 35q-14 20-20 45q-6 25 17 39q23 13 48 13q25-1 50-11q25-10 45-28q19-18 29-43q9-25-5-44q-14-19-39-25q-25-6-25-6z\" fill=\"var(--d-sev-info)\" fill-rule=\"evenodd\" stroke=\"var(--d-primary)\" stroke-opacity=\"0.45\" stroke-width=\"2.5\" />\n      <path d=\"M1346 850q54 0 79 10q25 9 50 19q25 10 50 20q25 9 50 19q25 10 50 10q25-1 50 5q25 6 49 17q24 10 50 17q26 7 51 8q25 0 50-3q25-3 65-16l0 0l0 54l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 20l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-50 0l-40 0l-40 0l-10 0l0-50l0-50l0-50l0-50l0-50l0-50l0-49q40-23 47-47q7-24 11-49q3-25 1-50q-3-25 3-50q6-25 15-50q9-25 1-50q-8-25-18-47q-10-22-25-40q-15-18-35-30l0 0l0-48l0-50l0-50l0-17q40-22 55-42q14-21 35-40q20-19 40-32q20-13 45-21q25-8 50-4q25 3 50 14q25 11 45 25q20 13 40 25q20 12 40 2q19-10 25-32q5-22 25-37q20-15 40-30q20-15 40-28q20-13 45-19q25-7 50-14q25-7 50-13q24-7 50-10q25-3 50-4q25-1 48-7q23-6 45-13q22-8 47-15q25-7 45-18q20-12 44-26q24-14 40-32q16-18 31-30q15-12 40-1q25 10 50 10q25-1 50-1q25-1 48-10q22-10 43-25q20-15 40-25zM260 1889q-50 21-75 34q-25 13-45 29q-20 16-30 37q-11 21-22 46q-12 25-18 50q-6 25 2 50q8 24 27 40q18 15 45 18q26 3 51 2q25-2 50-4q25-3 50-8q25-6 50-14q25-9 45-21q20-12 39-30q19-18 33-38q13-20 26-44q12-24 13-50q0-26-13-46q-13-20-35-31q-23-12-48-16q-25-5-50-7q-25-3-50-2q-25 0-45 5z\" fill=\"var(--d-sev-low)\" fill-rule=\"evenodd\" stroke=\"var(--d-primary)\" stroke-opacity=\"0.45\" stroke-width=\"2.5\" />\n      <path d=\"M1356 990q54-8 79-6q25 2 50 3q25 1 50 5q25 4 50 10q25 5 50 11q25 6 50 10q25 3 50 7q25 3 50 6q25 2 50 2q25 0 50 0q25 0 55 2l0 0l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 50l0 23q-40 25-65 36q-25 10-45 21q-20 11-36 31q-17 19-35 39q-19 19-44 27q-25 8-49 21q-25 12-45 31q-21 18-36 39q-15 21-27 42q-12 20-23 45q-12 25-20 50q-8 25-20 45q-13 20-29 37q-16 17-41 18q-25 1-50 1q-25 0-47 12q-23 12-45 19q-23 7-48 13q-25 6-50 13q-25 6-49 12q-25 5-50 8q-26 3-48-10q-23-13-39-33q-17-20-38-33q-21-14-46-18q-25-4-50-2q-25 2-50 7q-25 5-45 17q-20 11-40 29q-20 17-45 15q-25-2-45-16q-20-14-32-36q-13-23-15-48q-2-25-2-50q-1-25-5-50q-4-25-15-50q-11-25-31-42q-20-17-45-26q-25-10-50-17q-25-8-50-18q-25-10-34-31q-9-21 0-45q9-25 29-45q19-21 40-39q20-18 35-38q15-20 28-42q12-22 23-47q11-25 16-50q5-25 17-49q11-24 31-36q20-13 45-26q24-14 44-29q20-15 40-30q20-15 46-22q25-7 50-9q25-3 45-15q20-13 38-31q17-18 40-30q22-13 47-20q25-7 50-15q25-9 50-18q25-10 50-21q25-11 45-22q20-12 40-27q20-15 45-25q25-10 50-19q25-10 51-21zM1887 1880q43 8 53 22l0 0l0 48l0 50l0 38q-38-28-54-44q-16-17-20-40q-4-24 5-46q9-22 16-28z\" fill=\"var(--d-sev-medium)\" fill-rule=\"evenodd\" stroke=\"var(--d-primary)\" stroke-opacity=\"0.45\" stroke-width=\"2.5\" />\n      <path d=\"M1475 1060q55 3 80 10q25 6 50 15q25 8 50 13q25 5 50 7q25 2 50 5q25 3 50 9q25 5 48 13q23 8 50 15q27 6 37 6l0 0l0 47l0 50l0 50l0 50l0 50l0 50l0 8q-40 25-60 40q-20 15-39 29q-20 13-40 27q-21 14-41 28q-20 13-38 31q-19 17-35 35q-17 17-40 30q-24 12-50 21q-27 8-52 17q-25 8-40 30q-15 22-29 43q-14 21-35 40q-21 18-41 38q-20 20-45 30q-25 9-50 11q-25 1-50 11q-25 9-50 17q-25 8-50 12q-25 3-50 12q-25 8-50 9q-25 0-50-3q-25-3-50-3q-25 0-48-1q-24-2-50-3q-27-2-52-6q-25-4-50-13q-25-10-44-25q-19-15-33-35q-15-20-29-45q-14-25-21-48q-8-24-7-50q1-27 6-52q4-25 7-50q3-25 9-50q6-25 18-45q12-20 26-39q13-19 33-38q20-19 40-34q20-15 45-26q25-12 47-22q21-11 45-20q23-10 48-23q25-14 47-26q21-12 45-24q23-12 48-24q25-13 46-23q21-11 45-26q23-15 41-30q17-15 38-30q20-15 43-28q22-13 44-25q21-12 45-22q23-10 48-14q25-5 40-6z\" fill=\"var(--d-sev-high)\" fill-rule=\"evenodd\" stroke=\"var(--d-primary)\" stroke-opacity=\"0.45\" stroke-width=\"2.5\" />\n      <path d=\"M1449 1150q51-9 76-5q25 3 50 7q25 4 50 10q25 6 50 11q25 4 50 9q25 4 50 14q25 10 45 25q20 14 31 37q11 22 14 47q2 25-6 48q-9 23-24 42q-15 19-31 37q-16 18-35 35q-19 17-39 31q-20 13-45 27q-25 14-50 27q-25 13-50 24q-25 10-45 25q-20 14-40 26q-20 11-40 26q-20 14-40 35q-20 21-38 37q-18 15-40 29q-22 14-47 25q-25 10-50 20q-25 10-49 21q-24 10-50 15q-26 4-51 6q-25 2-50 1q-25-1-50-5q-25-5-50-5q-25-1-50-5q-25-4-50-15q-25-11-40-31q-15-21-18-46q-4-25 2-50q5-25 15-50q9-25 23-48q13-23 25-45q12-22 30-39q18-17 38-33q20-16 40-30q20-15 40-26q20-12 44-23q23-11 45-20q21-10 46-19q25-10 47-21q21-11 43-26q21-15 43-28q22-14 42-26q20-12 40-31q20-19 39-34q18-16 60-36z\" fill=\"var(--d-sev-critical)\" fill-rule=\"evenodd\" stroke=\"var(--d-primary)\" stroke-opacity=\"0.45\" stroke-width=\"2.5\" />\n      <theme-depth-lines />\n      <path v-for=\"n in 4\" :d=\"'M' + n * 388 + ' 0V2230M0 ' + n * 446 + 'H1940'\" fill=\"none\" stroke=\"var(--d-primary)\" stroke-opacity=\"0.14\" stroke-width=\"2\" />\n      <text v-for=\"w in [{ level: 'info', x: 975, y: 715, turn: -7 }, { level: 'low', x: 1500, y: 2130, turn: 0 }, { level: 'medium', x: 1010, y: 2105, turn: -2 }, { level: 'high', x: 1640, y: 1632, turn: -31 }, { level: 'critical', x: 1090, y: 1782, turn: -26 }]\" :transform=\"'translate(' + w.x + ' ' + w.y + ') rotate(' + w.turn + ')'\" :fill=\"'var(--d-sev-' + w.level + '-on)'\" fill-opacity=\"0.82\" font-family=\"var(--d-font-heading)\" font-style=\"italic\" font-size=\"50\" letter-spacing=\"5\">{{ t(w.level) }}</text>\n      <template v-for=\"(p, i) in (props.paths || []).slice(0, 3)\">\n        <template v-for=\"course in [[{ x: [640, 330, 1525][i], y: [872, 806, 632][i] }].concat(p.steps.map((step) => marks.find((m) => m.ref === step.ref)).filter((m) => m), [{ x: {'info':[[640,900],[1500,620],[1560,760]],'low':[[700,1130],[1640,1960],[260,1820]],'medium':[[640,1960],[1180,1080],[1620,1780]],'high':[[1000,1870],[1440,1130],[1500,1700]],'critical':[[1480,1380],[930,1730],[1700,1390]]}[p.severity][i][0], y: {'info':[[640,900],[1500,620],[1560,760]],'low':[[700,1130],[1640,1960],[260,1820]],'medium':[[640,1960],[1180,1080],[1620,1780]],'high':[[1000,1870],[1440,1130],[1500,1700]],'critical':[[1480,1380],[930,1730],[1700,1390]]}[p.severity][i][1] }])]\">\n          <polyline :points=\"course.map((c) => c.x + ',' + c.y).join(' ')\" fill=\"none\" stroke=\"#ffffff\" stroke-opacity=\"0.9\" stroke-width=\"15\" stroke-linejoin=\"round\" />\n          <polyline :points=\"course.map((c) => c.x + ',' + c.y).join(' ')\" fill=\"none\" stroke=\"var(--d-accent)\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-dasharray=\"36 16\" />\n          <circle :cx=\"course[0].x\" :cy=\"course[0].y\" r=\"17\" fill=\"var(--d-accent)\" stroke=\"#ffffff\" stroke-width=\"6\" />\n          <circle v-for=\"c in course.slice(1, -1)\" :cx=\"c.x\" :cy=\"c.y\" r=\"34\" fill=\"#ffffff\" stroke=\"var(--d-accent)\" stroke-width=\"7\" />\n          <circle :cx=\"course[course.length - 1].x\" :cy=\"course[course.length - 1].y\" r=\"44\" fill=\"var(--d-accent)\" stroke=\"#ffffff\" stroke-width=\"7\" />\n          <circle :cx=\"course[course.length - 1].x\" :cy=\"course[course.length - 1].y\" r=\"15\" fill=\"#ffffff\" />\n        </template>\n      </template>\n      <template v-for=\"m in marks\">\n        <circle :cx=\"m.x\" :cy=\"m.y\" r=\"13\" fill=\"#ffffff\" stroke=\"var(--d-primary)\" stroke-width=\"7\" />\n        <text v-if=\"m.score !== null\" :x=\"m.x + 40\" :y=\"m.y + 40\" :fill=\"'var(--d-sev-' + m.level + '-on)'\" font-family=\"var(--d-font-body)\" font-size=\"62\" font-weight=\"600\">{{ floor(m.score) }}<tspan dy=\"17\" font-size=\"42\">{{ round((m.score - floor(m.score)) * 10) }}</tspan></text>\n      </template>\n    </svg>\n  </template>\n</template>\n",
+    "contents": "<div class=\"sk-toc-title\" role=\"heading\" aria-level=\"1\">{{ t(\"contents\") }}</div>\n<ol class=\"sk-toc-list\">\n  <li v-for=\"e in toc\" class=\"sk-toc-entry\" :data-level=\"e.level\">\n    <a :href=\"e.href\">\n      <span class=\"sk-toc-num\">{{ e.number }}</span>\n      <span class=\"sk-toc-text\">{{ e.title }}</span>\n      <template v-for=\"f in e.level === 2 && findings.length < 150 ? findings.filter((f) => e.title.startsWith(f.ref + ' ')).slice(0, 1) : []\">{{ \" \" }}<span class=\"sk-sev\" :data-sev=\"f.severity\">{{ f.severityLabel }}</span></template>\n      <span class=\"sk-toc-leader\" aria-hidden=\"true\"></span>\n      <span class=\"sk-toc-page\" :data-for=\"e.id\"></span>\n    </a>\n  </li>\n</ol>\n",
+    "cover": "<report-page kind=\"cover\" class=\"fa-cover\">\n  <div class=\"fa-map\">\n    <theme-chart :findings=\"s.coverFindings ? findings : []\" :paths=\"s.coverFindings ? report.attackPaths : []\" />\n    <div class=\"fa-map-head\">\n      <img v-if=\"cover.logo\" :src=\"cover.logo\" alt=\"\" class=\"fa-logo\" />\n      <strong v-else>{{ tokens.identity.companyName }}</strong>\n      <h1 :style=\"{ fontSize: round(s.titleSize * (doc.title.length > 70 ? 0.55 : doc.title.length > 36 ? 0.75 : 1), 1) + 'pt' }\">{{ doc.title }}</h1>\n      <p v-if=\"doc.subtitle\">{{ doc.subtitle }}</p>\n    </div>\n  </div>\n  <p v-if=\"s.coverFindings && findings.length\" class=\"fa-map-note\">{{ t(\"fathom.depths\") }} <template v-if=\"report.attackPaths.length\">{{ t(\"fathom.path\") }}</template> <template v-if=\"['info', 'low', 'medium', 'high', 'critical'].some((level) => count(findings, (f) => f.severity === level) > 11)\">{{ t(\"fathom.tooMany\", { count: findings.length }) }}</template></p>\n  <dl class=\"fa-cover-rows\">\n    <div v-for=\"r in cover.rows\">\n      <dt>{{ r.label }}</dt>\n      <dd>{{ r.value }}</dd>\n    </div>\n  </dl>\n</report-page>\n",
+    "depth-lines": "<path d=\"M0 1117q44-17 62-37q18-20 38-40q20-20 35-38q15-18 35-31q20-14 45-14q25 0 39 22q13 21 35 29q21 7 41-6q20-14 45-17q25-4 45-18q20-15 45-23q25-9 50-5q25 3 50 5q25 1 50 1q25-1 47-8q22-7 45-15q23-8 48-11q25-3 50-6q25-4 50-9q25-5 50-20q25-16 38-36q12-20 25-45q12-25 25-45q12-20 26-40q13-20 32-35q19-15 40-5q21 10 45 16q24 5 42-10q17-16 32-36q15-20 38-31q22-11 47-14q25-3 50 0q25 3 50 9q25 6 50 10q25 3 39 20q14 16 6 41q-8 25 4 45q11 20 29 37q17 17 37 30q20 13 40 33q19 20 40 38q20 18 45 30q25 11 49 22q23 10 50 17q26 7 51 4q25-3 45-17q20-14 20-38q0-25-10-46q-10-21-22-40q-13-20-29-40q-16-20-30-40q-14-20-25-45q-12-25-13-50q-1-25 9-46q10-21 18-45q7-24 9-49q1-25 22-34q21-9 46-2q25 7 44 24q18 17 21 20M310 1929q-50 16-70 32q-20 16-35 34q-15 17-30 41q-15 23-15 46q0 22 20 35q19 13 45 16q25 3 50 1q25-3 50-12q25-9 45-23q20-15 36-32q16-17 25-38q9-22 3-45q-6-24-30-36q-24-13-49-16q-25-4-45-3M0 1201q43-21 62-35q18-14 38-28q20-14 45-25q25-12 50-12q25-1 50 3q25 4 50 6q25 1 50-2q25-4 50-9q25-5 48-17q22-12 34-32q12-20 33-32q20-12 45-16q25-4 50-5q25-2 50-7q25-6 50-13q25-7 50-10q25-3 50-9q25-7 50-12q25-5 50-14q25-9 45-25q20-17 32-37q12-20 23-40q11-20 33-31q22-11 47-7q25 3 50 12q25 8 50 15q25 6 50 2q25-4 44-17q19-14 40-23q21-10 46-8q25 1 50 9q25 7 46 18q20 10 45 20q24 9 44 21q20 12 40 29q20 17 45 25q25 8 49 17q24 8 47 18q22 10 46 17q23 7 48 7q25 0 50-6q25-6 42-22q17-16 14-41q-3-25-10-50q-8-25-16-50q-9-25-16-50q-8-25-18-50q-10-25 0-49q9-25 33-25q24-1 36 8M290 1910q-50 19-70 33q-20 14-37 31q-18 16-33 36q-15 20-26 45q-12 25-8 50q4 24 24 36q20 12 45 16q25 4 50 4q25-1 50-5q25-4 50-12q25-9 45-23q20-14 39-32q19-19 32-39q12-20 17-45q4-25-7-45q-11-20-31-31q-20-11-45-15q-25-5-50-6q-25-1-45 2M332 2230q48-15 68-29q20-14 37-32q16-19 29-39q12-20 23-40q11-21 25-45q14-25 17-50q3-25-4-48q-7-24-27-43q-20-19-45-26q-25-8-50-11q-25-4-50-7q-25-3-50-6q-25-3-50-1q-25 1-50-1q-25-2-38-22q-14-20-10-45q3-25 10-50q6-25 13-50q6-25 18-45q11-20 7-43q-5-23-15-43q-10-21-20-41q-10-21-20-45q-10-24-30-37q-20-14-37-32q-18-19-5-42q12-23 25-45q12-22 30-40q17-19 42-23q25-5 49 3q23 8 40 26q16 17 32 35q15 17 28 37q13 20 30 17q16-4 33-20q17-17 39-27q21-10 43-19q21-10 43-20q21-11 42-26q20-15 35-35q14-20 33-39q18-20 43-24q25-5 50-11q25-6 50-13q25-7 47-15q22-8 45-19q23-11 48-17q25-7 50-12q25-5 50-12q25-7 49-17q24-11 45-24q21-13 46-24q25-12 50-18q25-7 50-13q25-7 45-19q20-12 40-23q20-12 45-12q25-1 50 8q25 9 50 14q25 4 50 10q25 5 50 12q25 6 50 4q25-2 50 2q25 4 50 15q25 10 50 16q25 5 50 6q25 0 50-1q25-2 65-8M968 2230q-37-30-57-49q-21-19-46-21q-25-3-47 9q-22 11-40 29q-18 18-43 24q-25 6-50 1q-25-6-50-11q-25-6-50-6q-25-1-47-13q-22-13-21-38q0-25 7-47q6-23 17-45q11-23 16-48q5-25 3-50q-2-25-11-47q-9-23-29-40q-20-18-45-25q-25-7-50-11q-25-4-50-8q-25-4-50-13q-25-9-40-26q-15-17-17-41q-3-24 2-49q4-25 17-45q13-20 33-33q20-13 40-29q20-16 38-32q18-16 16-41q-3-25 12-43q14-19 32-35q17-17 25-39q7-23 22-45q14-23 35-34q20-11 45-23q25-13 45-25q20-13 40-30q20-17 44-29q23-12 50-17q26-6 51-15q25-9 45-24q20-15 40-30q20-15 45-20q25-5 50-10q25-5 50-12q25-8 50-19q25-12 46-23q20-12 45-26q24-15 49-23q25-9 50-18q25-10 50-22q25-13 50-13q25 0 50 6q25 5 50 7q25 2 50 7q25 4 50 9q25 4 50 5q25 0 50 6q25 6 50 13q25 6 50 10q25 3 50 3q25-1 50-1q25-1 55-2M1779 2230q29-40 15-53q-14-13-39-11q-25 1-50 1q-25 0-48 7q-24 6-45 16q-22 9-46 10q-24 0-49 30M1720 1836q-31 34-45 58q-15 23-33 40q-19 16-15 39q3 23 28 33q25 9 50 12q25 2 50-2q25-5 30-30q4-26 7-51q2-25 2-50q-1-25-22-37q-22-13-52-12M1940 1557q-40 24-61 34q-22 9-45 23q-24 13-44 30q-20 16-35 35q-15 19-34 35q-19 16-44 26q-26 10-46 20q-21 10-41 24q-20 13-35 31q-15 18-33 37q-18 18-35 38q-17 20-25 45q-8 25-30 40q-22 15-47 22q-25 6-50 13q-25 7-50 16q-25 8-50 15q-25 6-46 18q-22 11-45 20q-24 8-49 5q-25-3-49-8q-24-6-45-15q-21-10-46-15q-25-6-50-9q-25-4-50-4q-25-1-50 0q-25 0-49 4q-24 3-50 8q-26 4-46-10q-20-14-27-39q-8-26-14-51q-7-25-16-50q-10-25-24-45q-15-20-32-35q-17-16-36-35q-19-20-21-45q-3-25 4-50q6-25 16-48q10-23 19-45q9-22 20-46q11-25 21-50q9-26 18-51q9-25 28-40q19-15 41-30q21-15 42-29q21-14 45-25q23-11 50-15q26-5 49-15q22-11 40-25q17-15 37-28q20-13 45-21q25-9 48-18q22-9 45-20q22-11 47-23q25-12 48-24q23-12 45-26q22-15 42-27q20-12 45-22q25-11 50-22q25-11 50-17q25-7 50-8q25-1 50-1q25 0 50 4q25 4 50 12q25 8 50 16q25 7 50 10q25 2 50 5q25 2 50 5q25 2 50 2q25 0 50 2q25 2 55 6M1940 1511q-40 23-63 36q-24 13-45 26q-22 12-42 27q-20 15-37 33q-17 17-34 37q-18 20-38 32q-21 11-44 20q-24 8-50 18q-27 9-46 30q-20 20-35 40q-15 20-33 35q-18 15-35 35q-17 20-37 39q-21 19-46 27q-25 8-50 15q-25 7-50 14q-25 7-50 9q-25 1-50 7q-25 5-45 17q-20 11-45 13q-25 2-50-3q-25-5-50-8q-25-4-50-7q-25-4-50-6q-25-2-50-4q-25-2-50-6q-25-4-47-10q-23-7-40-22q-17-15-27-35q-11-21-21-42q-10-21-23-44q-14-24-25-47q-12-23-14-50q-3-27 3-52q5-25 10-50q4-25 9-50q5-25 17-50q11-25 23-45q12-20 26-38q14-19 34-40q20-21 40-33q20-13 45-21q25-8 50-18q24-10 45-21q20-11 40-27q20-17 45-26q25-9 49-17q23-9 45-20q21-11 46-23q25-13 48-24q22-12 44-27q22-15 43-28q20-14 43-25q22-12 43-22q21-10 43-20q21-10 46-16q25-7 50-9q25-3 50-2q25 1 50 9q25 7 50 16q25 9 50 14q25 4 50 7q25 2 50 5q25 2 50 5q25 3 50 7q25 3 50 9q25 5 35 5M1940 1401q-36 29-54 44q-19 15-37 33q-19 17-39 32q-20 15-40 28q-20 13-45 27q-25 14-44 30q-20 15-40 34q-21 19-46 30q-25 11-50 17q-25 5-45 17q-20 11-32 34q-13 23-28 43q-15 20-33 35q-18 15-36 30q-19 15-45 21q-26 6-51 12q-25 6-50 19q-25 12-50 19q-25 7-50 10q-25 3-50 5q-25 1-50-2q-25-4-50-6q-25-3-50 0q-25 2-50 2q-25-1-50-5q-25-4-47-12q-22-8-40-23q-18-16-33-35q-15-20-25-42q-10-22-11-50q-1-28 3-53q4-25 11-49q7-25 17-45q10-21 23-46q13-25 27-45q13-20 32-40q18-20 38-32q20-13 45-23q25-10 50-21q25-12 46-23q20-11 45-24q24-13 49-25q24-12 45-22q20-11 45-23q25-13 45-25q20-13 40-27q20-15 40-29q20-15 40-29q20-14 40-28q20-15 45-27q24-12 50-17q25-5 50-5q25-1 49 5q24 5 50 13q26 7 51 13q25 5 50 8q25 3 50 6q25 3 48 9q22 6 45 16q22 10 44 20q22 10 58 24M1456 1120q54-5 79 0q25 5 50 11q25 5 50 11q25 6 50 10q25 3 50 7q25 3 50 12q25 8 50 22q25 13 45 28q20 14 30 37q9 22 10 47q1 25-9 50q-10 25-29 45q-20 20-40 40q-20 20-41 39q-21 18-41 32q-20 13-44 26q-25 13-45 26q-21 13-41 26q-20 12-45 26q-25 14-49 25q-25 10-45 22q-21 12-38 30q-17 18-32 38q-15 20-33 36q-18 15-38 29q-20 14-45 23q-25 8-50 17q-25 8-50 20q-25 11-50 16q-25 4-48 7q-23 2-50 2q-27 0-50-5q-24-5-50-5q-26 0-51 1q-26 0-51-4q-25-4-50-13q-25-10-43-27q-18-17-28-42q-10-25-12-50q-3-25 2-50q4-25 15-47q11-23 24-45q12-23 25-48q12-25 27-45q14-20 35-34q20-15 43-25q23-11 45-23q22-13 42-24q20-12 43-23q22-11 44-21q22-10 43-20q21-10 43-20q21-10 44-24q23-15 43-28q20-13 40-25q20-13 39-28q19-15 40-33q21-18 41-29q20-12 56-23M1483 1170q47 0 72 3q25 3 50 8q25 5 50 10q25 4 50 10q25 6 50 18q25 11 40 31q15 19 19 45q3 25-4 50q-7 25-18 45q-12 20-30 40q-18 20-40 39q-22 19-42 31q-20 12-45 23q-25 11-50 21q-25 9-44 23q-19 13-37 28q-19 15-41 29q-23 13-42 30q-20 16-38 31q-18 15-40 28q-23 13-48 23q-25 9-50 20q-25 10-49 22q-24 12-50 18q-26 6-51 9q-25 2-50 0q-25-2-50-7q-25-6-50-12q-25-6-44-21q-20-15-26-40q-7-25-6-50q1-25 6-48q5-24 15-45q9-22 23-42q13-20 30-38q17-19 37-35q19-17 40-29q20-13 45-25q25-13 50-22q25-10 50-18q25-9 45-20q20-12 40-26q20-15 40-28q20-13 40-27q20-14 40-32q20-19 40-34q19-16 45-26q25-10 28-10M1494 1200q56 1 81 4q25 3 50 6q25 2 50 8q25 6 48 19q22 13 34 33q12 20 12 45q0 25-9 50q-10 25-25 45q-15 20-35 39q-20 19-40 32q-20 12-42 21q-23 8-45 16q-23 8-43 23q-20 15-39 32q-19 17-40 29q-21 12-41 25q-20 13-39 28q-19 15-40 25q-21 9-46 16q-25 7-49 16q-25 8-45 20q-21 12-46 21q-25 9-50 12q-25 3-50 0q-25-4-50-14q-25-11-45-25q-20-15-25-40q-6-26 0-50q5-24 15-50q9-26 22-46q13-20 31-35q17-15 37-30q20-15 40-27q20-13 45-22q25-9 50-16q25-7 46-18q20-12 40-26q19-14 38-30q19-16 40-31q21-15 39-30q18-15 38-30q19-15 42-26q22-12 46-19M1479 1240q51-6 76-3q25 2 48 3q23 0 50 5q26 5 46 25q19 20 21 45q2 25-7 50q-9 25-24 45q-15 20-34 35q-20 15-42 24q-23 8-48 16q-25 8-45 21q-20 12-35 30q-15 17-35 30q-20 12-45 21q-25 8-45 24q-20 16-45 28q-25 11-48 16q-24 5-50 13q-27 7-52 17q-25 10-50 17q-25 6-50-2q-25-9-43-24q-18-16-25-41q-8-25-4-50q4-25 21-45q16-20 36-33q20-14 40-25q20-11 45-17q25-7 50-14q25-7 45-21q20-15 39-32q19-18 35-34q16-17 36-34q20-18 40-33q20-16 40-29q20-13 59-28M1487 1280q53-1 76 5q23 5 50 12q27 7 35 30q7 23-5 46q-13 22-36 35q-24 12-50 20q-27 7-50 15q-24 7-42 22q-19 15-35 35q-16 20-38 29q-22 8-44 15q-22 6-45 4q-23-2-31-25q-9-23 4-43q13-20 27-40q13-20 28-40q15-20 32-40q16-20 36-35q20-15 46-27q25-13 42-18M1100 1540q50-7 73 2q22 8 15 32q-8 23-33 31q-25 7-50 3q-25-4-28-26q-4-22 23-42\" fill=\"none\" stroke=\"#ffffff\" stroke-opacity=\"0.42\" stroke-width=\"2\" />\n",
+    "document": "<theme-cover />\n\n<report-page v-if=\"s.glance && findings.length\">\n  <theme-glance />\n</report-page>\n\n<report-flow v-if=\"s.contents && toc.length\" kind=\"toc\">\n  <theme-contents />\n</report-flow>\n\n<report-flow>\n  <report-body />\n</report-flow>\n\n<report-page v-if=\"s.back\" kind=\"cover\" class=\"fa-back\">\n  <theme-back />\n</report-page>\n",
+    "evidence": "<template v-for=\"e in finding.evidence\">\n  <figure v-if=\"e.image\" class=\"sk-figure sk-c-evidence-img\" data-align=\"center\">\n    <img :src=\"e.image\" :alt=\"e.caption\" decoding=\"sync\" />\n    <figcaption v-if=\"e.caption\">{{ e.caption }}</figcaption>\n  </figure>\n  <div v-else class=\"sk-c-evidence\" :data-kind=\"e.kind\">\n    <p v-if=\"e.caption\" class=\"sk-c-evidence-caption\" data-keep>{{ e.caption }}</p>\n    <template v-if=\"e.kind === 'http'\">\n      <template v-if=\"e.request\">\n        <p class=\"sk-c-evidence-label\" data-keep>{{ t(\"request\") }}</p>\n        <pre class=\"sk-c-raw\"><code class=\"hljs\"><report-code language=\"http\" :content=\"e.request\" /></code></pre>\n      </template>\n      <template v-if=\"e.response\">\n        <p class=\"sk-c-evidence-label\" data-keep>{{ t(\"response\") }}</p>\n        <pre class=\"sk-c-raw\"><code class=\"hljs\"><report-code language=\"http\" :content=\"e.response\" /></code></pre>\n      </template>\n    </template>\n    <template v-else-if=\"e.kind === 'text'\">\n      <pre v-if=\"e.body\" class=\"sk-c-raw\"><code>{{ e.body }}</code></pre>\n    </template>\n    <p v-else-if=\"e.body\">{{ e.body }}</p>\n  </div>\n</template>\n",
+    "finding": "<div class=\"fa-finding\" :data-sev=\"finding.severity\">\n  <div class=\"fa-finding-head\" data-atom>\n    <theme-gauge :severity=\"finding.severity\" :label=\"finding.severityLabel\" :score=\"finding.cvss ? finding.cvss.scoreText : ''\" />\n    <div class=\"fa-finding-facts\">\n      <theme-vector v-if=\"finding.cvss && s.explainScore\" :vector=\"finding.cvss.vector\" />\n      <dl class=\"fa-facts\">\n        <div v-if=\"finding.ratingNote\"><dt>{{ t(\"rating\") }}</dt><dd>{{ finding.ratingNote }}</dd></div>\n        <div v-if=\"finding.affected.length\"><dt>{{ t(\"affected\") }}</dt><dd class=\"fa-mono\">{{ finding.affected.slice(0, 6).join(\", \") }}<template v-if=\"finding.affected.length > 6\">, +{{ finding.affected.length - 6 }}</template></dd></div>\n        <div v-for=\"x in finding.asked\"><dt>{{ x.label }}</dt><dd><a v-if=\"x.url\" :href=\"x.url\">{{ x.text }}</a><template v-else>{{ x.text }}</template></dd></div>\n        <div v-if=\"finding.system\"><dt>{{ t(\"system\") }}</dt><dd>{{ finding.system }}</dd></div>\n        <div v-if=\"finding.cwe\"><dt>{{ t(\"cwe\") }}</dt><dd>{{ finding.cwe }}</dd></div>\n        <div v-if=\"finding.owasp\"><dt>{{ t(\"owasp\") }}</dt><dd>{{ finding.owasp }}</dd></div>\n        <div v-if=\"finding.status\"><dt>{{ t(\"status\") }}</dt><dd>{{ finding.statusLabel }}</dd></div>\n        <div v-if=\"finding.cvss\"><dt>{{ t(\"cvss\") }} {{ finding.cvss.version }}</dt><dd class=\"fa-mono\">{{ finding.cvss.vector }}</dd></div>\n      </dl>\n    </div>\n  </div>\n  <div v-for=\"part in [{ name: 'description', text: finding.description }, { name: 'impact', text: finding.impact }, { name: 'stepsToReproduce', text: finding.steps }].filter((x) => x.text)\" class=\"fa-part\">\n    <h4>{{ t(part.name) }}</h4>\n    <report-rich :content=\"part.text\" />\n  </div>\n  <div v-if=\"finding.evidence.length\" class=\"fa-part\">\n    <h4>{{ t(\"evidence\") }}</h4>\n    <theme-evidence />\n  </div>\n  <div v-if=\"finding.affected.length > 6\" class=\"fa-part\">\n    <h4>{{ t(\"affected\") }}</h4>\n    <ul class=\"fa-mono\"><li v-for=\"a in finding.affected\">{{ a }}</li></ul>\n  </div>\n  <div v-if=\"finding.recommendation\" class=\"fa-part fa-ground\">\n    <h4>{{ t(\"recommendation\") }}</h4>\n    <report-rich :content=\"finding.recommendation\" />\n  </div>\n  <div v-if=\"finding.references.length\" class=\"fa-part\">\n    <h4>{{ t(\"references\") }}</h4>\n    <ul class=\"sk-c-refs\">\n      <li v-for=\"r in finding.references\"><a v-if=\"r.url\" :href=\"r.url\">{{ r.text }}</a><template v-else>{{ r.text }}</template></li>\n    </ul>\n  </div>\n  <div v-if=\"finding.retest\" class=\"fa-part\">\n    <h4>{{ t(\"retest\") }}</h4>\n    <p class=\"sk-c-retest\" :data-result=\"finding.retest.result\"><strong>{{ t(finding.retest.passed ? \"fixed\" : \"notFixed\") }}.</strong> {{ t(\"retested\") }}{{ finding.retest.dateText ? \" \" + finding.retest.dateText : \"\" }}{{ finding.retest.tester ? \" \" + t(\"by\") + \" \" + finding.retest.tester : \"\" }}.</p>\n    <report-rich :content=\"finding.retest.note\" />\n  </div>\n</div>\n",
+    "footer": "<div class=\"sk-chrome sk-page-footer fa-footer\">\n  <span>{{ tokens.identity.companyName }}</span>\n  <span>{{ doc.label }}</span>\n  <span class=\"fa-page\">{{ page.number }} / {{ page.total }}</span>\n</div>\n",
+    "gauge": "<template v-for=\"deep in [['info', 'low', 'medium', 'high', 'critical'].indexOf(props.severity)]\">\n  <svg class=\"fa-gauge\" viewBox=\"0 0 380 490\" width=\"144\" height=\"185\" role=\"img\" :aria-label=\"props.label + (props.score ? ', ' + props.score : '')\">\n    <rect v-for=\"(level, i) in ['info', 'low', 'medium', 'high', 'critical']\" x=\"0\" :y=\"20 + 90 * i\" width=\"86\" height=\"90\" :fill=\"i <= deep ? 'var(--d-sev-' + level + ')' : 'none'\" stroke=\"var(--d-primary)\" stroke-opacity=\"0.35\" stroke-width=\"2\" />\n    <path :d=\"'M43 20V' + (65 + 90 * deep)\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-opacity=\"0.7\" />\n    <path :d=\"'M43 20V' + (65 + 90 * deep)\" stroke=\"var(--d-primary)\" stroke-width=\"3\" />\n    <path d=\"M0 20H86\" stroke=\"var(--d-primary)\" stroke-width=\"6\" />\n    <circle cx=\"43\" :cy=\"65 + 90 * deep\" r=\"17\" fill=\"#ffffff\" stroke=\"var(--d-primary)\" stroke-width=\"7\" />\n    <text v-if=\"props.score\" x=\"118\" :y=\"75 + 90 * deep\" fill=\"var(--d-heading)\" font-family=\"var(--d-font-heading)\" font-size=\"128\" font-weight=\"500\" letter-spacing=\"-4\">{{ props.score }}</text>\n    <text x=\"122\" :y=\"(props.score ? 119 : 78) + 90 * deep\" fill=\"var(--d-heading)\" font-family=\"var(--d-font-heading)\" font-style=\"italic\" font-size=\"39\">{{ props.label }}</text>\n  </svg>\n</template>\n",
+    "glance": "<div class=\"sk-page-body fa-glance\">\n  <h1 class=\"fa-title\">{{ t(\"fathom.glance\") }}</h1>\n  <p class=\"fa-lead\">{{ t(\"countFindings\", { count: findings.length }) }}<template v-for=\"grave in [count(findings, (f) => f.severity === 'high' || f.severity === 'critical')]\"><template v-if=\"grave && findings.length > 1\">, {{ t(\"fathom.grave\", { count: grave }) }}</template></template>.</p>\n  <template v-for=\"ends in [report.attackPaths.map((p) => p.outcome).filter((o) => o).slice(0, 2)]\">\n    <p v-if=\"ends.length\" class=\"fa-reach\">{{ t(\"fathom.reach\") }} <template v-for=\"(end, i) in ends\">{{ i ? \" \" + t(\"and\") + \" \" : \"\" }}<strong>{{ end }}</strong></template></p>\n  </template>\n  <theme-profile />\n  <h2 class=\"fa-sub\"><template v-if=\"findings.length === 1\">{{ t(\"fathom.fixOne\") }}</template><template v-else>{{ t(\"fathom.fixFirst\") }}</template></h2>\n  <table class=\"fa-first\">\n    <colgroup><col style=\"width: 9%\" /><col style=\"width: 61%\" /><col style=\"width: 19%\" /><col style=\"width: 11%\" /></colgroup>\n    <tbody>\n      <tr v-for=\"f in findings.slice(0, report.attackPaths.length > 1 ? 4 : 5)\">\n        <th>{{ f.ref }}</th>\n        <td class=\"fa-first-title\">{{ f.title }}</td>\n        <td><span class=\"sk-sev\" :data-sev=\"f.severity\">{{ f.severityLabel }}</span></td>\n        <td class=\"fa-first-page\"><template v-for=\"e in toc.filter((e) => e.title.startsWith(f.ref + ' ')).slice(0, 1)\">{{ lower(t(\"page\")) }} <span :data-for=\"e.id\"></span></template></td>\n      </tr>\n    </tbody>\n  </table>\n  <dl class=\"fa-voyage\">\n    <div v-if=\"report.engagement.startDate\"><dt>{{ t(\"testPeriod\") }}</dt><dd>{{ formatDate(report.engagement.startDate) }} <template v-if=\"report.engagement.endDate\">– {{ formatDate(report.engagement.endDate) }}</template></dd></div>\n    <div v-if=\"report.systems.length\"><dt>{{ t(\"system\") }}</dt><dd>{{ report.systems.slice(0, 4).map((x) => x.name).join(\", \") }}<template v-if=\"report.systems.length > 4\">, +{{ report.systems.length - 4 }}</template></dd></div>\n    <div v-if=\"report.team.length\"><dt>{{ t(\"team\") }}</dt><dd>{{ report.team.slice(0, 5).map((x) => x.name).join(\", \") }}</dd></div>\n  </dl>\n</div>\n",
+    "header": "<div class=\"sk-chrome sk-page-header fa-header\">\n  <span>{{ doc.title }}</span>\n  <span></span>\n  <span>{{ doc.reference }}</span>\n</div>\n",
+    "profile": "<!-- The same water from the side: a line dropped to every finding, and the sea floor that follows from them.\n     With more than forty findings the floor alone says how many lie how deep. -->\n<template v-for=\"shown in [findings.slice(0, 1000)]\">\n  <template v-for=\"wide in [1110 / shown.length]\">\n    <template v-for=\"marks in [shown.map((f, i) => ({ ref: f.ref, x: 290 + wide * (i + 0.5), y: 60 + 180 * (['info', 'low', 'medium', 'high', 'critical'].indexOf(f.severity) + min(0.8, max(0.3, f.cvss ? (f.cvss.score - [0, 0, 4, 7, 9][['info', 'low', 'medium', 'high', 'critical'].indexOf(f.severity)]) / [1, 4, 3, 2, 1][['info', 'low', 'medium', 'high', 'critical'].indexOf(f.severity)] : 0.5))) }))]\">\n      <svg class=\"fa-profile\" viewBox=\"0 0 1700 980\" width=\"642\" height=\"370\" role=\"img\" :aria-label=\"t('fathom.profile')\">\n        <template v-for=\"(level, i) in ['info', 'low', 'medium', 'high', 'critical']\">\n          <rect x=\"290\" :y=\"60 + 180 * i\" width=\"1110\" height=\"180\" :fill=\"'var(--d-sev-' + level + ')'\" />\n          <text x=\"0\" :y=\"60 + 180 * i + 102\" fill=\"var(--d-heading)\" font-family=\"var(--d-font-heading)\" font-style=\"italic\" font-size=\"42\">{{ t(level) }}</text>\n          <text v-if=\"report.sla[level]\" x=\"1430\" :y=\"60 + 180 * i + 100\" fill=\"var(--d-text)\" font-family=\"var(--d-font-body)\" font-size=\"34\">{{ report.sla[level] }} {{ t(\"days\") }}</text>\n        </template>\n        <path :d=\"'M290 ' + marks[0].y + 'H' + marks[0].x + marks.slice(1).map((m, i) => 'C' + (marks[i].x + wide / 2) + ' ' + marks[i].y + ' ' + (marks[i].x + wide / 2) + ' ' + m.y + ' ' + m.x + ' ' + m.y).join('') + 'H1400V960H290Z'\" :fill=\"s.land\" stroke=\"var(--d-primary)\" stroke-width=\"3\" />\n        <path d=\"M290 240H1400M290 420H1400M290 600H1400M290 780H1400\" stroke=\"var(--d-primary)\" stroke-opacity=\"0.2\" stroke-width=\"2\" stroke-dasharray=\"4 10\" />\n        <path d=\"M290 60H1400\" stroke=\"var(--d-primary)\" stroke-width=\"5\" />\n        <template v-for=\"m in shown.length > 40 ? [] : marks\">\n          <path :d=\"'M' + m.x + ' 60V' + m.y\" stroke=\"#ffffff\" stroke-width=\"7\" stroke-opacity=\"0.75\" />\n          <path :d=\"'M' + m.x + ' 60V' + m.y\" stroke=\"var(--d-primary)\" stroke-width=\"2.5\" />\n        </template>\n        <template v-for=\"p in report.attackPaths.slice(0, 3)\">\n          <template v-for=\"course in [p.steps.map((step) => marks.find((m) => m.ref === step.ref)).filter((m) => m)]\">\n            <template v-if=\"course.length\">\n              <template v-for=\"end in [{ x: course[course.length - 1].x, y: 60 + 180 * (['info', 'low', 'medium', 'high', 'critical'].indexOf(p.severity) + 0.86) }]\">\n                <polyline :points=\"course.concat([end]).map((c) => c.x + ',' + c.y).join(' ')\" fill=\"none\" stroke=\"#ffffff\" stroke-opacity=\"0.9\" stroke-width=\"13\" stroke-linejoin=\"round\" />\n                <polyline :points=\"course.concat([end]).map((c) => c.x + ',' + c.y).join(' ')\" fill=\"none\" stroke=\"var(--d-accent)\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-dasharray=\"26 12\" />\n                <circle v-for=\"c in course\" :cx=\"c.x\" :cy=\"c.y\" r=\"13\" fill=\"#ffffff\" stroke=\"var(--d-primary)\" stroke-width=\"6\" />\n                <circle :cx=\"end.x\" :cy=\"end.y\" r=\"24\" fill=\"var(--d-accent)\" stroke=\"#ffffff\" stroke-width=\"6\" />\n                <circle :cx=\"end.x\" :cy=\"end.y\" r=\"8\" fill=\"#ffffff\" />\n              </template>\n            </template>\n          </template>\n        </template>\n        <template v-for=\"m in shown.length > 40 ? [] : marks\">\n          <circle :cx=\"m.x\" :cy=\"m.y\" r=\"13\" fill=\"#ffffff\" stroke=\"var(--d-primary)\" stroke-width=\"6\" />\n          <text v-if=\"wide >= 74\" :x=\"m.x\" y=\"38\" text-anchor=\"middle\" fill=\"var(--d-heading)\" font-family=\"var(--d-font-body)\" font-size=\"32\" font-weight=\"600\">{{ m.ref }}</text>\n        </template>\n        <text x=\"1430\" y=\"38\" fill=\"var(--d-muted)\" font-family=\"var(--d-font-body)\" font-size=\"32\">{{ t(\"timeToFix\") }}</text>\n      </svg>\n    </template>\n  </template>\n</template>\n",
+    "vector": "<!-- A CVSS vector in words. More marks: easier to do, or worse when done. -->\n<template v-for=\"parts in [props.vector.split('/')]\">\n  <div class=\"fa-vector\">\n    <dl v-for=\"group in [\n      { name: t('fathom.vector.takes'), metrics: [\n        { keys: ['AV:'], name: t('fathom.vector.attackVector.name'), of: 4, values: { N: { name: t('fathom.vector.attackVector.network'), marks: 4 }, A: { name: t('fathom.vector.attackVector.adjacent'), marks: 3 }, L: { name: t('fathom.vector.attackVector.local'), marks: 2 }, P: { name: t('fathom.vector.attackVector.physical'), marks: 1 } } },\n        { keys: ['AC:'], name: t('fathom.vector.complexity.name'), of: 2, values: { L: { name: t('fathom.vector.complexity.low'), marks: 2 }, H: { name: t('fathom.vector.complexity.high'), marks: 1 } } },\n        { keys: ['AT:'], name: t('fathom.vector.requirements.name'), of: 2, values: { N: { name: t('fathom.vector.requirements.none'), marks: 2 }, P: { name: t('fathom.vector.requirements.present'), marks: 1 } } },\n        { keys: ['PR:'], name: t('fathom.vector.privileges.name'), of: 3, values: { N: { name: t('fathom.vector.privileges.none'), marks: 3 }, L: { name: t('fathom.vector.privileges.low'), marks: 2 }, H: { name: t('fathom.vector.privileges.high'), marks: 1 } } },\n        { keys: ['UI:'], name: t('fathom.vector.interaction.name'), of: 2, values: { N: { name: t('fathom.vector.interaction.none'), marks: 2 }, P: { name: t('fathom.vector.interaction.passive'), marks: 1 }, A: { name: t('fathom.vector.interaction.active'), marks: 1 }, R: { name: t('fathom.vector.interaction.required'), marks: 1 } } }] },\n      { name: t('fathom.vector.harms'), metrics: [\n        { keys: ['C:', 'VC:', 'SC:'], name: t('fathom.vector.confidentiality'), of: 2, values: { H: { name: t('fathom.vector.harm.high'), marks: 2 }, L: { name: t('fathom.vector.harm.low'), marks: 1 }, N: { name: t('fathom.vector.harm.none'), marks: 0 } } },\n        { keys: ['I:', 'VI:', 'SI:'], name: t('fathom.vector.integrity'), of: 2, values: { H: { name: t('fathom.vector.harm.high'), marks: 2 }, L: { name: t('fathom.vector.harm.low'), marks: 1 }, N: { name: t('fathom.vector.harm.none'), marks: 0 } } },\n        { keys: ['A:', 'VA:', 'SA:'], name: t('fathom.vector.availability'), of: 2, values: { H: { name: t('fathom.vector.harm.high'), marks: 2 }, L: { name: t('fathom.vector.harm.low'), marks: 1 }, N: { name: t('fathom.vector.harm.none'), marks: 0 } } }] }]\">\n      <div class=\"fa-vector-name\"><dt>{{ group.name }}</dt></div>\n      <template v-for=\"m in group.metrics\">\n        <div v-for=\"v in parts.filter((p) => m.keys.some((k) => p.startsWith(k))).map((p) => m.values[p.split(':')[1]]).filter((v) => v).sort((a, b) => b.marks - a.marks).slice(0, 1)\">\n          <dt>{{ m.name }}</dt>\n          <dd>{{ v.name }}</dd>\n          <dd class=\"fa-marks\" aria-hidden=\"true\"><i v-for=\"n in m.of\" :data-on=\"string(n <= v.marks)\"></i></dd>\n        </div>\n      </template>\n    </dl>\n  </div>\n</template>\n"
+   }
+  },
+  "colors": {
+   "accent": "#c2187a",
+   "border": "#cfdde2",
+   "heading": "#0b2740",
+   "link": "#17597a",
+   "muted": "#566a77",
+   "palette": [
+    "#0b2c49",
+    "#1f6a8c",
+    "#c2187a",
+    "#5fa6bf",
+    "#d9b44a",
+    "#a3cfdd"
+   ],
+   "primary": "#0b2c49",
+   "secondary": "#1f6a8c",
+   "surface": "#eef5f7",
+   "text": "#22333f"
+  },
+  "components": {
+   "calloutStyle": "tinted",
+   "radius": 0
+  },
+  "fonts": {
+   "body": "Source Sans 3",
+   "heading": "Source Serif 4"
+  },
+  "identity": {
+   "companyName": "Fjellvakt Security"
+  },
+  "page": {
+   "h1NewPage": false,
+   "margins": {
+    "bottom": 24,
+    "left": 20,
+    "right": 20,
+    "top": 24
+   }
+  },
+  "severity": {
+   "critical": "#0b2c49",
+   "high": "#1f6a8c",
+   "info": "#d3e8ee",
+   "low": "#a3cfdd",
+   "medium": "#5fa6bf",
+   "style": "solid"
+  },
+  "tables": {
+   "borderColor": "#cfdde2",
+   "headerBackground": "#eef5f7",
+   "stripe": "#f5f9fa",
+   "style": "minimal"
+  },
+  "toc": {
+   "leaders": "none"
+  },
+  "typography": {
+   "baseSize": 10.5,
+   "h1": {
+    "letterSpacing": -0.015,
+    "size": 26,
+    "spaceAfter": 12,
+    "spaceBefore": 34,
+    "weight": 500
+   },
+   "h2": {
+    "size": 15,
+    "spaceAfter": 7,
+    "spaceBefore": 22,
+    "weight": 550
+   },
+   "h3": {
+    "size": 12,
+    "weight": 600
+   },
+   "lineHeight": 1.5
+  }
+ },
+ "components": [],
+ "assets": []
+}

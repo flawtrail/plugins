@@ -1,0 +1,20 @@
+{
+ "format": "report-theme/1",
+ "id": "nordic",
+ "name": "Nordic",
+ "version": "1.0.0",
+ "description": "Serif body, grotesk headings, fjord blue. The default.",
+ "publisher": "Flawtrail",
+ "license": "MIT",
+ "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/nordic",
+ "demo": [
+  "identity.companyName"
+ ],
+ "tokens": {
+  "identity": {
+   "companyName": "Fjellvakt Security"
+  }
+ },
+ "components": [],
+ "assets": []
+}

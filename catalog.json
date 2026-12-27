@@ -1,20 +1,51 @@
 {
  "format": "flawtrail-catalog/1",
  "name": "Flawtrail",
- "sequence": 3,
- "issued": "2026-12-27T00:37:12.751Z",
- "expires": "2027-03-27T00:37:12.751Z",
+ "sequence": 4,
+ "issued": "2026-12-27T07:59:38.106Z",
+ "expires": "2027-03-27T07:59:38.106Z",
  "plugins": [
+  {
+   "id": "azure-devops",
+   "name": "Azure DevOps",
+   "description": "Makes Azure DevOps work items for released findings and keeps the two in step. For Azure DevOps Services and Azure DevOps Server.",
+   "publisher": "Flawtrail",
+   "icon": "list-checks",
+   "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#0b74b5\"/><rect x=\"15\" y=\"11\" width=\"40\" height=\"34\" rx=\"6\" fill=\"#8ecdf0\" transform=\"rotate(9 35 28)\"/><g transform=\"rotate(-6 32 34)\"><rect x=\"9\" y=\"18\" width=\"45\" height=\"34\" rx=\"6\" fill=\"#fff\"/><path d=\"M15 18h4v34h-4a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z\" fill=\"#ffb224\"/><path d=\"m25 30.5 3.4 3.4 6.6-7.4\" stroke=\"#0b74b5\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M40.5 30.5h7M26 43.5h21\" stroke=\"#a9cfe6\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></svg>\n",
+   "category": "tickets",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/azure-devops",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "ad3738868f7f752e666305a3e211da1603e1542370a522c449f9c57612cf1d89",
+     "size": 64656,
+     "file": "plugins/azure-devops-1.0.0.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.098Z",
+     "notes": "The first version. Work items for released findings in Azure DevOps Services and Server, comments when something happens in Flawtrail, and a retest when the work item is done.",
+     "minFlawtrail": "0.1.0-beta.12",
+     "permissions": [
+      "read:findings",
+      "write:remediation"
+     ],
+     "hosts": [
+      "{site}"
+     ],
+     "api": 1
+    }
+   ]
+  },
   {
    "id": "bloodhound",
    "name": "BloodHound",
    "description": "Turns BloodHound data about Active Directory into findings in triage, and proposes attack paths.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bloodhound",
    "icon": "waypoints",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#8f1d2c\"/><path d=\"M20 14c3-3 7-4 12-4s9 1 12 4c2 3 2.5 8 2.5 14 0 11-2.5 26-14.5 26S17.5 39 17.5 28c0-6 .5-11 2.5-14z\" fill=\"#f6d7b0\"/><path d=\"M21 12.5C12 13 7.5 22 7.5 33c0 7 2 12 5.5 12 5 0 7.5-7 8-15 .3-6 .5-13 0-17.5zM43 12.5c9 .5 13.5 9.5 13.5 20.5 0 7-2 12-5.5 12-5 0-7.5-7-8-15-.3-6-.5-13 0-17.5z\" fill=\"#b8733a\"/><circle cx=\"26\" cy=\"27\" r=\"2.6\" fill=\"#2a1410\"/><circle cx=\"38\" cy=\"27\" r=\"2.6\" fill=\"#2a1410\"/><path d=\"M32 42v5M26 49c2 1.8 4 1.8 6-2 2 3.8 4 3.8 6 2\" stroke=\"#2a1410\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><ellipse cx=\"32\" cy=\"38.5\" rx=\"6\" ry=\"4.5\" fill=\"#e5342b\"/></svg>\n",
    "category": "scanners",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bloodhound",
    "versions": [
     {
      "version": "1.0.2",
@@ -41,6 +72,31 @@
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bounty",
    "versions": [
+    {
+     "version": "1.2.0",
+     "sha256": "9834911a2f87149c42f94b5c64001c241d017b2f5bb08f92a9017f70cfa328f6",
+     "size": 549950,
+     "file": "plugins/bounty-1.2.0.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.100Z",
+     "notes": "- **Programmes** on the Bug bounty page shows each programme with two switches: *Bring in new reports* and *Skip triage*. The same two are on the engagement, under *Programme settings*.\n- *Skip triage* accepts findings that HackerOne or Bugcrowd has a report for, also those that wait already. They get their number and can be worked on. Only a person can turn it on.\n- A programme without an engagement needs one press: it makes the engagement, brings in every report and follows them from then on. Several programmes can be done together.\n- *Bring in* on that page does it right there, and says how far it is. A long list no longer waits 15 minutes for its next part.\n- It has two new permissions: to make engagements when you ask for one, and to take findings out of triage.",
+     "minFlawtrail": "0.1.0-beta.12",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "read:drafts",
+      "read:evidence",
+      "write:engagements",
+      "write:comments",
+      "write:triage",
+      "write:accept"
+     ],
+     "hosts": [
+      "api.hackerone.com",
+      "hacker-api.bugcrowd.com"
+     ],
+     "api": 1
+    },
     {
      "version": "1.1.0",
      "sha256": "44d4dcb0cec745c6719d6181f13ea2d9317d8a35081ba2640940e12abff88d19",
@@ -70,11 +126,11 @@
    "name": "Bugcrowd",
    "description": "Brings accepted submissions from your Bugcrowd programme, and shows on the finding where the submission stands.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bugcrowd",
    "icon": "bug",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#e8540c\"/><g transform=\"translate(18 25)\"><path d=\"M-10-3h-4M-10 4h-4M10-3h4M10 4h4\" stroke=\"#ffcfb1\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M-5-8a5 5 0 0 1 10 0z\" fill=\"#ffcfb1\"/><path d=\"M-9-5.5H9V3C9 9 5 13 0 13S-9 9-9 3z\" fill=\"#ffcfb1\"/></g><g transform=\"translate(46 25)\"><path d=\"M-10-3h-4M-10 4h-4M10-3h4M10 4h4\" stroke=\"#ffcfb1\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M-5-8a5 5 0 0 1 10 0z\" fill=\"#ffcfb1\"/><path d=\"M-9-5.5H9V3C9 9 5 13 0 13S-9 9-9 3z\" fill=\"#ffcfb1\"/></g><g transform=\"translate(32 38)\"><path d=\"M-15-4H-9M-16 5h7M-14 14l5-3M15-4H9M16 5H9M14 14l-5-3\" stroke=\"#e8540c\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M-7-14a7 7 0 0 1 14 0v2h5V4c0 9-5 15-12 15S-12 13-12 4v-16h5z\" fill=\"#fff\" stroke=\"#e8540c\" stroke-width=\"5\"/><path d=\"M-15-4H-9M-16 5h7M-14 14l5-3M15-4H9M16 5H9M14 14l-5-3\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M-6.5-12a6.5 6.5 0 0 1 13 0z\" fill=\"#fff\"/><path d=\"M-11-9h22V4c0 8.5-4.5 14-11 14S-11 12.5-11 4z\" fill=\"#fff\"/><path d=\"M0-9v27\" stroke=\"#e8540c\" stroke-width=\"2.4\"/><circle cx=\"-5\" cy=\"1\" r=\"2.2\" fill=\"#e8540c\"/><circle cx=\"5.5\" cy=\"6\" r=\"2.2\" fill=\"#e8540c\"/></g></svg>\n",
    "category": "bounty",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bugcrowd",
    "versions": [
     {
      "version": "1.1.0",
@@ -103,11 +159,11 @@
    "name": "CVE lookup",
    "description": "Shows the official severity, the likelihood of exploitation and known exploitation for the CVE numbers in a finding.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/cve-lookup",
    "icon": "scan-search",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#b45309\"/><path d=\"M12 15a5 5 0 0 1 5-5h20l11 11v8\" fill=\"none\"/><path d=\"M17 9h19l11 11v29a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z\" fill=\"#fff3dd\"/><path d=\"M36 9l11 11h-8a3 3 0 0 1-3-3z\" fill=\"#f0c98b\"/><path d=\"M20 25h12M20 33h7M20 41h6\" stroke=\"#d29a52\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><circle cx=\"39\" cy=\"38\" r=\"10.5\" fill=\"#fff\" stroke=\"#3b1d06\" stroke-width=\"4.2\"/><path d=\"m47 46 8 8\" stroke=\"#3b1d06\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"39\" cy=\"38\" r=\"4\" fill=\"#dc2626\"/></svg>\n",
    "category": "intelligence",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/cve-lookup",
    "versions": [
     {
      "version": "1.2.0",
@@ -136,11 +192,11 @@
    "name": "Example",
    "description": "Uses every way a plugin can extend Flawtrail, once. For people who write plugins.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/example",
    "icon": "blocks",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#5b45d6\"/><path d=\"M13 24a3.5 3.5 0 0 1 3.5-3.5h9A3.5 3.5 0 0 1 29 24v11.5h11.5A3.5 3.5 0 0 1 44 39v9a3.5 3.5 0 0 1-3.5 3.5h-24A3.5 3.5 0 0 1 13 48z\" fill=\"#fff\"/><path d=\"M13 35.5h16v16\" fill=\"none\" stroke=\"#5b45d6\" stroke-width=\"3\"/><rect x=\"35.5\" y=\"12.5\" width=\"16\" height=\"16\" rx=\"3.5\" fill=\"#ffd34d\"/></svg>\n",
    "category": "other",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/example",
    "versions": [
     {
      "version": "1.2.0",
@@ -169,11 +225,11 @@
    "name": "GitHub",
    "description": "Links findings to source code and to the pull request that fixes them. For GitHub.com and GitHub Enterprise Server.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/github",
    "icon": "git-merge",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#5b3fc4\"/><path d=\"M14 10h36a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z\" fill=\"#fff\"/><path d=\"M14 10h36a6 6 0 0 1 6 6v4H8v-4a6 6 0 0 1 6-6z\" fill=\"#d9d0ff\"/><circle cx=\"14.5\" cy=\"15\" r=\"1.9\" fill=\"#5b3fc4\"/><circle cx=\"20.5\" cy=\"15\" r=\"1.9\" fill=\"#5b3fc4\"/><path d=\"M21 29v16M21 31c0 8 7 7.5 19 7.5\" fill=\"none\" stroke=\"#5b3fc4\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"21\" cy=\"28\" r=\"4.6\" fill=\"#fff\" stroke=\"#5b3fc4\" stroke-width=\"3.6\"/><circle cx=\"21\" cy=\"46\" r=\"4.6\" fill=\"#fff\" stroke=\"#5b3fc4\" stroke-width=\"3.6\"/><circle cx=\"43.5\" cy=\"38.5\" r=\"6.5\" fill=\"#22c55e\"/><path d=\"m40.8 38.6 2 2 3.6-4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n",
    "category": "tools",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/github",
    "versions": [
     {
      "version": "1.1.0",
@@ -201,11 +257,11 @@
    "name": "GitHub Issues",
    "description": "Makes GitHub issues for released findings and keeps the two in step. For GitHub.com and GitHub Enterprise Server.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/github-issues",
    "icon": "circle-dot",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#14843c\"/><g transform=\"rotate(-8 32 32)\"><path d=\"M15 12h34a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H32l-9.5 8.5c-1 .9-2.5.2-2.5-1.1V47h-5a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z\" fill=\"#fff\"/><circle cx=\"25\" cy=\"29.5\" r=\"8.2\" fill=\"none\" stroke=\"#14843c\" stroke-width=\"4.2\"/><circle cx=\"25\" cy=\"29.5\" r=\"2.9\" fill=\"#14843c\"/><path d=\"M39.5 25h8M39.5 34h5\" stroke=\"#a5d9b5\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><circle cx=\"51.5\" cy=\"13\" r=\"6.5\" fill=\"#ffd34d\" stroke=\"#14843c\" stroke-width=\"3\"/></svg>\n",
    "category": "tickets",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/github-issues",
    "versions": [
     {
      "version": "1.2.0",
@@ -232,11 +288,11 @@
    "name": "HackerOne",
    "description": "Brings accepted reports from your HackerOne programme, and shows on the finding where the report stands.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/hackerone",
    "icon": "bug",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#1b1d24\"/><rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"14\" fill=\"none\" stroke=\"#4a4e5e\" stroke-width=\"2\"/><path d=\"M36 8C21 7 13.5 19 13.5 33c0 9-2.5 14-4.5 17 5 3.5 13.5 5.5 23 5.5S50 53.5 55 50c-2-3-4.5-8-4.5-17C50.5 23 47 17 42 14c-1-2.5-3-5-6-6z\" fill=\"#f4f4f6\"/><path d=\"M32 18.5c-7.5 0-10.5 7-10.5 14 0 8 4.5 14 10.5 14s10.5-6 10.5-14c0-7-3-14-10.5-14z\" fill=\"#1b1d24\"/><circle cx=\"27.5\" cy=\"33\" r=\"2.6\" fill=\"#fff\"/><circle cx=\"36.5\" cy=\"33\" r=\"2.6\" fill=\"#f43f5e\"/></svg>\n",
    "category": "bounty",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/hackerone",
    "versions": [
     {
      "version": "1.1.0",
@@ -265,11 +321,11 @@
    "name": "Jira",
    "description": "Creates Jira tickets for released findings and keeps the two in step. For Jira Cloud and Jira Data Center.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/jira",
    "icon": "square-kanban",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#1a5fe0\"/><g transform=\"rotate(-14 32 32)\"><path d=\"M10 22a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v5a5 5 0 0 0 0 10v5a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4v-5a5 5 0 0 0 0-10z\" fill=\"#fff\"/><path d=\"M42 22v3M42 30.5v3M42 39v3\" stroke=\"#1a5fe0\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"m19 32.5 4.5 4.5 9-10\" stroke=\"#1a5fe0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/></g><circle cx=\"51\" cy=\"14\" r=\"5.5\" fill=\"#4ade80\"/></svg>\n",
    "category": "tickets",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/jira",
    "versions": [
     {
      "version": "1.2.0",
@@ -323,11 +379,11 @@
    "name": "Markdown export",
    "description": "Downloads an engagement as Markdown: a folder with a file for every finding, or everything in one file.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/markdown-export",
    "icon": "file-text",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#334155\"/><rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"14\" fill=\"none\" stroke=\"#5b6b82\" stroke-width=\"2\"/><rect x=\"8\" y=\"17\" width=\"48\" height=\"30\" rx=\"6\" fill=\"#f8fafc\"/><path d=\"M15.5 39V25.5l7 8 7-8V39\" stroke=\"#1e293b\" stroke-width=\"4.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M43 25v13m-6-6 6 6.5 6-6.5\" stroke=\"#2563eb\" stroke-width=\"4.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/></svg>\n",
    "category": "export",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/markdown-export",
    "versions": [
     {
      "version": "1.0.5",
@@ -353,11 +409,11 @@
    "name": "Microsoft Teams",
    "description": "Posts in a Microsoft Teams channel what happens to findings, with a daily list of deadlines.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/teams",
    "icon": "messages-square",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#4a4fc4\"/><circle cx=\"44\" cy=\"27\" r=\"6.5\" fill=\"#b9bdf6\"/><path d=\"M37 37h12a6 6 0 0 1 6 6v4a7 7 0 0 1-7 7H37z\" fill=\"#b9bdf6\"/><circle cx=\"25\" cy=\"24\" r=\"8.5\" fill=\"#fff\"/><path d=\"M18 36h14a8 8 0 0 1 8 8v3a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8v-3a8 8 0 0 1 8-8z\" fill=\"#fff\"/><path d=\"M41 8h11a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-7l-4 3.5V19a4 4 0 0 1-4-4v-3a4 4 0 0 1 4-4z\" fill=\"#ffd34d\"/></svg>\n",
    "category": "messages",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/teams",
    "versions": [
     {
      "version": "1.1.0",
@@ -379,9 +435,39 @@
    ]
   },
   {
+   "id": "attack",
+   "name": "MITRE ATT&CK",
+   "description": "Puts MITRE ATT&CK techniques on findings and shows what a test covers, in Flawtrail and in the report.",
+   "publisher": "Flawtrail",
+   "icon": "grid-3x3",
+   "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#e3a008\"/><rect x=\"8\" y=\"10\" width=\"48\" height=\"44\" rx=\"7\" fill=\"#fff\"/><path d=\"M15 10h34a7 7 0 0 1 7 7v4H8v-4a7 7 0 0 1 7-7z\" fill=\"#3f2d06\"/><g stroke=\"#e3a008\" stroke-width=\"3.4\" stroke-linecap=\"round\"><path d=\"M14.5 15.6h6.5\"/><path d=\"M28.8 15.6h6.5\"/><path d=\"M43 15.6h6.5\"/></g><g fill=\"#fbe3a1\"><rect x=\"12\" y=\"25\" width=\"11.5\" height=\"7\" rx=\"2.2\"/><rect x=\"12\" y=\"35\" width=\"11.5\" height=\"7\" rx=\"2.2\"/><rect x=\"26.3\" y=\"25\" width=\"11.5\" height=\"7\" rx=\"2.2\"/><rect x=\"26.3\" y=\"45\" width=\"11.5\" height=\"5\" rx=\"2.2\"/><rect x=\"40.5\" y=\"25\" width=\"11.5\" height=\"7\" rx=\"2.2\"/></g><rect x=\"26.3\" y=\"35\" width=\"11.5\" height=\"7\" rx=\"2.2\" fill=\"#f0b429\"/><circle cx=\"46\" cy=\"42\" r=\"9.5\" fill=\"#fff\" stroke=\"#3f2d06\" stroke-width=\"3.6\"/><circle cx=\"46\" cy=\"42\" r=\"3.8\" fill=\"#dc2626\"/></svg>\n",
+   "category": "intelligence",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/attack",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "0b38f0d3e28f55114b6b6d016984b2cfe1d6f6468f473436e25706ffe7049440",
+     "size": 1088795,
+     "file": "plugins/attack-1.0.0.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.091Z",
+     "notes": "The first public version, with the whole of MITRE ATT&CK for Enterprise 20.2.",
+     "minFlawtrail": "0.1.0-beta.12",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "read:drafts"
+     ],
+     "hosts": [],
+     "api": 1
+    }
+   ]
+  },
+  {
    "id": "scanners",
    "name": "More scanners",
-   "description": "Imports results from Nmap, testssl.sh and OpenVAS / Greenbone into triage.",
+   "description": "Imports results from Nmap, testssl.sh, OpenVAS, Qualys, InsightVM, Acunetix, Invicti, Nikto, Prowler, ScoutSuite and PingCastle, and any CSV file you describe.",
    "publisher": "Flawtrail",
    "icon": "radar",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#0f6b63\"/><path d=\"M32 32 31.2 10.0A22 22 0 0 1 52.4 23.8z\" fill=\"#5eead4\" opacity=\".55\"/><g fill=\"none\" stroke=\"#d5fbf4\" stroke-width=\"3\"><circle cx=\"32\" cy=\"32\" r=\"22\"/><circle cx=\"32\" cy=\"32\" r=\"11\" opacity=\".65\"/></g><path d=\"M32 32 52.4 23.8\" stroke=\"#fff\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"23\" cy=\"41\" r=\"5\" fill=\"#fb4d3d\" stroke=\"#0f6b63\" stroke-width=\"2.4\"/></svg>\n",
@@ -389,6 +475,19 @@
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/scanners",
    "versions": [
+    {
+     "version": "1.1.0",
+     "sha256": "03eb665907f1776516c5f7a8ee6e08e587a50a9f57679b4f17ebc85eb2026344",
+     "size": 799184,
+     "file": "plugins/scanners-1.1.0.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.103Z",
+     "notes": "Eight more scanners:\n\n- **Qualys:** scan results and reports as XML or CSV, and WAS reports as XML.\n- **Rapid7 InsightVM / Nexpose:** XML Export 2.0.\n- **Acunetix** and **Invicti / Netsparker:** XML.\n- **Nikto:** JSON and XML.\n- **Prowler** and **ScoutSuite** for cloud accounts. Each check is one finding with its resources.\n- **PingCastle** for Active Directory. Each rule is one finding, with what to do about it.\n\nPasswords, keys and session cookies that a file shows in the usual ways are now left out of the evidence, for every scanner. The README says what that can't promise.\n\n**Your own CSV formats.** For tools that nothing else reads: choose an example in Settings, check which column is the title, the severity and so on, and see the findings that come out of it. Files like it are then recognised and imported like any other scan. You can edit, copy, turn off, delete and share formats.\n\nThis version needs Flawtrail 0.1.0-beta.12.",
+     "minFlawtrail": "0.1.0-beta.12",
+     "permissions": [],
+     "hosts": [],
+     "api": 1
+    },
     {
      "version": "1.0.3",
      "sha256": "5c99f85afe7edaf411051c33d21ac6ee3991bf18c46e9530ed309f5ef0d60993",
@@ -408,11 +507,11 @@
    "name": "Planning",
    "description": "Shows who tests what and when on a time line, warns when somebody is booked twice or away, and assigns testers.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/planner",
    "icon": "calendar-days",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#5a3fd6\"/><rect x=\"9\" y=\"12\" width=\"46\" height=\"43\" rx=\"7\" fill=\"#fff\"/><path d=\"M9 19a7 7 0 0 1 7-7h32a7 7 0 0 1 7 7v5H9z\" fill=\"#d9d2fb\"/><path d=\"M20 8v8M44 8v8\" stroke=\"#fff\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><g stroke-width=\"5.4\" stroke-linecap=\"round\"><path d=\"M17 31.5h14\" stroke=\"#5a3fd6\"/><path d=\"M28 39.5h19\" stroke=\"#10b981\"/><path d=\"M17 47.5h9\" stroke=\"#f59e0b\"/></g><circle cx=\"45\" cy=\"31.5\" r=\"3.6\" fill=\"#ef4444\"/></svg>\n",
    "category": "tools",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/planner",
    "versions": [
     {
      "version": "1.7.0",
@@ -433,15 +532,46 @@
    ]
   },
   {
+   "id": "servicenow",
+   "name": "ServiceNow",
+   "description": "Makes ServiceNow records for released findings and keeps the two in step. In the incident table, or in any other that you choose.",
+   "publisher": "Flawtrail",
+   "icon": "ticket",
+   "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#a8245c\"/><path d=\"M12 42a20 20 0 0 1 40 0z\" fill=\"#fff\"/><path d=\"M19.5 37a13 13 0 0 1 7-8.5\" stroke=\"#f3b6cf\" stroke-width=\"3.6\" stroke-linecap=\"round\" fill=\"none\"/><rect x=\"8\" y=\"45\" width=\"48\" height=\"7\" rx=\"3.5\" fill=\"#fff\"/><path d=\"M32 21v-4\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"15.5\" r=\"3.8\" fill=\"#fff\"/><path d=\"M46.5 20.5 50 17M41.5 15.5l1.5-4.5M51 26.5l4.5-1.5\" stroke=\"#ffd34d\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>\n",
+   "category": "tickets",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/servicenow",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "fa05cb71b16343fd32091bcfb02a56f82eb6a2e6d56f7b186e9c685310a6f764",
+     "size": 63920,
+     "file": "plugins/servicenow-1.0.0.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.104Z",
+     "notes": "The first version. Tickets for released findings in the incident table or any other, work notes when something happens in Flawtrail, and a retest when the ticket is done.",
+     "minFlawtrail": "0.1.0-beta.12",
+     "permissions": [
+      "read:findings",
+      "write:remediation"
+     ],
+     "hosts": [
+      "{site}"
+     ],
+     "api": 1
+    }
+   ]
+  },
+  {
    "id": "slack",
    "name": "Slack",
    "description": "Posts in a Slack channel what happens to findings, with a daily list of deadlines.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/slack",
    "icon": "hash",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#4b1650\"/><path d=\"M17 11h30a7 7 0 0 1 7 7v20a7 7 0 0 1-7 7H31L19.5 54c-1 .8-2.5.1-2.5-1.2V45a7 7 0 0 1-7-7V18a7 7 0 0 1 7-7z\" fill=\"#fff\"/><path d=\"M29 19l-3 18M38.5 19l-3 18M21.5 24.5h21M20.5 31.5h21\" fill=\"none\" stroke=\"#4b1650\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"51.5\" cy=\"13\" r=\"7\" fill=\"#fb3f6c\" stroke=\"#4b1650\" stroke-width=\"3\"/></svg>\n",
    "category": "messages",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/slack",
    "versions": [
     {
      "version": "1.1.0",
@@ -467,11 +597,11 @@
    "name": "Toolbox",
    "description": "Names hashes, decodes text step by step and reads JWTs. Everything stays in the browser.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/toolbox",
    "icon": "wrench",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#0b6aa8\"/><path d=\"M23 23v-5a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.4\"/><path d=\"M13 22h38a5 5 0 0 1 5 5v8H8v-8a5 5 0 0 1 5-5z\" fill=\"#ffd34d\"/><path d=\"M8 37.5h48V46a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z\" fill=\"#f6b91a\"/><path d=\"M8 34.5h48v4H8z\" fill=\"#0a3b5e\"/><rect x=\"26.5\" y=\"30.5\" width=\"11\" height=\"12\" rx=\"2.5\" fill=\"#fff\"/><circle cx=\"32\" cy=\"36.5\" r=\"2.6\" fill=\"#dc2626\"/></svg>\n",
    "category": "tools",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/toolbox",
    "versions": [
     {
      "version": "1.0.3",
@@ -488,5 +618,221 @@
    ]
   }
  ],
- "themes": []
+ "themes": [
+  {
+   "id": "assurance",
+   "name": "Assurance",
+   "description": "Its own layout, written as code: findings on the cover, rating blocks, a contact page.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/assurance",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "71d348ecf814b81f211da96ec19456b7daab47afb5dc9bf9c39258184843e9cb",
+     "size": 16045,
+     "file": "themes/assurance-1.0.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.104Z",
+     "notes": "- The first version."
+    }
+   ]
+  },
+  {
+   "id": "corporate",
+   "name": "Corporate",
+   "description": "All-sans, band cover, grid tables. Safe for any brand.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/corporate",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "beec33f18b92659f5588b6cb52900011060f331f8731643c67a42bfbe5e5b84a",
+     "size": 1161,
+     "file": "themes/corporate-1.0.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.104Z",
+     "notes": "- The first version."
+    }
+   ]
+  },
+  {
+   "id": "editorial",
+   "name": "Editorial",
+   "description": "Typographic cover, display serif, generous margins.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/editorial",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "e96e830f198d0f46cf10f140f531c8ef574885d24590eb4ac70994e570788e47",
+     "size": 1101,
+     "file": "themes/editorial-1.0.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.104Z",
+     "notes": "- The first version."
+    }
+   ]
+  },
+  {
+   "id": "fathom",
+   "name": "Fathom",
+   "description": "A sea chart of the findings: the deeper, the more serious. Attack paths are drawn as courses, scores are put in words.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/fathom",
+   "versions": [
+    {
+     "version": "1.1.0",
+     "sha256": "2c132d52419dc311b9120415a6bdeaf431e110067779b495936367f1f883900e",
+     "size": 56803,
+     "file": "themes/fathom-1.1.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.105Z",
+     "notes": "- The theme's own words can be translated: they are in Flawtrail's language files now. A report in English or Norwegian looks as it did.",
+     "minFlawtrail": "0.1.0-beta.12"
+    }
+   ]
+  },
+  {
+   "id": "flawtrail",
+   "name": "Flawtrail",
+   "description": "The product's own look: every finding is a dot on the logo's trail, red until somebody works on it and green when it is fixed.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/flawtrail",
+   "versions": [
+    {
+     "version": "1.1.0",
+     "sha256": "30498cffab52cb4fdf2ffa941d051f8b7a5346c7252a9b62bb796cb5376af8fc",
+     "size": 70970,
+     "file": "themes/flawtrail-1.1.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.105Z",
+     "notes": "- The theme's own words can be translated: they are in Flawtrail's language files now. A report in English or Norwegian looks as it did.",
+     "minFlawtrail": "0.1.0-beta.12"
+    }
+   ]
+  },
+  {
+   "id": "monogram",
+   "name": "Monogram",
+   "description": "Your initial, as large as the page and cut off by it. Every section opens with its number the same way.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/monogram",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "a7f4d938ea28be7d9f84a2b24cec19ff30281837f5280539f80ad5c68c33ece8",
+     "size": 30511,
+     "file": "themes/monogram-1.0.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.106Z",
+     "notes": "- The first version.",
+     "minFlawtrail": "0.1.0-beta.12"
+    }
+   ]
+  },
+  {
+   "id": "mosaic",
+   "name": "Mosaic",
+   "description": "Your name in squares, and after it a dot for each finding, as large as it is serious. A ring is one that is fixed.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/mosaic",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "90bf0591ff1e4063aff768f203c1b4da03da1294a540d12a5d8da40d731a4f5a",
+     "size": 37172,
+     "file": "themes/mosaic-1.0.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.106Z",
+     "notes": "- The first version.",
+     "minFlawtrail": "0.1.0-beta.12"
+    }
+   ]
+  },
+  {
+   "id": "nordic",
+   "name": "Nordic",
+   "description": "Serif body, grotesk headings, fjord blue. The default.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/nordic",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "d8b50114826ec7c2026d9f98741ea133861db82f5dd4fc298990c67b69bbfc2c",
+     "size": 436,
+     "file": "themes/nordic-1.0.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.104Z",
+     "notes": "- The first version."
+    }
+   ]
+  },
+  {
+   "id": "perimeter",
+   "name": "Perimeter",
+   "description": "For firms that test others: a floor plan with every finding as an open door, how you got in, and a statement the customer can show.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/perimeter",
+   "versions": [
+    {
+     "version": "1.1.0",
+     "sha256": "3c73e37dbf2c23a3067b8f1156d5e00ac79a1358d21e1e63584094c1c54f3256",
+     "size": 44376,
+     "file": "themes/perimeter-1.1.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.105Z",
+     "notes": "- The theme's own words can be translated: they are in Flawtrail's language files now. A report in English or Norwegian looks as it did.",
+     "minFlawtrail": "0.1.0-beta.12"
+    }
+   ]
+  },
+  {
+   "id": "stripes",
+   "name": "Stripes",
+   "description": "A stripe for each finding, as wide as it is serious. What is fixed is cut short, so the next report looks better than this one.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/stripes",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "051616cad95de80d19d5a604a06a408cadd03256725dc14f96943000e35ebbdc",
+     "size": 31958,
+     "file": "themes/stripes-1.0.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.105Z",
+     "notes": "- The first version.",
+     "minFlawtrail": "0.1.0-beta.12"
+    }
+   ]
+  },
+  {
+   "id": "technical",
+   "name": "Technical",
+   "description": "Plex family, numbered everything, striped tables.",
+   "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/technical",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "sha256": "9de03b916bbc4fae88cab2b593a7b826b5c4e381e2b6e55162b172d578f16348",
+     "size": 995,
+     "file": "themes/technical-1.0.0.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-27T07:59:38.104Z",
+     "notes": "- The first version."
+    }
+   ]
+  }
+ ]
 }

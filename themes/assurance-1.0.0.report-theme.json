@@ -1,0 +1,220 @@
+{
+ "format": "report-theme/1",
+ "id": "assurance",
+ "name": "Assurance",
+ "version": "1.0.0",
+ "description": "Its own layout, written as code: findings on the cover, rating blocks, a contact page.",
+ "publisher": "Flawtrail",
+ "license": "MIT",
+ "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/assurance",
+ "demo": [
+  "identity.companyName"
+ ],
+ "tokens": {
+  "code": {
+   "format": "flawtrail-theme-code@1",
+   "settings": {
+    "groups": [
+     {
+      "description": "Shown on the cover, in the footer and on the contact page.",
+      "fields": [
+       {
+        "token": "identity.companyName"
+       },
+       {
+        "token": "identity.logo"
+       },
+       {
+        "token": "identity.logoInverse"
+       },
+       {
+        "token": "identity.logoHeight"
+       }
+      ],
+      "icon": "stamp",
+      "section": "Brand",
+      "title": "Identity"
+     },
+     {
+      "fields": [
+       {
+        "token": "colors.primary"
+       },
+       {
+        "token": "colors.accent"
+       },
+       {
+        "token": "colors.heading"
+       },
+       {
+        "token": "colors.link"
+       }
+      ],
+      "section": "Brand",
+      "title": "Colours"
+     },
+     {
+      "fields": [
+       {
+        "default": "colour",
+        "key": "coverTone",
+        "label": "Background",
+        "options": [
+         {
+          "label": "Primary colour",
+          "value": "colour"
+         },
+         {
+          "label": "Paper",
+          "value": "paper"
+         }
+        ],
+        "type": "select"
+       },
+       {
+        "default": 46,
+        "key": "titleSize",
+        "label": "Title size",
+        "max": 72,
+        "min": 24,
+        "type": "number",
+        "unit": "pt"
+       },
+       {
+        "default": true,
+        "help": "Turn it off when the cover may be seen by people who shouldn't know the result.",
+        "key": "coverFindings",
+        "label": "Findings by severity on the cover",
+        "type": "boolean"
+       }
+      ],
+      "icon": "book-open",
+      "title": "Cover"
+     },
+     {
+      "fields": [
+       {
+        "default": true,
+        "key": "contents",
+        "label": "Table of contents",
+        "type": "boolean"
+       },
+       {
+        "default": "left",
+        "help": "Along these edges of every page after the cover.",
+        "key": "edge",
+        "label": "Accent bar",
+        "type": "sides"
+       },
+       {
+        "default": true,
+        "key": "showVector",
+        "label": "CVSS vector on findings",
+        "type": "boolean"
+       }
+      ],
+      "icon": "panel-top",
+      "title": "Pages"
+     },
+     {
+      "description": "The last page of the report.",
+      "fields": [
+       {
+        "default": true,
+        "key": "contactPage",
+        "label": "Add a contact page",
+        "type": "boolean"
+       },
+       {
+        "default": "Questions about this report",
+        "key": "contactTitle",
+        "label": "Heading",
+        "type": "text"
+       },
+       {
+        "default": "The people below ran the test and can explain any finding, help plan a fix, or arrange a retest.",
+        "key": "contactText",
+        "label": "Text",
+        "type": "textarea"
+       },
+       {
+        "default": "",
+        "key": "contactEmail",
+        "label": "Email address",
+        "type": "text"
+       }
+      ],
+      "icon": "mail",
+      "title": "Contact page"
+     },
+     {
+      "builtin": "type"
+     },
+     {
+      "builtin": "severity"
+     },
+     {
+      "builtin": "tables"
+     },
+     {
+      "builtin": "watermark"
+     },
+     {
+      "builtin": "labels"
+     }
+    ]
+   },
+   "styles": ".as-cover {\n  display: flex;\n  flex-direction: column;\n  padding: 20mm 20mm 18mm;\n  font-family: var(--d-font-heading);\n  color: var(--d-heading);\n  background: var(--d-bg);\n}\n.as-cover[data-tone=\"colour\"] {\n  color: {{ onColor(tokens.colors.primary) }};\n  background: var(--d-primary);\n}\n.as-cover-top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10mm;\n  min-height: var(--d-logo-h);\n  font-size: 11pt;\n}\n.as-logo { height: var(--d-logo-h); max-width: 70mm; object-fit: contain; object-position: left center; }\n.as-label { padding: 1mm 2.5mm; border: 0.75pt solid currentColor; font-size: 8.5pt; font-weight: 600; }\n.as-cover-title { margin-top: auto; }\n.as-cover-title h1 {\n  margin: 0;\n  font-size: {{ s.titleSize }}pt;\n  font-weight: 700;\n  line-height: 1;\n  letter-spacing: -0.025em;\n  text-wrap: balance;\n}\n.as-cover-title p { margin: 5mm 0 0; font-size: {{ round(s.titleSize * 0.36, 1) }}pt; line-height: 1.3; text-wrap: pretty; }\n\n.as-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5mm; margin-top: 14mm; }\n.as-strip > div { display: flex; flex-direction: column; gap: 5mm; padding: 3mm; }\n.as-strip strong { font-size: 22pt; font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; }\n.as-strip span { font-size: 8.5pt; font-weight: 550; line-height: 1.2; }\n{{#each [\"critical\", \"high\", \"medium\", \"low\", \"info\"] as level}}\n.as-strip > [data-sev=\"{{ level }}\"] { background: var(--d-sev-{{ level }}); color: var(--d-sev-{{ level }}-on); }\n.as-finding[data-sev=\"{{ level }}\"] .as-rating { background: var(--d-sev-{{ level }}); color: var(--d-sev-{{ level }}-on); }\n{{/each}}\n.as-strip > [data-none=\"true\"] { background: none; color: inherit; box-shadow: inset 0 0 0 0.75pt currentColor; opacity: 0.55; }\n\n.as-cover-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(32mm, 1fr)); gap: 5mm 8mm; margin: 12mm 0 0; font-size: 9pt; line-height: 1.35; }\n.as-cover-meta dt { opacity: 0.75; }\n.as-cover-meta dd { margin: 0.6mm 0 0; font-weight: 600; }\n\n.as-footer .as-page { text-align: right; font-weight: 650; color: var(--d-heading); font-variant-numeric: tabular-nums; }\n.as-footer > :nth-child(2) { text-align: center; }\n.as-header > :last-child { text-align: right; }\n\n.as-edge { position: absolute; inset: 0; background: var(--d-accent); }\n.as-edge[data-side=\"left\"] { right: auto; width: 3mm; }\n.as-edge[data-side=\"right\"] { left: auto; width: 3mm; }\n.as-edge[data-side=\"top\"] { bottom: auto; height: 3mm; }\n.as-edge[data-side=\"bottom\"] { top: auto; height: 3mm; }\n\n.as-finding-head {\n  display: grid;\n  grid-template-columns: 26mm 1fr;\n  margin: 0 0 5mm;\n  background: var(--d-surface);\n  font-family: var(--d-font-heading);\n}\n.as-rating { display: flex; flex-direction: column; justify-content: space-between; gap: 3mm; padding: 3mm; }\n.as-rating strong { font-size: 20pt; font-weight: 650; line-height: 1; overflow-wrap: anywhere; }\n.as-rating strong:only-child { font-size: 8.5pt; line-height: 1.2; }\n.as-rating span { font-size: 9pt; font-weight: 600; line-height: 1.2; }\n.as-finding-head dl { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 2.5mm 6mm; margin: 0; padding: 3mm 4mm; font-size: 9pt; line-height: 1.35; }\n.as-finding-head dt { color: var(--d-muted); font-size: 8pt; }\n.as-finding-head dd { margin: 0; color: var(--d-heading); overflow-wrap: anywhere; }\n.as-finding-head .as-wide { grid-column: 1 / -1; }\n.as-mono { font-family: var(--d-font-mono); font-size: 8pt; }\n\n.as-contact { font-family: var(--d-font-heading); color: var(--d-text); }\n.as-contact h1 { margin: 0 0 6mm; font-size: 22pt; font-weight: 700; line-height: 1.15; color: var(--d-heading); }\n.as-contact-text { max-width: 120mm; margin: 0 0 10mm; white-space: pre-line; }\n.as-contact table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }\n.as-contact th, .as-contact td { padding: 2.2mm 4mm 2.2mm 0; border-bottom: 0.5pt solid var(--d-border); text-align: left; vertical-align: top; }\n.as-contact-email { margin: 8mm 0 0; }\n.as-contact-email a { color: var(--d-link); }\n",
+   "templates": {
+    "background": "<!-- The accent bar: one strip per chosen edge. -->\n<template v-if=\"page.kind !== 'cover'\">\n  <div v-for=\"side in s.edge\" class=\"as-edge\" :data-side=\"side\"></div>\n</template>\n",
+    "contact": "<div class=\"sk-page-body as-contact\">\n  <h1>{{ s.contactTitle }}</h1>\n  <p class=\"as-contact-text\">{{ s.contactText }}</p>\n  <table v-if=\"report.team.length\">\n    <tbody>\n      <tr v-for=\"p in report.team\">\n        <th>{{ p.name }}</th>\n        <td>{{ p.role }}</td>\n        <td>{{ p.organisation }}</td>\n      </tr>\n    </tbody>\n  </table>\n  <p v-if=\"s.contactEmail\" class=\"as-contact-email\"><a :href=\"'mailto:' + s.contactEmail\">{{ s.contactEmail }}</a></p>\n</div>\n",
+    "contents": "<div class=\"sk-toc-title\" role=\"heading\" aria-level=\"1\">{{ t(\"contents\") }}</div>\n<ol class=\"sk-toc-list\">\n  <li v-for=\"e in toc\" class=\"sk-toc-entry\" :data-level=\"e.level\">\n    <a :href=\"e.href\">\n      <span v-if=\"e.number\" class=\"sk-toc-num\">{{ e.number }}</span>\n      <span class=\"sk-toc-text\">{{ e.title }}</span>\n      <span class=\"sk-toc-leader\" aria-hidden=\"true\"></span>\n      <span class=\"sk-toc-page\" :data-for=\"e.id\"></span>\n    </a>\n  </li>\n</ol>\n",
+    "cover": "<report-page kind=\"cover\" class=\"as-cover\" :data-tone=\"s.coverTone\">\n  <div class=\"as-cover-top\">\n    <img v-if=\"s.coverTone === 'colour' && tokens.identity.logoInverse\" :src=\"tokens.identity.logoInverse\" alt=\"\" class=\"as-logo\" />\n    <img v-else-if=\"s.coverTone !== 'colour' && tokens.identity.logo\" :src=\"tokens.identity.logo\" alt=\"\" class=\"as-logo\" />\n    <strong v-else>{{ tokens.identity.companyName }}</strong>\n    <span v-if=\"doc.label\" class=\"as-label\">{{ doc.label }}</span>\n  </div>\n\n  <div class=\"as-cover-title\">\n    <h1>{{ doc.title }}</h1>\n    <p v-if=\"doc.subtitle\">{{ doc.subtitle }}</p>\n  </div>\n\n  <theme-severity-strip v-if=\"s.coverFindings && findings.length\" />\n\n  <dl class=\"as-cover-meta\">\n    <div v-for=\"r in cover.rows.filter(x => !x.chip)\">\n      <dt>{{ r.label }}</dt>\n      <dd>{{ r.value }}</dd>\n    </div>\n  </dl>\n</report-page>\n",
+    "document": "<theme-cover />\n\n<report-flow v-if=\"s.contents && toc.length\" kind=\"toc\">\n  <theme-contents />\n</report-flow>\n\n<report-flow>\n  <report-body />\n</report-flow>\n\n<report-page v-if=\"s.contactPage\">\n  <theme-contact />\n</report-page>\n",
+    "evidence": "<template v-for=\"e in finding.evidence\">\n  <figure v-if=\"e.image\" class=\"sk-figure sk-c-evidence-img\" data-align=\"center\">\n    <img :src=\"e.image\" :alt=\"e.caption\" decoding=\"sync\" />\n    <figcaption v-if=\"e.caption\">{{ e.caption }}</figcaption>\n  </figure>\n  <div v-else class=\"sk-c-evidence\" :data-kind=\"e.kind\">\n    <p v-if=\"e.caption\" class=\"sk-c-evidence-caption\" data-keep>{{ e.caption }}</p>\n    <template v-if=\"e.kind === 'http'\">\n      <template v-if=\"e.request\">\n        <p class=\"sk-c-evidence-label\" data-keep>{{ t(\"request\") }}</p>\n        <pre class=\"sk-c-raw\"><code class=\"hljs\"><report-code language=\"http\" :content=\"e.request\" /></code></pre>\n      </template>\n      <template v-if=\"e.response\">\n        <p class=\"sk-c-evidence-label\" data-keep>{{ t(\"response\") }}</p>\n        <pre class=\"sk-c-raw\"><code class=\"hljs\"><report-code language=\"http\" :content=\"e.response\" /></code></pre>\n      </template>\n    </template>\n    <template v-else-if=\"e.kind === 'text'\">\n      <pre v-if=\"e.body\" class=\"sk-c-raw\"><code>{{ e.body }}</code></pre>\n    </template>\n    <p v-else-if=\"e.body\">{{ e.body }}</p>\n  </div>\n</template>\n",
+    "finding": "<div class=\"as-finding\" :data-sev=\"finding.severity\">\n  <div class=\"as-finding-head\" data-atom>\n    <div class=\"as-rating\">\n      <strong>{{ finding.cvss ? finding.cvss.scoreText : finding.severityLabel }}</strong>\n      <span v-if=\"finding.cvss\">{{ finding.severityLabel }}</span>\n    </div>\n    <dl>\n      <div v-if=\"finding.ratingNote\" class=\"as-wide\"><dt>{{ t(\"rating\") }}</dt><dd>{{ finding.ratingNote }}</dd></div>\n      <div v-if=\"finding.system\"><dt>{{ t(\"system\") }}</dt><dd>{{ finding.system }}</dd></div>\n      <div v-if=\"finding.status\"><dt>{{ t(\"status\") }}</dt><dd>{{ finding.statusLabel }}</dd></div>\n      <div v-if=\"finding.cwe\"><dt>{{ t(\"cwe\") }}</dt><dd>{{ finding.cwe }}</dd></div>\n      <div v-if=\"finding.owasp\"><dt>{{ t(\"owasp\") }}</dt><dd>{{ finding.owasp }}</dd></div>\n      <div v-for=\"x in finding.asked\" :class=\"x.text.length > 32 ? 'as-wide' : ''\"><dt>{{ x.label }}</dt><dd><a v-if=\"x.url\" :href=\"x.url\">{{ x.text }}</a><template v-else>{{ x.text }}</template></dd></div>\n      <div v-if=\"finding.affected.length\" class=\"as-wide\"><dt>{{ t(\"affected\") }}</dt><dd class=\"as-mono\">{{ finding.affected.join(\", \") }}</dd></div>\n      <div v-if=\"finding.cvss && s.showVector\" class=\"as-wide\"><dt>{{ t(\"cvss\") }} {{ finding.cvss.version }}</dt><dd class=\"as-mono\">{{ finding.cvss.vector }}</dd></div>\n    </dl>\n  </div>\n  <template v-if=\"finding.description\">\n    <h4 class=\"sk-c-finding-h\">{{ t(\"description\") }}</h4>\n    <report-rich :content=\"finding.description\" />\n  </template>\n  <template v-if=\"finding.impact\">\n    <h4 class=\"sk-c-finding-h\">{{ t(\"impact\") }}</h4>\n    <report-rich :content=\"finding.impact\" />\n  </template>\n  <template v-if=\"finding.steps\">\n    <h4 class=\"sk-c-finding-h\">{{ t(\"stepsToReproduce\") }}</h4>\n    <report-rich :content=\"finding.steps\" />\n  </template>\n  <template v-if=\"finding.evidence.length\">\n    <h4 class=\"sk-c-finding-h\">{{ t(\"evidence\") }}</h4>\n    <theme-evidence />\n  </template>\n  <template v-if=\"finding.recommendation\">\n    <h4 class=\"sk-c-finding-h\">{{ t(\"recommendation\") }}</h4>\n    <report-rich :content=\"finding.recommendation\" />\n  </template>\n  <template v-if=\"finding.references.length\">\n    <h4 class=\"sk-c-finding-h\">{{ t(\"references\") }}</h4>\n    <ul class=\"sk-c-refs\">\n      <li v-for=\"r in finding.references\">\n        <a v-if=\"r.url\" :href=\"r.url\">{{ r.text }}</a>\n        <template v-else>{{ r.text }}</template>\n      </li>\n    </ul>\n  </template>\n  <template v-if=\"finding.retest\">\n    <h4 class=\"sk-c-finding-h\">{{ t(\"retest\") }}</h4>\n    <p class=\"sk-c-retest\" :data-result=\"finding.retest.result\">\n      <strong>{{ t(finding.retest.passed ? \"fixed\" : \"notFixed\") }}.</strong> {{ t(\"retested\") }}{{ finding.retest.dateText ? \" \" + finding.retest.dateText : \"\" }}{{ finding.retest.tester ? \" \" + t(\"by\") + \" \" + finding.retest.tester : \"\" }}.\n    </p>\n    <report-rich :content=\"finding.retest.note\" />\n  </template>\n</div>\n",
+    "footer": "<div class=\"sk-chrome sk-page-footer as-footer\">\n  <span>{{ tokens.identity.companyName }}</span>\n  <span>{{ doc.label }}</span>\n  <span class=\"as-page\">{{ page.number }} / {{ page.total }}</span>\n</div>\n",
+    "header": "<div class=\"sk-chrome sk-page-header as-header\">\n  <span>{{ doc.reference }}</span>\n  <span></span>\n  <span>{{ doc.title }}</span>\n</div>\n",
+    "severity-strip": "<div class=\"as-strip\">\n  <div v-for=\"level in ['critical', 'high', 'medium', 'low', 'info']\" :data-sev=\"level\" :data-none=\"string(count(findings, f => f.severity === level) === 0)\">\n    <strong>{{ count(findings, f => f.severity === level) }}</strong>\n    <span>{{ t(level) }}</span>\n  </div>\n</div>\n"
+   }
+  },
+  "colors": {
+   "accent": "#e0a526",
+   "border": "#d3dcda",
+   "heading": "#122625",
+   "link": "#17605c",
+   "palette": [
+    "#143c3a",
+    "#e0a526",
+    "#5b8f8a",
+    "#a3482f",
+    "#8fa9a6",
+    "#6a6f3d"
+   ],
+   "primary": "#143c3a",
+   "surface": "#eff3f2",
+   "text": "#24302f"
+  },
+  "fonts": {
+   "body": "Hanken Grotesk",
+   "heading": "Hanken Grotesk"
+  },
+  "identity": {
+   "companyName": "Fjellvakt Security"
+  },
+  "typography": {
+   "baseSize": 10,
+   "h1": {
+    "size": 24,
+    "weight": 700
+   },
+   "h2": {
+    "size": 15,
+    "weight": 700
+   },
+   "lineHeight": 1.5
+  }
+ },
+ "components": [],
+ "assets": []
+}

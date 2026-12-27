@@ -1,0 +1,280 @@
+{
+ "format": "report-theme/1",
+ "id": "stripes",
+ "name": "Stripes",
+ "version": "1.0.0",
+ "description": "A stripe for each finding, as wide as it is serious. What is fixed is cut short, so the next report looks better than this one.",
+ "publisher": "Flawtrail",
+ "license": "MIT",
+ "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/stripes",
+ "minFlawtrail": "0.1.0-beta.12",
+ "demo": [
+  "identity.companyName"
+ ],
+ "tokens": {
+  "code": {
+   "format": "flawtrail-theme-code@1",
+   "settings": {
+    "groups": [
+     {
+      "description": "Shown on the cover and at the foot of every page.",
+      "fields": [
+       {
+        "token": "identity.companyName"
+       },
+       {
+        "token": "identity.logo"
+       },
+       {
+        "token": "identity.logoHeight"
+       }
+      ],
+      "icon": "stamp",
+      "section": "Brand",
+      "title": "Identity"
+     },
+     {
+      "description": "Links, boxes and the lighter shades follow from the colour of the stripes.",
+      "fields": [
+       {
+        "label": "Stripes",
+        "token": "colors.primary"
+       },
+       {
+        "default": "brand",
+        "help": "The colours of each severity are under Severity.",
+        "key": "colouring",
+        "label": "Colour the stripes by",
+        "options": [
+         {
+          "label": "Your colour",
+          "value": "brand"
+         },
+         {
+          "label": "Severity",
+          "value": "severity"
+         }
+        ],
+        "type": "select"
+       },
+       {
+        "token": "colors.heading"
+       },
+       {
+        "token": "colors.text"
+       },
+       {
+        "label": "Paper",
+        "token": "colors.background"
+       }
+      ],
+      "section": "Brand",
+      "title": "Colours"
+     },
+     {
+      "fields": [
+       {
+        "default": 44,
+        "help": "Long titles are set smaller automatically.",
+        "key": "titleSize",
+        "label": "Title size",
+        "max": 60,
+        "min": 22,
+        "type": "number",
+        "unit": "pt"
+       },
+       {
+        "default": true,
+        "help": "Turn it off when the cover may be seen by people who shouldn't know the result. It has one wide stripe then.",
+        "key": "coverFindings",
+        "label": "A stripe for each finding",
+        "type": "boolean"
+       },
+       {
+        "token": "cover.showDate"
+       },
+       {
+        "token": "cover.showVersion"
+       },
+       {
+        "token": "cover.showCustomer"
+       },
+       {
+        "token": "cover.showAuthor"
+       },
+       {
+        "token": "cover.showReference"
+       },
+       {
+        "token": "cover.showLabel"
+       }
+      ],
+      "icon": "book-open",
+      "title": "Cover"
+     },
+     {
+      "fields": [
+       {
+        "default": true,
+        "help": "One page with the most serious findings, how far each has come, and where to read about it.",
+        "key": "list",
+        "label": "The findings after the cover",
+        "type": "boolean"
+       },
+       {
+        "default": true,
+        "key": "contents",
+        "label": "Table of contents",
+        "type": "boolean"
+       },
+       {
+        "token": "page.h1NewPage"
+       }
+      ],
+      "icon": "panel-top",
+      "title": "Pages"
+     },
+     {
+      "description": "Who to ask, under the stripes as they look when everything is fixed.",
+      "fields": [
+       {
+        "default": true,
+        "key": "back",
+        "label": "Add a last page",
+        "type": "boolean"
+       },
+       {
+        "help": "Empty: “Questions about this report?”, in the report's language.",
+        "key": "backTitle",
+        "label": "Heading",
+        "type": "text"
+       },
+       {
+        "help": "Empty: that the people below can explain a finding or test again.",
+        "key": "backText",
+        "label": "Text",
+        "type": "textarea"
+       },
+       {
+        "key": "backEmail",
+        "label": "Email address",
+        "type": "text"
+       }
+      ],
+      "icon": "mail",
+      "title": "Last page"
+     },
+     {
+      "builtin": "severity"
+     },
+     {
+      "builtin": "type"
+     },
+     {
+      "builtin": "page"
+     },
+     {
+      "builtin": "tables"
+     },
+     {
+      "builtin": "watermark"
+     },
+     {
+      "builtin": "labels"
+     }
+    ]
+   },
+   "styles": "/* The page has two columns. Stripes come into the left one from the edge of the page,\n   and the text stands in the right one. */\n.sk-page, .sk-prose {\n  --st: {{ tokens.colors.primary }};\n  --st-ink: {{ onColor(tokens.colors.primary) }};\n  --st-text: {{ readable(tokens.colors.primary, tokens.colors.background) }};\n  --st-tint: {{ mix(tokens.colors.primary, tokens.colors.background, 0.93) }};\n  --st-edge: {{ tokens.page.margins.left }}mm;\n  --st-side: calc(var(--st-edge) - 20mm);\n  --d-link: var(--st-text);\n}\n\n/* Cover */\n.st-cover, .st-back { display: flex; flex-direction: column; background: var(--d-bg); color: var(--d-heading); font-family: var(--d-font-body); }\n.st-bars { display: block; flex: 1 1 0; min-height: 0; width: 100%; }\n.st-cover-text { display: flex; flex-direction: column; flex: none; box-sizing: border-box; min-height: 37.4%; padding: 10mm 20mm 14mm; }\n.st-cover-text h1 { margin: 0; font-family: var(--d-font-heading); font-weight: 800; line-height: 1; letter-spacing: -0.048em; text-wrap: balance; overflow-wrap: break-word; }\n.st-cover-sub { margin: 3.5mm 0 0; font-size: 15pt; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }\n.st-cover-from { display: flex; align-items: flex-end; justify-content: space-between; gap: 10mm; margin-top: auto; padding-top: 8mm; }\n.st-cover-from strong { font-family: var(--d-font-heading); font-size: 14pt; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }\n.st-logo { display: block; height: var(--d-logo-h); max-width: 70mm; object-fit: contain; object-position: left bottom; }\n.st-cover-note { flex: none; max-width: 84mm; margin: 0; font-size: 8.5pt; line-height: 1.4; text-align: right; text-wrap: balance; color: var(--d-muted); }\n.st-cover-rows { display: flex; justify-content: space-between; gap: 6mm; margin: 6mm 0 0; font-size: 8.5pt; line-height: 1.4; }\n.st-cover-rows dt { color: var(--d-muted); }\n.st-cover-rows dd { margin: 0; font-weight: 600; }\n\n/* What was found, one stripe under the other */\n.st-list-page { font-family: var(--d-font-body); color: var(--d-text); }\n.st-title, .sk-toc-title { margin: 0; font-family: var(--d-font-heading); font-size: 32pt; font-weight: 800; line-height: 1.02; letter-spacing: -0.048em; color: var(--d-heading); text-wrap: balance; }\n.st-lead { margin: 3mm 0 0; font-size: 12.5pt; line-height: 1.4; color: var(--d-heading); }\n.st-list { width: 100%; margin: 11mm 0 0; border-collapse: collapse; table-layout: fixed; }\n.st-list td { position: relative; padding: 0 0 6mm; vertical-align: top; }\n.st-stripe { position: absolute; top: 0.9mm; left: calc(-1 * var(--st-edge)); width: calc(var(--st-edge) - 6mm); }\n.st-stripe[data-short=\"true\"] { width: 18mm; }\n.st-list a { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--d-font-heading); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--d-heading); text-decoration: none; text-wrap: balance; }\n{{#each [[\"critical\", 15], [\"high\", 14], [\"medium\", 12.5], [\"low\", 11], [\"info\", 10]] as size}}\n.st-list [data-sev=\"{{ size[0] }}\"] a { font-size: {{ size[1] }}pt; }\n{{/each}}\n.st-list p { margin: 0.8mm 0 0; font-size: 9pt; line-height: 1.4; color: var(--d-muted); }\n.st-list td.st-list-page-no { padding-top: 0.3mm; font-size: 10pt; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: var(--d-heading); }\n.st-more { margin: 0; font-size: 9pt; color: var(--d-muted); }\n.st-about { position: absolute; right: 0; bottom: 0; left: calc(-1 * var(--st-side)); display: flex; justify-content: space-between; gap: 8mm; margin: 0; font-size: 8.5pt; line-height: 1.45; }\n.st-about dt { color: var(--d-muted); }\n.st-about dd { margin: 0; font-weight: 600; color: var(--d-heading); }\n\n/* Contents: page numbers in the left column */\n.sk-toc-title { margin-bottom: 11mm; }\n.sk-toc-entry[data-level] { margin: 0; }\n.sk-toc-entry[data-level] a { position: relative; padding-left: 0; }\n.sk-toc-entry .sk-toc-page { position: absolute; top: 0; left: calc(-1 * var(--st-side)); min-width: 0; text-align: left; font-weight: inherit; }\n.sk-toc-entry[data-level=\"1\"] { padding: 4mm 0 1.2mm; font-size: 14pt; font-weight: 750; line-height: 1.25; letter-spacing: -0.025em; color: var(--d-heading); }\n.sk-toc-entry[data-level=\"1\"]:first-child { padding-top: 0; }\n.sk-toc-entry[data-level=\"1\"] a { color: var(--d-heading); }\n.sk-toc-entry[data-level=\"2\"] { padding: 0.7mm 0; font-size: 10pt; line-height: 1.4; }\n.sk-toc-entry[data-level=\"3\"] { padding: 0.5mm 0; font-size: 9pt; line-height: 1.4; }\n\n/* Body */\n.sk-prose > h1 { position: relative; line-height: 1.04; }\n.sk-prose > h1 > .sk-hnum { position: absolute; top: 0; left: calc(-1 * var(--st-side)); min-width: 0; margin: 0; color: var(--d-heading); }\n.sk-prose > h2 { position: relative; line-height: 1.18; word-spacing: 0.06em; }\n.sk-prose > h2 > .sk-hnum { position: absolute; top: 0.3em; left: calc(-1 * var(--st-side)); min-width: 0; margin: 0; font-size: 0.72em; font-weight: 600; letter-spacing: 0; }\n/* A stripe takes the place of the number of a finding. */\n.sk-prose > h2:has(+ .sk-cmp .st-finding) > .sk-hnum { display: none; }\n.sk-prose > h2:has(+ .sk-cmp .st-finding)::before { content: \"\"; position: absolute; top: 0.24em; left: calc(-1 * var(--st-edge)); width: calc(var(--st-edge) - 6mm); }\n.sk-prose > h2:has(+ .sk-cmp .st-finding[data-short=\"true\"])::before { width: 18mm; }\n{{#each [[\"critical\", 9.5], [\"high\", 7.8], [\"medium\", 5.5], [\"low\", 3], [\"info\", 1.3]] as level}}\n.sk-prose > h2:has(+ .sk-cmp .st-finding[data-sev=\"{{ level[0] }}\"])::before { height: {{ level[1] }}mm; background: {{ s.colouring === \"severity\" ? tokens.severity[level[0]] : tokens.colors.primary }}; }\n.sk-prose > h2:has(+ .sk-cmp .st-finding[data-sev=\"{{ level[0] }}\"][data-short=\"true\"])::before { background: {{ mix(s.colouring === \"severity\" ? tokens.severity[level[0]] : tokens.colors.primary, tokens.colors.background, 0.55) }}; }\n{{/each}}\n/* Tables and other components use both columns. */\n.sk-prose > .sk-cmp { margin-bottom: 6mm; }\n.sk-prose > .sk-cmp:has(> .sk-table-wrap, > table, > .sk-c-sevsum), .sk-prose > .sk-table-wrap { margin-left: calc(-1 * var(--st-side)); }\n.sk-prose > p + .sk-cmp { margin-top: 6mm; }\n.sk-prose table:not(.sk-c-table) :is(th, td):first-child { padding-left: 0; }\n.sk-prose table:not(.sk-c-table) :is(th, td):last-child { padding-right: 0; }\n.sk-c-ref { font-variant-numeric: proportional-nums; }\n.sk-prose .sk-callout:not([data-tone=\"success\"], [data-tone=\"warning\"], [data-tone=\"danger\"]) { background: var(--st-tint); }\n.sk-prose .sk-callout:not([data-tone=\"success\"], [data-tone=\"warning\"], [data-tone=\"danger\"]) > p:first-child > strong:first-child { color: var(--d-heading); }\n.sk-prose pre, .sk-prose code { background: var(--st-tint); border-color: transparent; }\n\n/* How serious something is: a short stripe and the word for it */\n.sk-sev { padding: 0; background: none; color: var(--d-heading); font-size: 1em; font-weight: 550; letter-spacing: -0.005em; }\n.sk-sev::before { content: \"\"; display: inline-block; width: 2.4mm; margin-right: 1.5mm; vertical-align: -0.05em; background: var(--st); }\n{{#each [[\"critical\", 3.6], [\"high\", 2.9], [\"medium\", 2.1], [\"low\", 1.2], [\"info\", 0.5]] as level}}\n.sk-sev[data-sev=\"{{ level[0] }}\"]::before { height: {{ level[1] }}mm; {{#if s.colouring === \"severity\"}} background: {{ tokens.severity[level[0]] }}; {{/if}} }\n{{/each}}\n/* \"Informational\" is as wide as its column. */\n.sk-c-table .sk-sev { font-size: 0.92em; letter-spacing: -0.015em; }\n.sk-c-table .sk-sev::before { width: 2.2mm; margin-right: 1.2mm; }\n.sk-prose .sk-c-findings :is(td:has(> .sk-sev), th:nth-child(3)) { padding-left: 0.5mm; }\n.sk-c-sevsum-figs { align-items: end; }\n{{#each [[\"critical\", 7], [\"high\", 5.6], [\"medium\", 3.9], [\"low\", 2], [\"info\", 0.8]] as level}}\n.sk-c-sevsum-fig[data-sev=\"{{ level[0] }}\"] { border-top: {{ level[1] }}mm solid {{ s.colouring === \"severity\" ? tokens.severity[level[0]] : tokens.colors.primary }}; }\n.sk-c-sevsum-fig[data-sev=\"{{ level[0] }}\"][data-zero] { border-top-color: transparent; }\n{{/each}}\n.sk-c-sevsum-bar { display: none; }\n\n/* A finding */\n.st-head { display: grid; grid-template-columns: calc(var(--st-side) - 6mm) minmax(0, 1fr); column-gap: 6mm; align-items: start; margin: 1mm 0 6mm calc(-1 * var(--st-side)); font-family: var(--d-font-body); }\n.st-head .st-score { margin: 0; color: var(--d-heading); }\n/* A title of one line is not as high as the widest stripe beside it. */\n.st-finding[data-sev=\"critical\"] .st-score { padding-top: 3mm; }\n.st-finding[data-sev=\"high\"] .st-score { padding-top: 1.4mm; }\n.st-score strong { display: block; font-family: var(--d-font-heading); font-size: 30pt; font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: proportional-nums; }\n.st-score span { display: block; margin-top: 1.6mm; font-size: 10pt; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }\n.st-facts { margin: 0; font-size: 9pt; line-height: 1.4; }\n.st-facts > div { display: grid; grid-template-columns: 25mm minmax(0, 1fr); column-gap: 3mm; padding: 0.55mm 0; }\n.st-facts dt { color: var(--d-muted); }\n.st-facts dd { margin: 0; color: var(--d-heading); overflow-wrap: anywhere; }\n.st-mono { font-family: var(--d-font-mono); font-size: 7.5pt; line-height: 1.65; }\n.st-part { padding-bottom: 4.5mm; }\n.st-part[data-split=\"head\"], .st-part[data-split=\"mid\"] { padding-bottom: 0; }\n.st-part > :last-child { margin-bottom: 0; }\n.st-part > h4 { margin: 0 0 1.2mm; font-family: var(--d-font-heading); font-size: 11pt; font-weight: 750; line-height: 1.35; letter-spacing: -0.018em; color: var(--d-heading); }\n/* What to do about it lies on a stripe across the page. */\n.st-fix { margin: 1.5mm calc(-1 * {{ tokens.page.margins.right }}mm) 6mm calc(-1 * var(--st-edge)); padding: 5.5mm {{ tokens.page.margins.right }}mm 5.5mm var(--st-edge); background: var(--st-tint); }\n.st-fix[data-split] { padding-block: 5.5mm; }\n.st-fix[data-split=\"head\"] { margin-bottom: 0; }\n.st-fix[data-split=\"mid\"] { margin-block: 0; }\n.st-fix[data-split=\"tail\"] { margin-top: 0; }\n\n/* Attack paths */\n.sk-c-path .sk-c-path-n { border: 0; border-radius: 0; background: var(--st); color: var(--st-ink); }\n.sk-c-path .sk-c-path-end .sk-c-path-n { background: var(--d-heading); box-shadow: none; }\n.sk-c-path-steps > li::before { background: var(--st); }\n.sk-c-initials { background: var(--st-tint); color: var(--d-heading); }\n\n.st-small { position: absolute; top: 0; left: calc(-1 * var(--st-side)); width: calc(var(--st-side) - 6mm); height: 11mm; }\n.st-small .st-bars { height: 100%; }\n.st-header, .st-footer { font-family: var(--d-font-body); }\n.st-header { grid-template-columns: minmax(0, 1fr) auto; }\n.st-footer { left: 20mm; grid-template-columns: calc(var(--st-side) - 6mm) 1fr auto; }\n.st-footer strong { font-weight: 750; color: var(--d-heading); font-variant-numeric: tabular-nums; }\n\n/* The last page */\n.st-back-top { position: relative; display: flex; flex: 1 1 0; min-height: 0; }\n.st-back-top p { position: absolute; top: 41.9%; left: 20mm; margin: 5mm 0 0; font-size: 8.5pt; line-height: 1.45; color: var(--d-muted); }\n.st-back-text { flex: none; box-sizing: border-box; min-height: 37.4%; padding: 0 20mm 16mm; font-size: 11pt; line-height: 1.5; }\n.st-back-text h1 { margin: 0 0 4mm; font-family: var(--d-font-heading); font-size: 28pt; font-weight: 800; line-height: 1.04; letter-spacing: -0.048em; text-wrap: balance; }\n.st-back-text p { max-width: 136mm; margin: 0 0 8mm; white-space: pre-line; }\n.st-back-text table { width: 100%; margin: 0 0 8mm; border-collapse: collapse; font-size: 9.5pt; line-height: 1.35; }\n.st-back-text :is(th, td) { padding: 1.8mm 4mm 1.8mm 0; border-bottom: 0.5pt solid var(--d-border); text-align: left; vertical-align: baseline; }\n.st-back-text th { font-weight: 700; }\n.st-back-text a { color: inherit; }\n.st-back-text > :last-child { margin-bottom: 0; }\n",
+   "templates": {
+    "back": "<template v-for=\"shown in [s.coverFindings ? findings.filter((f) => f.status !== 'false_positive') : []]\">\n  <div class=\"st-back-top\">\n    <theme-bars :findings=\"shown\" :short=\"true\" :label=\"tokens.identity.companyName\" />\n    <p v-if=\"shown.some((f) => !(f.status === 'resolved' || (f.retest && f.retest.passed) ? true : false))\">{{ t(\"stripes.whenFixed\") }}</p>\n  </div>\n</template>\n<div class=\"st-back-text\">\n  <h1>{{ s.backTitle || t(\"covers.questions\") }}</h1>\n  <p>{{ s.backText || t(\"covers.ask\") }}</p>\n  <table v-if=\"report.team.length\">\n    <tbody>\n      <tr v-for=\"p in report.team.slice(0, 8)\">\n        <th>{{ p.name }}</th>\n        <td>{{ p.role }}</td>\n        <td>{{ p.organisation }}</td>\n      </tr>\n    </tbody>\n  </table>\n  <p v-if=\"s.backEmail\"><a :href=\"'mailto:' + s.backEmail\">{{ s.backEmail }}</a></p>\n</div>\n",
+    "bars": "<!-- The stripes, side by side from the left edge. Without findings to show, it is one as wide as the page. -->\n<template v-for=\"shown in [props.findings.filter((f) => f.status !== 'false_positive').map((f) => ({ f: f, level: ['critical', 'high', 'medium', 'low', 'info'].indexOf(f.severity), score: f.cvss ? f.cvss.score : 0 })).sort((a, b) => a.level - b.level || b.score - a.score).map((x) => x.f).slice(0, 80).sort((a, b) => a.number - b.number).map((f) => ({ level: f.severity, wide: [{ critical: [9, 9.5, 10], high: [7, 8, 8.9], medium: [4, 5.5, 6.9], low: [2, 3, 3.9], info: [1.3, 1.3, 1.3] }[f.severity]].map((r) => f.cvss ? max(r[0], min(r[2], f.cvss.score)) : r[1])[0], short: props.short || (f.status === 'resolved' || (f.retest && f.retest.passed) ? true : false) }))]\">\n  <template v-for=\"gap in [min(50, 700 / max(1, shown.length))]\">\n    <template v-for=\"unit in [[sum(shown, (x) => x.wide)].map((all) => all < 11 ? 165 : (2100 - gap * (shown.length - 1)) / all)[0]]\">\n      <svg class=\"st-bars\" viewBox=\"0 0 2100 1860\" :width=\"props.small ? 72 : 500\" :height=\"props.small ? 16 : 270\" preserveAspectRatio=\"none\" :role=\"props.label ? 'img' : 'presentation'\" :aria-label=\"props.label || ' '\">\n        <rect v-if=\"!shown.length\" width=\"2100\" :height=\"props.short ? 780 : 1860\" :fill=\"tokens.colors.primary\" />\n        <rect v-for=\"(x, i) in shown\" :x=\"round(sum(shown.slice(0, i), (y) => y.wide) * unit + gap * i, 1)\" y=\"0\" :width=\"round(x.wide * unit, 1)\" :height=\"x.short ? 780 : 1860\" :fill=\"s.colouring === 'severity' ? (x.short ? mix(tokens.severity[x.level], tokens.colors.background, 0.55) : tokens.severity[x.level]) : (x.short ? mix(tokens.colors.primary, tokens.colors.background, 0.55) : tokens.colors.primary)\" />\n      </svg>\n    </template>\n  </template>\n</template>\n",
+    "contents": "<div class=\"sk-toc-title\" role=\"heading\" aria-level=\"1\">{{ t(\"contents\") }}</div>\n<ol class=\"sk-toc-list\">\n  <li v-for=\"e in toc\" class=\"sk-toc-entry\" :data-level=\"e.level\">\n    <a :href=\"e.href\">\n      <span class=\"sk-toc-page\" :data-for=\"e.id\"></span>\n      <span class=\"sk-toc-text\">{{ e.title }}</span>\n    </a>\n  </li>\n</ol>\n",
+    "cover": "<report-page kind=\"cover\" class=\"st-cover\">\n  <template v-for=\"shown in [s.coverFindings ? findings.filter((f) => f.status !== 'false_positive') : []]\">\n    <template v-for=\"fixed in [count(shown, (f) => (f.status === 'resolved' || (f.retest && f.retest.passed) ? true : false))]\">\n      <theme-bars :findings=\"shown\" :short=\"s.coverFindings && !shown.length\" :label=\"shown.length ? ['critical', 'high', 'medium', 'low', 'info'].map((level) => ({ level: level, n: count(shown, (f) => f.severity === level) })).filter((x) => x.n).map((x) => x.n + ' ' + lower(t(x.level))).join(', ') : tokens.identity.companyName\" />\n      <div class=\"st-cover-text\">\n        <h1 :style=\"{ fontSize: round(s.titleSize * (doc.title.length > 70 ? 0.54 : doc.title.length > 34 ? 0.72 : 1), 1) + 'pt' }\">{{ doc.title }}</h1>\n        <p v-if=\"doc.subtitle\" class=\"st-cover-sub\">{{ doc.subtitle }}</p>\n        <div class=\"st-cover-from\">\n          <img v-if=\"cover.logo\" :src=\"cover.logo\" alt=\"\" class=\"st-logo\" />\n          <strong v-else>{{ tokens.identity.companyName }}</strong>\n          <p v-if=\"s.coverFindings\" class=\"st-cover-note\">\n            <template v-if=\"!shown.length\">{{ t(\"covers.nothing\") }}</template>\n            <template v-else>\n              {{ t(\"stripes.legend\", { count: shown.length }) }}\n              <template v-if=\"fixed\">{{ \" \" }}{{ fixed < shown.length ? t(\"stripes.someFixed\", { count: fixed }) : t(\"stripes.allFixed\") }}</template>\n              <template v-if=\"shown.length > 80\">{{ \" \" }}{{ t(\"stripes.most\", { shown: 80, count: shown.length }) }}</template>\n            </template>\n          </p>\n        </div>\n        <dl class=\"st-cover-rows\">\n          <div v-for=\"r in cover.rows\">\n            <dt>{{ r.label }}</dt>\n            <dd>{{ r.value }}</dd>\n          </div>\n        </dl>\n      </div>\n    </template>\n  </template>\n</report-page>\n",
+    "document": "<theme-cover />\n\n<report-page v-if=\"s.list && findings.length > 1\">\n  <theme-list />\n</report-page>\n\n<report-flow v-if=\"s.contents && toc.length\" kind=\"toc\">\n  <theme-contents />\n</report-flow>\n\n<report-flow>\n  <report-body />\n</report-flow>\n\n<report-page v-if=\"s.back\" kind=\"cover\" class=\"st-back\">\n  <theme-back />\n</report-page>\n",
+    "evidence": "<template v-for=\"e in finding.evidence\">\n  <figure v-if=\"e.image\" class=\"sk-figure sk-c-evidence-img\" data-align=\"center\">\n    <img :src=\"e.image\" :alt=\"e.caption\" decoding=\"sync\" />\n    <figcaption v-if=\"e.caption\">{{ e.caption }}</figcaption>\n  </figure>\n  <div v-else class=\"sk-c-evidence\" :data-kind=\"e.kind\">\n    <p v-if=\"e.caption\" class=\"sk-c-evidence-caption\" data-keep>{{ e.caption }}</p>\n    <template v-if=\"e.kind === 'http'\">\n      <template v-if=\"e.request\">\n        <p class=\"sk-c-evidence-label\" data-keep>{{ t(\"request\") }}</p>\n        <pre class=\"sk-c-raw\"><code class=\"hljs\"><report-code language=\"http\" :content=\"e.request\" /></code></pre>\n      </template>\n      <template v-if=\"e.response\">\n        <p class=\"sk-c-evidence-label\" data-keep>{{ t(\"response\") }}</p>\n        <pre class=\"sk-c-raw\"><code class=\"hljs\"><report-code language=\"http\" :content=\"e.response\" /></code></pre>\n      </template>\n    </template>\n    <template v-else-if=\"e.kind === 'text'\">\n      <pre v-if=\"e.body\" class=\"sk-c-raw\"><code>{{ e.body }}</code></pre>\n    </template>\n    <p v-else-if=\"e.body\">{{ e.body }}</p>\n  </div>\n</template>\n",
+    "finding": "<template v-for=\"fixed in [(finding.status === 'resolved' || (finding.retest && finding.retest.passed) ? true : false)]\">\n<div class=\"st-finding\" :data-sev=\"finding.severity\" :data-short=\"string(fixed)\">\n  <div class=\"st-head\" data-atom data-keep>\n    <p class=\"st-score\"><strong v-if=\"finding.cvss\">{{ finding.cvss.scoreText }}</strong> <span>{{ finding.severityLabel }}</span></p>\n    <dl class=\"st-facts\">\n      <div v-if=\"finding.ratingNote\"><dt>{{ t(\"rating\") }}</dt><dd>{{ finding.ratingNote }}</dd></div>\n      <div v-if=\"finding.affected.length\"><dt>{{ t(\"affected\") }}</dt><dd class=\"st-mono\">{{ finding.affected.slice(0, 6).join(\", \") }}<template v-if=\"finding.affected.length > 6\">, +{{ finding.affected.length - 6 }}</template></dd></div>\n      <div v-for=\"x in finding.asked\"><dt>{{ x.label }}</dt><dd><a v-if=\"x.url\" :href=\"x.url\">{{ x.text }}</a><template v-else>{{ x.text }}</template></dd></div>\n      <div v-if=\"finding.system\"><dt>{{ t(\"system\") }}</dt><dd>{{ finding.system }}</dd></div>\n      <div v-if=\"finding.cwe\"><dt>{{ t(\"cwe\") }}</dt><dd>{{ finding.cwe }}</dd></div>\n      <div v-if=\"finding.owasp\"><dt>{{ t(\"owasp\") }}</dt><dd>{{ finding.owasp }}</dd></div>\n      <div v-if=\"finding.status\"><dt>{{ t(\"status\") }}</dt><dd>{{ finding.statusLabel }}</dd></div>\n      <div v-if=\"report.sla[finding.severity] && !fixed\"><dt>{{ t(\"timeToFix\") }}</dt><dd>{{ report.sla[finding.severity] }} {{ t(\"days\") }}</dd></div>\n      <div v-if=\"finding.cvss\"><dt>{{ t(\"cvss\") }} {{ finding.cvss.version }}</dt><dd class=\"st-mono\">{{ finding.cvss.vector }}</dd></div>\n    </dl>\n  </div>\n  <div v-if=\"finding.description\" class=\"st-part\">\n    <h4>{{ t(\"description\") }}</h4>\n    <report-rich :content=\"finding.description\" />\n  </div>\n  <div v-if=\"finding.impact\" class=\"st-part\">\n    <h4>{{ t(\"impact\") }}</h4>\n    <report-rich :content=\"finding.impact\" />\n  </div>\n  <div v-if=\"finding.steps\" class=\"st-part\">\n    <h4>{{ t(\"stepsToReproduce\") }}</h4>\n    <report-rich :content=\"finding.steps\" />\n  </div>\n  <div v-if=\"finding.evidence.length\" class=\"st-part\">\n    <h4>{{ t(\"evidence\") }}</h4>\n    <theme-evidence />\n  </div>\n  <div v-if=\"finding.affected.length > 6\" class=\"st-part\">\n    <h4>{{ t(\"affected\") }}</h4>\n    <ul class=\"st-mono\"><li v-for=\"a in finding.affected\">{{ a }}</li></ul>\n  </div>\n  <div v-if=\"finding.recommendation\" class=\"st-part st-fix\">\n    <h4>{{ t(\"recommendation\") }}</h4>\n    <report-rich :content=\"finding.recommendation\" />\n  </div>\n  <div v-if=\"finding.references.length\" class=\"st-part\">\n    <h4>{{ t(\"references\") }}</h4>\n    <ul class=\"sk-c-refs\">\n      <li v-for=\"r in finding.references\"><a v-if=\"r.url\" :href=\"r.url\">{{ r.text }}</a><template v-else>{{ r.text }}</template></li>\n    </ul>\n  </div>\n  <div v-if=\"finding.retest\" class=\"st-part\">\n    <h4>{{ t(\"retest\") }}</h4>\n    <p><strong>{{ t(finding.retest.passed ? \"fixed\" : \"notFixed\") }}.</strong> {{ t(\"retested\") }}{{ finding.retest.dateText ? \" \" + finding.retest.dateText : \"\" }}{{ finding.retest.tester ? \" \" + t(\"by\") + \" \" + finding.retest.tester : \"\" }}.</p>\n    <report-rich :content=\"finding.retest.note\" />\n  </div>\n</div>\n</template>\n",
+    "footer": "<div class=\"sk-chrome sk-page-footer st-footer\">\n  <strong>{{ page.number }}</strong>\n  <span>{{ tokens.identity.companyName }}</span>\n  <span>{{ doc.label }}</span>\n</div>\n",
+    "header": "<div class=\"sk-chrome sk-page-header st-header\">\n  <span>{{ doc.title }}</span>\n  <!-- The cover once more, hanging from the edge of the page. Too many stripes would run together. -->\n  <span class=\"st-small\"><theme-bars v-if=\"findings.length && findings.length <= 24\" :findings=\"findings\" :small=\"true\" :label=\"''\" /></span>\n  <span>{{ doc.reference }}</span>\n</div>\n",
+    "list": "<div class=\"sk-page-body st-list-page\">\n  <template v-for=\"fixed in [count(findings, (f) => (f.status === 'resolved' || (f.retest && f.retest.passed) ? true : false))]\">\n    <h1 class=\"st-title\">{{ !fixed ? t(\"countFindings\", { count: findings.length }) : fixed === findings.length ? t(\"stripes.titleAll\", { count: fixed }) : t(\"stripes.titleSome\", { findings: t(\"countFindings\", { count: findings.length }), count: fixed }) }}</h1>\n  </template>\n  <p v-if=\"findings.length > 1\" class=\"st-lead\">{{ upper((['critical', 'high', 'medium', 'low', 'info'].map((level) => ({ level: level, n: count(findings, (f) => f.severity === level) })).filter((x) => x.n).map((x) => x.n + ' ' + lower(t(x.level))).join(', ')).slice(0, 1)) + (['critical', 'high', 'medium', 'low', 'info'].map((level) => ({ level: level, n: count(findings, (f) => f.severity === level) })).filter((x) => x.n).map((x) => x.n + ' ' + lower(t(x.level))).join(', ')).slice(1) }}.</p>\n  <table class=\"st-list\">\n    <colgroup><col style=\"width: 88%\" /><col style=\"width: 12%\" /></colgroup>\n    <tbody>\n      <tr v-for=\"f in findings.map((f) => ({ f: f, level: ['critical', 'high', 'medium', 'low', 'info'].indexOf(f.severity), score: f.cvss ? f.cvss.score : 0 })).sort((a, b) => a.level - b.level || b.score - a.score).map((x) => x.f).slice(0, 8)\" :data-sev=\"f.severity\">\n        <td>\n          <template v-for=\"fixed in [(f.status === 'resolved' || (f.retest && f.retest.passed) ? true : false)]\"><span class=\"st-stripe\" :data-short=\"string(fixed)\" :style=\"{ height: round([{ critical: [9, 9.5, 10], high: [7, 8, 8.9], medium: [4, 5.5, 6.9], low: [2, 3, 3.9], info: [1.3, 1.3, 1.3] }[f.severity]].map((r) => f.cvss ? max(r[0], min(r[2], f.cvss.score)) : r[1])[0] * 1.25, 1) + 'mm', background: s.colouring === 'severity' ? (fixed ? mix(tokens.severity[f.severity], tokens.colors.background, 0.55) : tokens.severity[f.severity]) : (fixed ? mix(tokens.colors.primary, tokens.colors.background, 0.55) : tokens.colors.primary) }\"></span></template>\n          <a :href=\"f.href\">{{ f.title }}</a>\n          <p>{{ f.severityLabel }}{{ f.cvss ? \" \" + f.cvss.scoreText : \"\" }}<template v-if=\"f.statusLabel\">, {{ lower(f.statusLabel) }}</template></p>\n        </td>\n        <td class=\"st-list-page-no\"><template v-for=\"e in toc.filter((e) => e.title.startsWith(f.ref + ' ')).slice(0, 1)\"><span :data-for=\"e.id\"></span></template></td>\n      </tr>\n    </tbody>\n  </table>\n  <p v-if=\"findings.length > 8\" class=\"st-more\">{{ t(\"stripes.most\", { shown: 8, count: findings.length }) }} {{ t(\"covers.allInReport\") }}</p>\n  <dl class=\"st-about\">\n    <div v-if=\"report.engagement.startDate\"><dt>{{ t(\"testPeriod\") }}</dt><dd>{{ formatDate(report.engagement.startDate) }}<template v-if=\"report.engagement.endDate\"> – {{ formatDate(report.engagement.endDate) }}</template></dd></div>\n    <div v-if=\"report.systems.length\"><dt>{{ t(\"system\") }}</dt><dd>{{ report.systems.slice(0, 4).map((x) => x.name).join(\", \") }}<template v-if=\"report.systems.length > 4\">, +{{ report.systems.length - 4 }}</template></dd></div>\n    <div v-if=\"report.team.length\"><dt>{{ t(\"team\") }}</dt><dd>{{ report.team.slice(0, 5).map((x) => x.name).join(\", \") }}</dd></div>\n  </dl>\n</div>\n"
+   }
+  },
+  "colors": {
+   "accent": "#1f3fd6",
+   "border": "#d9d9e0",
+   "heading": "#14141a",
+   "link": "#14141a",
+   "muted": "#5f606b",
+   "palette": [
+    "#1f3fd6",
+    "#14141a",
+    "#8fa0ee",
+    "#e0792b",
+    "#5f606b",
+    "#c9cbd6"
+   ],
+   "primary": "#1f3fd6",
+   "secondary": "#8fa0ee",
+   "surface": "#f4f4f7",
+   "text": "#2c2c35"
+  },
+  "components": {
+   "calloutStyle": "tinted",
+   "radius": 0
+  },
+  "cover": {
+   "accentColor": "#1f3fd6",
+   "layout": "band"
+  },
+  "fonts": {
+   "body": "Inter",
+   "heading": "Inter"
+  },
+  "identity": {
+   "companyName": "Fjellvakt Security"
+  },
+  "page": {
+   "h1NewPage": false,
+   "margins": {
+    "bottom": 26,
+    "left": 54,
+    "right": 20,
+    "top": 28
+   }
+  },
+  "tables": {
+   "borderColor": "#d9d9e0",
+   "headerBackground": "#f4f4f7",
+   "headerText": "#14141a",
+   "stripe": "#f9f9fb",
+   "style": "minimal"
+  },
+  "toc": {
+   "leaders": "none"
+  },
+  "typography": {
+   "baseSize": 9.5,
+   "h1": {
+    "letterSpacing": -0.048,
+    "size": 28,
+    "spaceAfter": 13,
+    "spaceBefore": 40,
+    "weight": 800
+   },
+   "h2": {
+    "letterSpacing": -0.028,
+    "size": 15,
+    "spaceAfter": 8,
+    "spaceBefore": 28,
+    "weight": 750
+   },
+   "h3": {
+    "letterSpacing": -0.018,
+    "size": 11.5,
+    "weight": 700
+   },
+   "lineHeight": 1.55
+  }
+ },
+ "components": [],
+ "assets": []
+}
