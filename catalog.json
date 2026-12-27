@@ -1,20 +1,20 @@
 {
  "format": "flawtrail-catalog/1",
  "name": "Flawtrail",
- "sequence": 4,
- "issued": "2026-12-27T07:59:38.106Z",
- "expires": "2027-03-27T07:59:38.106Z",
+ "sequence": 5,
+ "issued": "2026-12-27T17:08:07.887Z",
+ "expires": "2027-03-27T17:08:07.887Z",
  "plugins": [
   {
    "id": "azure-devops",
    "name": "Azure DevOps",
    "description": "Makes Azure DevOps work items for released findings and keeps the two in step. For Azure DevOps Services and Azure DevOps Server.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/azure-devops",
    "icon": "list-checks",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#0b74b5\"/><rect x=\"15\" y=\"11\" width=\"40\" height=\"34\" rx=\"6\" fill=\"#8ecdf0\" transform=\"rotate(9 35 28)\"/><g transform=\"rotate(-6 32 34)\"><rect x=\"9\" y=\"18\" width=\"45\" height=\"34\" rx=\"6\" fill=\"#fff\"/><path d=\"M15 18h4v34h-4a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z\" fill=\"#ffb224\"/><path d=\"m25 30.5 3.4 3.4 6.6-7.4\" stroke=\"#0b74b5\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M40.5 30.5h7M26 43.5h21\" stroke=\"#a9cfe6\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></svg>\n",
    "category": "tickets",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/azure-devops",
    "versions": [
     {
      "version": "1.0.0",
@@ -72,6 +72,31 @@
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bounty",
    "versions": [
+    {
+     "version": "1.3.0",
+     "sha256": "48e24e2a365bfd5be177dbb46ed06310b1866d334ac178d1440663b5c348218b",
+     "size": 564083,
+     "file": "plugins/bounty-1.3.0.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-27T17:08:07.881Z",
+     "notes": "- Findings in triage are easy to see: under *Your turn* with one line for each engagement, among the reports, and in what agents get. Each one says that it is in triage.\n- An answer can have pictures and files with it. The window shows them, and those of a report that you hand in, so that you can copy or save them there.\n- What you only began on Bugcrowd is no longer taken for a report. A finding that was made of such a draft stays, and says so.\n- You can say that a report is a duplicate, for which Bugcrowd's API has no word. *Change* beside a report on the Bug bounty page does it.\n- Agents see the programme's own names for weaknesses. A name that was chosen by its CWE or by a few words is always said, and one that isn't on their list gets the ones that come close.\n- It warns when a note for the team seems to be in the text of a report.",
+     "minFlawtrail": "0.1.0-beta.13",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "read:drafts",
+      "read:evidence",
+      "write:engagements",
+      "write:comments",
+      "write:triage",
+      "write:accept"
+     ],
+     "hosts": [
+      "api.hackerone.com",
+      "hacker-api.bugcrowd.com"
+     ],
+     "api": 1
+    },
     {
      "version": "1.2.0",
      "sha256": "9834911a2f87149c42f94b5c64001c241d017b2f5bb08f92a9017f70cfa328f6",
@@ -439,11 +464,11 @@
    "name": "MITRE ATT&CK",
    "description": "Puts MITRE ATT&CK techniques on findings and shows what a test covers, in Flawtrail and in the report.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/attack",
    "icon": "grid-3x3",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#e3a008\"/><rect x=\"8\" y=\"10\" width=\"48\" height=\"44\" rx=\"7\" fill=\"#fff\"/><path d=\"M15 10h34a7 7 0 0 1 7 7v4H8v-4a7 7 0 0 1 7-7z\" fill=\"#3f2d06\"/><g stroke=\"#e3a008\" stroke-width=\"3.4\" stroke-linecap=\"round\"><path d=\"M14.5 15.6h6.5\"/><path d=\"M28.8 15.6h6.5\"/><path d=\"M43 15.6h6.5\"/></g><g fill=\"#fbe3a1\"><rect x=\"12\" y=\"25\" width=\"11.5\" height=\"7\" rx=\"2.2\"/><rect x=\"12\" y=\"35\" width=\"11.5\" height=\"7\" rx=\"2.2\"/><rect x=\"26.3\" y=\"25\" width=\"11.5\" height=\"7\" rx=\"2.2\"/><rect x=\"26.3\" y=\"45\" width=\"11.5\" height=\"5\" rx=\"2.2\"/><rect x=\"40.5\" y=\"25\" width=\"11.5\" height=\"7\" rx=\"2.2\"/></g><rect x=\"26.3\" y=\"35\" width=\"11.5\" height=\"7\" rx=\"2.2\" fill=\"#f0b429\"/><circle cx=\"46\" cy=\"42\" r=\"9.5\" fill=\"#fff\" stroke=\"#3f2d06\" stroke-width=\"3.6\"/><circle cx=\"46\" cy=\"42\" r=\"3.8\" fill=\"#dc2626\"/></svg>\n",
    "category": "intelligence",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/attack",
    "versions": [
     {
      "version": "1.0.0",
@@ -469,11 +494,11 @@
    "name": "More scanners",
    "description": "Imports results from Nmap, testssl.sh, OpenVAS, Qualys, InsightVM, Acunetix, Invicti, Nikto, Prowler, ScoutSuite and PingCastle, and any CSV file you describe.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/scanners",
    "icon": "radar",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#0f6b63\"/><path d=\"M32 32 31.2 10.0A22 22 0 0 1 52.4 23.8z\" fill=\"#5eead4\" opacity=\".55\"/><g fill=\"none\" stroke=\"#d5fbf4\" stroke-width=\"3\"><circle cx=\"32\" cy=\"32\" r=\"22\"/><circle cx=\"32\" cy=\"32\" r=\"11\" opacity=\".65\"/></g><path d=\"M32 32 52.4 23.8\" stroke=\"#fff\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"23\" cy=\"41\" r=\"5\" fill=\"#fb4d3d\" stroke=\"#0f6b63\" stroke-width=\"2.4\"/></svg>\n",
    "category": "scanners",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/scanners",
    "versions": [
     {
      "version": "1.1.0",
@@ -536,11 +561,11 @@
    "name": "ServiceNow",
    "description": "Makes ServiceNow records for released findings and keeps the two in step. In the incident table, or in any other that you choose.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/servicenow",
    "icon": "ticket",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#a8245c\"/><path d=\"M12 42a20 20 0 0 1 40 0z\" fill=\"#fff\"/><path d=\"M19.5 37a13 13 0 0 1 7-8.5\" stroke=\"#f3b6cf\" stroke-width=\"3.6\" stroke-linecap=\"round\" fill=\"none\"/><rect x=\"8\" y=\"45\" width=\"48\" height=\"7\" rx=\"3.5\" fill=\"#fff\"/><path d=\"M32 21v-4\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"15.5\" r=\"3.8\" fill=\"#fff\"/><path d=\"M46.5 20.5 50 17M41.5 15.5l1.5-4.5M51 26.5l4.5-1.5\" stroke=\"#ffd34d\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>\n",
    "category": "tickets",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/servicenow",
    "versions": [
     {
      "version": "1.0.0",
