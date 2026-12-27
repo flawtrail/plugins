@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.png">
+  <img src=".github/banner-light.png" alt="Flawtrail, plugins and report themes">
+</picture>
+
 # Plugins and report themes for Flawtrail
 
 What people running Flawtrail can add from **Settings → Plugins → Browse** and
