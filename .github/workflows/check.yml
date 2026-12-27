@@ -6,6 +6,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # A signature runs out after 90 days. This fails when there are 45 left, so GitHub writes to the keeper.
+  schedule: [{ cron: "23 5 * * 1" }]
 permissions:
   contents: read
 jobs:
@@ -24,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: flawtrail/flawtrail
-          ref: e49000743f95c21db1dfc1f3127bce3781636959 # v0.1.0-beta.8
+          ref: 1a1cd834dad4624024cae580a9bc25aefbf08fa3 # the first that knows minFlawtrail
           path: flawtrail
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -38,6 +40,11 @@ jobs:
           before=()
           if git show "$BASE:catalog.json" > "$RUNNER_TEMP/before.json" 2>/dev/null; then before=(--before "$RUNNER_TEMP/before.json"); fi
           node ../flawtrail/packages/plugin-kit/src/cli.ts catalog verify catalog.json "${before[@]}"
+      # Not in a pull request: only the keeper can sign, after merging it.
+      - name: Look at the signature
+        if: github.event_name != 'pull_request'
+        working-directory: catalogue
+        run: node ../flawtrail/packages/plugin-kit/src/cli.ts catalog verify catalog.json --signed-by "MCowBQYDK2VwAyEAFX1J400G7DaKXNApSh07wICBjglIXdPom/ZMxinXre4=" --good-for 45
       - name: Build the examples again, and compare them with their files
         working-directory: flawtrail
         run: |

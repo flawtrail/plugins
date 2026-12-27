@@ -5,10 +5,12 @@ What people running Flawtrail can add from **Settings → Plugins → Browse** a
 SHA-256 of each file, and `catalog.json.sig` is the keeper's signature on that
 list. Flawtrail uses a file only when both fit.
 
-**Looking for the official plugins? They aren't here, because you have them already:** they
-come with every Flawtrail, and are installed from **Settings → Plugins → Browse** without
-this list or the internet. This repository is for everybody else's plugins and themes.
-Nobody has shared one yet, so there is only [an example](examples) to start your own from.
+**The official plugins** are here so that a new version of one doesn't wait for a new
+Flawtrail. They also come with every Flawtrail, so they can be installed without the internet.
+Their code is in [Flawtrail's own repository](https://github.com/flawtrail/flawtrail/tree/main/plugins).
+
+**Everybody else's** plugins and themes are here too. Nobody has shared one yet, so there is
+only [an example](examples) to start your own from.
 
 | Official plugin | What it does |
 |---|---|
@@ -28,13 +30,19 @@ Nobody has shared one yet, so there is only [an example](examples) to start your
 | [Toolbox](https://github.com/flawtrail/flawtrail/tree/main/plugins/toolbox) | Names hashes, decodes text, reads JWTs, all in the browser |
 | [Example](https://github.com/flawtrail/flawtrail/tree/main/plugins/example) | Every way to extend Flawtrail, once. A place to start your own from |
 
-**This list isn't open yet.** It has no signature, so no Flawtrail reads it. Until then, you
-can download a file from [`plugins/`](plugins) and install it from there. Once the list is
-signed, whoever runs a Flawtrail turns it on with two settings:
+## How Flawtrail reads this list
+
+From version 0.1.0-beta.11, Flawtrail reads the list every six hours. It tells administrators
+when a plugin they have has a newer version, and changes nothing until one of them allows it.
+It sends nothing about the installation. Turn it off under **Settings → Plugins → Sources**, or
+for good with `PLUGIN_CATALOG_URL=off`. [More about that](https://github.com/flawtrail/flawtrail/blob/main/docs/PLUGINS.md#the-signed-list).
+
+An older Flawtrail reads it with these two settings, and so does one that reads a copy of this
+repository from another address:
 
 ```sh
 PLUGIN_CATALOG_URL=https://raw.githubusercontent.com/flawtrail/plugins/main/catalog.json
-PLUGIN_CATALOG_KEYS=   # the public key that will stand here
+PLUGIN_CATALOG_KEYS=MCowBQYDK2VwAyEAFX1J400G7DaKXNApSh07wICBjglIXdPom/ZMxinXre4=
 ```
 
 ## What the trust means
@@ -70,6 +78,9 @@ tests. Your source stays in a repository of your own.
    The list gets the plugin's own icon (`icon.svg` beside its `plugin.json`) too.
 3. Open a pull request with both. Say where the source is and which commit the
    file was built from.
+
+Does it use something that only a new Flawtrail has? Say so with `minFlawtrail` in its
+`plugin.json`. People with an older one then keep the version they have.
 
 Something in here is harmful? Please don't open an issue: choose **Report a
 vulnerability** under the **Security** tab.
@@ -110,7 +121,11 @@ flawtrail-plugin catalog sign catalog.json --key signing.pem
 
 The key never belongs in this repository or in its automation: whoever has it
 decides what every Flawtrail that reads this list may install. A signature is good
-for 90 days, so sign again before then even when nothing changed.
+for 90 days, so sign again before then even when nothing changed. A weekly check in this
+repository fails when 45 days are left, and GitHub writes to you about it.
+
+New versions of the official plugins are listed and signed in one go, from Flawtrail's own
+repository: [how](https://github.com/flawtrail/flawtrail/blob/main/docs/RELEASING.md#publish-a-new-version-of-a-plugin).
 
 Something harmful got in, or something nobody may share? Withdraw it, sign and
 push. Every Flawtrail that reads the list stops that version of a plugin by
