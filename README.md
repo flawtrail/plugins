@@ -109,8 +109,8 @@ tests. Your source stays in a repository of your own.
 Does it use something that only a new Flawtrail has? Say so with `minFlawtrail` in its
 `plugin.json`. People with an older one then keep the version they have.
 
-Something in here is harmful? Please don't open an issue: choose **Report a
-vulnerability** under the **Security** tab.
+Something in here is harmful? Please don't open an issue:
+[tell us in private](https://github.com/flawtrail/flawtrail/security/advisories/new) instead.
 
 ## Licences
 

@@ -1,9 +1,9 @@
 {
  "format": "flawtrail-catalog/1",
  "name": "Flawtrail",
- "sequence": 5,
- "issued": "2026-12-27T17:08:07.887Z",
- "expires": "2027-03-27T17:08:07.887Z",
+ "sequence": 6,
+ "issued": "2026-12-28T00:05:17.936Z",
+ "expires": "2027-03-28T00:05:17.936Z",
  "plugins": [
   {
    "id": "azure-devops",
@@ -72,6 +72,31 @@
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bounty",
    "versions": [
+    {
+     "version": "1.4.0",
+     "sha256": "575eab44326d41abe128124d6a3211ef883c2af9ead303b0fa2bd8e6c000486e",
+     "size": 567287,
+     "file": "plugins/bounty-1.4.0.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T00:05:17.930Z",
+     "notes": "- **The same report isn't sent twice.** Did somebody hand it in on HackerOne while it waited for your yes? Flawtrail looks for a report with the same title at the programme, when you open the window and again before it sends. It says which report that is, and you press *It is handed in already* on the finding. When HackerOne doesn't answer, the window opens all the same, but nothing is sent.\n- The window says why pictures and files don't go along: with files, HackerOne would have its own AI rewrite the report.",
+     "minFlawtrail": "0.1.0-beta.13",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "read:drafts",
+      "read:evidence",
+      "write:engagements",
+      "write:comments",
+      "write:triage",
+      "write:accept"
+     ],
+     "hosts": [
+      "api.hackerone.com",
+      "hacker-api.bugcrowd.com"
+     ],
+     "api": 1
+    },
     {
      "version": "1.3.0",
      "sha256": "48e24e2a365bfd5be177dbb46ed06310b1866d334ac178d1440663b5c348218b",
