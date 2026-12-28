@@ -1,14 +1,14 @@
 {
  "format": "flawtrail-catalog/1",
  "name": "Flawtrail",
- "sequence": 6,
- "issued": "2026-12-28T00:05:17.936Z",
- "expires": "2027-03-28T00:05:17.936Z",
+ "sequence": 8,
+ "issued": "2026-12-28T05:19:47.709Z",
+ "expires": "2027-03-28T05:19:47.709Z",
  "plugins": [
   {
    "id": "azure-devops",
    "name": "Azure DevOps",
-   "description": "Makes Azure DevOps work items for released findings and keeps the two in step. For Azure DevOps Services and Azure DevOps Server.",
+   "description": "Creates Azure DevOps work items for released findings and keeps the two in step. For Azure DevOps Services and Azure DevOps Server.",
    "publisher": "Flawtrail",
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/azure-devops",
@@ -16,6 +16,24 @@
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#0b74b5\"/><rect x=\"15\" y=\"11\" width=\"40\" height=\"34\" rx=\"6\" fill=\"#8ecdf0\" transform=\"rotate(9 35 28)\"/><g transform=\"rotate(-6 32 34)\"><rect x=\"9\" y=\"18\" width=\"45\" height=\"34\" rx=\"6\" fill=\"#fff\"/><path d=\"M15 18h4v34h-4a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z\" fill=\"#ffb224\"/><path d=\"m25 30.5 3.4 3.4 6.6-7.4\" stroke=\"#0b74b5\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M40.5 30.5h7M26 43.5h21\" stroke=\"#a9cfe6\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></svg>\n",
    "category": "tickets",
    "versions": [
+    {
+     "version": "1.0.1",
+     "sha256": "40016f3d36d87a379f0cf49915021185c30704dc2310f2c2e57d22c3991fe485",
+     "size": 64667,
+     "file": "plugins/azure-devops-1.0.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.575Z",
+     "notes": "Clearer names for settings, buttons and messages, such as *Work item content* and *Request a retest when the work item is done*.",
+     "minFlawtrail": "0.1.0-beta.12",
+     "permissions": [
+      "read:findings",
+      "write:remediation"
+     ],
+     "hosts": [
+      "{site}"
+     ],
+     "api": 1
+    },
     {
      "version": "1.0.0",
      "sha256": "ad3738868f7f752e666305a3e211da1603e1542370a522c449f9c57612cf1d89",
@@ -48,6 +66,18 @@
    "category": "scanners",
    "versions": [
     {
+     "version": "1.0.3",
+     "sha256": "63a0593865fac6b9ac662bf3edfe411ad33ba98db5c986d862b2a83020e700ec",
+     "size": 309309,
+     "file": "plugins/bloodhound-1.0.3.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.582Z",
+     "notes": "Clearer wording in one of the findings.",
+     "permissions": [],
+     "hosts": [],
+     "api": 1
+    },
+    {
      "version": "1.0.2",
      "sha256": "2d34ab80779b1f1359727fa696ef696f3a5ac1003d95bcbb88bd004b93b10113",
      "size": 309294,
@@ -64,14 +94,39 @@
   {
    "id": "bounty",
    "name": "Bug bounty",
-   "description": "Your reports to HackerOne and Bugcrowd in one place: where each stands, whose turn it is, and what it paid.",
+   "description": "Your reports to HackerOne and Bugcrowd in one place: their status, what you have to do, and what they paid.",
    "publisher": "Flawtrail",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bounty",
    "icon": "target",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#123a30\"/><circle cx=\"32\" cy=\"32\" r=\"19\" fill=\"none\" stroke=\"#f2b544\" stroke-width=\"4\"/><path d=\"M32 22v24M24 30h16M26 24l3 4M38 24l-3 4M24 42l4-4M40 42l-4-4\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"32\" cy=\"35\" rx=\"6\" ry=\"8.5\" fill=\"#fff\"/></svg>\n",
    "category": "bounty",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bounty",
    "versions": [
+    {
+     "version": "1.5.0",
+     "sha256": "9230dfadd2d71bb244cd0e06876d92d674bd967e3d044442c29f15c2da9e5c21",
+     "size": 594037,
+     "file": "plugins/bounty-1.5.0.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.585Z",
+     "notes": "- **What Bugcrowd answered can be kept.** Its API only tells that somebody wrote. Paste one answer or the whole conversation with *Paste what they wrote* on the finding, or let an agent save it. It goes into the discussion with who pasted it and when, and *To do* knows what they asked. Paste the conversation again later, and only what is new is added.\n- **Correct the status of a report**, also as *Not applicable*, *Informational*, *Not reproducible* or *Out of scope*, and with a reason. An agent can do it too. The report says who set it and what the platform still says, and what the platform says next counts again.\n- **Rules for testing** on each engagement: the headers to send, the highest request rate, whether scanning is allowed, which accounts to use, what never to do, and the link. You or an agent fill them in, and agents get them before they test. What looks like a password, a token or a key is refused.\n- Agents see which findings came in from a platform without a text, so that they can write it.\n- When an agent asks you to submit a report with pictures, it knows that they don't go along and where you find them, and can tell you.",
+     "minFlawtrail": "0.1.0-beta.13",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "read:drafts",
+      "read:evidence",
+      "write:engagements",
+      "write:comments",
+      "write:triage",
+      "write:accept"
+     ],
+     "hosts": [
+      "api.hackerone.com",
+      "hacker-api.bugcrowd.com"
+     ],
+     "api": 1
+    },
     {
      "version": "1.4.0",
      "sha256": "575eab44326d41abe128124d6a3211ef883c2af9ead303b0fa2bd8e6c000486e",
@@ -174,7 +229,7 @@
   {
    "id": "bugcrowd",
    "name": "Bugcrowd",
-   "description": "Brings accepted submissions from your Bugcrowd programme, and shows on the finding where the submission stands.",
+   "description": "Imports accepted submissions from your Bugcrowd programme, and shows on the finding where the submission stands.",
    "publisher": "Flawtrail",
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bugcrowd",
@@ -182,6 +237,26 @@
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#e8540c\"/><g transform=\"translate(18 25)\"><path d=\"M-10-3h-4M-10 4h-4M10-3h4M10 4h4\" stroke=\"#ffcfb1\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M-5-8a5 5 0 0 1 10 0z\" fill=\"#ffcfb1\"/><path d=\"M-9-5.5H9V3C9 9 5 13 0 13S-9 9-9 3z\" fill=\"#ffcfb1\"/></g><g transform=\"translate(46 25)\"><path d=\"M-10-3h-4M-10 4h-4M10-3h4M10 4h4\" stroke=\"#ffcfb1\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M-5-8a5 5 0 0 1 10 0z\" fill=\"#ffcfb1\"/><path d=\"M-9-5.5H9V3C9 9 5 13 0 13S-9 9-9 3z\" fill=\"#ffcfb1\"/></g><g transform=\"translate(32 38)\"><path d=\"M-15-4H-9M-16 5h7M-14 14l5-3M15-4H9M16 5H9M14 14l-5-3\" stroke=\"#e8540c\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M-7-14a7 7 0 0 1 14 0v2h5V4c0 9-5 15-12 15S-12 13-12 4v-16h5z\" fill=\"#fff\" stroke=\"#e8540c\" stroke-width=\"5\"/><path d=\"M-15-4H-9M-16 5h7M-14 14l5-3M15-4H9M16 5H9M14 14l-5-3\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M-6.5-12a6.5 6.5 0 0 1 13 0z\" fill=\"#fff\"/><path d=\"M-11-9h22V4c0 8.5-4.5 14-11 14S-11 12.5-11 4z\" fill=\"#fff\"/><path d=\"M0-9v27\" stroke=\"#e8540c\" stroke-width=\"2.4\"/><circle cx=\"-5\" cy=\"1\" r=\"2.2\" fill=\"#e8540c\"/><circle cx=\"5.5\" cy=\"6\" r=\"2.2\" fill=\"#e8540c\"/></g></svg>\n",
    "category": "bounty",
    "versions": [
+    {
+     "version": "1.1.1",
+     "sha256": "37e8d335466fb5e56b6f5692bf22a1b8e4c925192e9fb77b01daefd93986ed5c",
+     "size": 274053,
+     "file": "plugins/bugcrowd-1.1.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.587Z",
+     "notes": "Clearer names for settings, such as *Submissions to import*.",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "read:drafts",
+      "write:inbox",
+      "write:triage"
+     ],
+     "hosts": [
+      "api.bugcrowd.com"
+     ],
+     "api": 1
+    },
     {
      "version": "1.1.0",
      "sha256": "1727edc760ffff3970267ee35f3c6158b67cb9a0923c7f23d8c87c61eb177a70",
@@ -249,6 +324,26 @@
    "category": "other",
    "versions": [
     {
+     "version": "1.2.1",
+     "sha256": "c77bf7ecac09804860af5bcf110f4f217926c39eb269f34490bddb9cc0d8f0b7",
+     "size": 49938,
+     "file": "plugins/example-1.2.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.587Z",
+     "notes": "The guide says *Incoming webhooks*, as the plugin's page does.",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "write:comments",
+      "write:notes",
+      "write:triage"
+     ],
+     "hosts": [
+      "{address}"
+     ],
+     "api": 1
+    },
+    {
      "version": "1.2.0",
      "sha256": "9e4da094c9b9c678a9c829f8df6fe92b9fed212875a0596e36cd37c573529e50",
      "size": 49935,
@@ -282,6 +377,25 @@
    "category": "tools",
    "versions": [
     {
+     "version": "1.1.1",
+     "sha256": "e591d79b1c92a55896c87097a734fe091dedd7a8d4c4a6a1776fa866416ae8c9",
+     "size": 180878,
+     "file": "plugins/github-1.1.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.588Z",
+     "notes": "Clearer names for settings, buttons and messages, such as *Request a retest*.",
+     "permissions": [
+      "read:findings",
+      "read:drafts",
+      "write:remediation"
+     ],
+     "hosts": [
+      "api.github.com",
+      "{server}"
+     ],
+     "api": 1
+    },
+    {
      "version": "1.1.0",
      "sha256": "711ce749614747d738dba0ca7413a9dc45976fe9b2f17615319a060f34863c61",
      "size": 180899,
@@ -305,7 +419,7 @@
   {
    "id": "github-issues",
    "name": "GitHub Issues",
-   "description": "Makes GitHub issues for released findings and keeps the two in step. For GitHub.com and GitHub Enterprise Server.",
+   "description": "Creates GitHub issues for released findings and keeps the two in step. For GitHub.com and GitHub Enterprise Server.",
    "publisher": "Flawtrail",
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/github-issues",
@@ -313,6 +427,24 @@
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#14843c\"/><g transform=\"rotate(-8 32 32)\"><path d=\"M15 12h34a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H32l-9.5 8.5c-1 .9-2.5.2-2.5-1.1V47h-5a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z\" fill=\"#fff\"/><circle cx=\"25\" cy=\"29.5\" r=\"8.2\" fill=\"none\" stroke=\"#14843c\" stroke-width=\"4.2\"/><circle cx=\"25\" cy=\"29.5\" r=\"2.9\" fill=\"#14843c\"/><path d=\"M39.5 25h8M39.5 34h5\" stroke=\"#a5d9b5\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><circle cx=\"51.5\" cy=\"13\" r=\"6.5\" fill=\"#ffd34d\" stroke=\"#14843c\" stroke-width=\"3\"/></svg>\n",
    "category": "tickets",
    "versions": [
+    {
+     "version": "1.2.1",
+     "sha256": "b7918f933e9191a58b0d7a8dcdc7dbe22d8a4c7b3776276f635baac2c731bc88",
+     "size": 101003,
+     "file": "plugins/github-issues-1.2.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.589Z",
+     "notes": "Clearer names for settings, buttons and messages, such as *Issue content* and *Request a retest when the issue is closed*.",
+     "permissions": [
+      "read:findings",
+      "write:remediation"
+     ],
+     "hosts": [
+      "api.github.com",
+      "{server}"
+     ],
+     "api": 1
+    },
     {
      "version": "1.2.0",
      "sha256": "d525a8b0ef6d38eb0a82df272c8db440fdbdbe76c3e3fe321e56ec08c5a39f73",
@@ -336,7 +468,7 @@
   {
    "id": "hackerone",
    "name": "HackerOne",
-   "description": "Brings accepted reports from your HackerOne programme, and shows on the finding where the report stands.",
+   "description": "Imports accepted reports from your HackerOne programme, and shows on the finding where the report stands.",
    "publisher": "Flawtrail",
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/hackerone",
@@ -344,6 +476,26 @@
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#1b1d24\"/><rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"14\" fill=\"none\" stroke=\"#4a4e5e\" stroke-width=\"2\"/><path d=\"M36 8C21 7 13.5 19 13.5 33c0 9-2.5 14-4.5 17 5 3.5 13.5 5.5 23 5.5S50 53.5 55 50c-2-3-4.5-8-4.5-17C50.5 23 47 17 42 14c-1-2.5-3-5-6-6z\" fill=\"#f4f4f6\"/><path d=\"M32 18.5c-7.5 0-10.5 7-10.5 14 0 8 4.5 14 10.5 14s10.5-6 10.5-14c0-7-3-14-10.5-14z\" fill=\"#1b1d24\"/><circle cx=\"27.5\" cy=\"33\" r=\"2.6\" fill=\"#fff\"/><circle cx=\"36.5\" cy=\"33\" r=\"2.6\" fill=\"#f43f5e\"/></svg>\n",
    "category": "bounty",
    "versions": [
+    {
+     "version": "1.1.1",
+     "sha256": "12b1c5becaf57a0a9b2e178196595e17772150044e3a894f174b6ed1668607e3",
+     "size": 286946,
+     "file": "plugins/hackerone-1.1.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.590Z",
+     "notes": "Clearer names for settings, such as *Reports to import*.",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "read:drafts",
+      "write:inbox",
+      "write:triage"
+     ],
+     "hosts": [
+      "api.hackerone.com"
+     ],
+     "api": 1
+    },
     {
      "version": "1.1.0",
      "sha256": "3a39f6c2e8ddfbaa2b5bd8e9a553aefc83e0ad0a76ecbe0c453c7652e7b2acde",
@@ -377,6 +529,23 @@
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#1a5fe0\"/><g transform=\"rotate(-14 32 32)\"><path d=\"M10 22a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v5a5 5 0 0 0 0 10v5a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4v-5a5 5 0 0 0 0-10z\" fill=\"#fff\"/><path d=\"M42 22v3M42 30.5v3M42 39v3\" stroke=\"#1a5fe0\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"m19 32.5 4.5 4.5 9-10\" stroke=\"#1a5fe0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/></g><circle cx=\"51\" cy=\"14\" r=\"5.5\" fill=\"#4ade80\"/></svg>\n",
    "category": "tickets",
    "versions": [
+    {
+     "version": "1.2.1",
+     "sha256": "34d9786eb289e7e1e973c9eca92ed860dc31aed238fde846d2bf9e2a02b80e78",
+     "size": 82470,
+     "file": "plugins/jira-1.2.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.591Z",
+     "notes": "Clearer names for settings, buttons and messages, such as *Ticket content* and *Jira edition*.",
+     "permissions": [
+      "read:findings",
+      "write:remediation"
+     ],
+     "hosts": [
+      "{site}"
+     ],
+     "api": 1
+    },
     {
      "version": "1.2.0",
      "sha256": "c2fa4fbab148cf3f5ddea8fd95e3e3c120e415e5754ca1cec4451e0e2e855f7e",
@@ -436,6 +605,23 @@
    "category": "export",
    "versions": [
     {
+     "version": "1.0.6",
+     "sha256": "1994f51a3960a82017c251b20944b6f51c1825ce3a836eb7c5775ae667e3110f",
+     "size": 196313,
+     "file": "plugins/markdown-export-1.0.6.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.591Z",
+     "notes": "AI agents are no longer listed under *Team*, just like in the report.",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "read:evidence",
+      "read:report"
+     ],
+     "hosts": [],
+     "api": 1
+    },
+    {
      "version": "1.0.5",
      "sha256": "8e16ec289a2735c42390a830d80242283767b6e5f83c924ead89d73b0d06b5ca",
      "size": 196249,
@@ -465,6 +651,23 @@
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#4a4fc4\"/><circle cx=\"44\" cy=\"27\" r=\"6.5\" fill=\"#b9bdf6\"/><path d=\"M37 37h12a6 6 0 0 1 6 6v4a7 7 0 0 1-7 7H37z\" fill=\"#b9bdf6\"/><circle cx=\"25\" cy=\"24\" r=\"8.5\" fill=\"#fff\"/><path d=\"M18 36h14a8 8 0 0 1 8 8v3a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8v-3a8 8 0 0 1 8-8z\" fill=\"#fff\"/><path d=\"M41 8h11a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-7l-4 3.5V19a4 4 0 0 1-4-4v-3a4 4 0 0 1 4-4z\" fill=\"#ffd34d\"/></svg>\n",
    "category": "messages",
    "versions": [
+    {
+     "version": "1.1.1",
+     "sha256": "f4657f1dfd9a471c390b37d16d4eaa206a89c94b86bc62cb10b817158920944e",
+     "size": 163648,
+     "file": "plugins/teams-1.1.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.594Z",
+     "notes": "Shorter names for settings, and headlines that say what happened: *Retest requested*, *Risk accepted*.",
+     "permissions": [
+      "read:engagements",
+      "read:findings"
+     ],
+     "hosts": [
+      "*.environment.api.powerplatform.com"
+     ],
+     "api": 1
+    },
     {
      "version": "1.1.0",
      "sha256": "bc83f68cbf2eaaae2b834c1d5a690df587fd90f869a2c1416644d7f823423508",
@@ -564,6 +767,22 @@
    "category": "tools",
    "versions": [
     {
+     "version": "1.7.1",
+     "sha256": "4f0125041a754aae4a2aa0ae4b01b05b433de131b4c10c808ae5ce37419693ce",
+     "size": 255650,
+     "file": "plugins/planner-1.7.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.592Z",
+     "notes": "Clearer names: *Testing window*, *No tester*, and *AI agent* for an agent on the team.",
+     "permissions": [
+      "read:engagements",
+      "read:people",
+      "read:away"
+     ],
+     "hosts": [],
+     "api": 1
+    },
+    {
      "version": "1.7.0",
      "sha256": "400c3065c4a1476062734bc8fe8156c672a56034ef03aa13eb08333dc3c0a120",
      "size": 255655,
@@ -584,7 +803,7 @@
   {
    "id": "servicenow",
    "name": "ServiceNow",
-   "description": "Makes ServiceNow records for released findings and keeps the two in step. In the incident table, or in any other that you choose.",
+   "description": "Creates ServiceNow records for released findings and keeps the two in step. In the incident table, or in any other that you choose.",
    "publisher": "Flawtrail",
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/servicenow",
@@ -592,6 +811,24 @@
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#a8245c\"/><path d=\"M12 42a20 20 0 0 1 40 0z\" fill=\"#fff\"/><path d=\"M19.5 37a13 13 0 0 1 7-8.5\" stroke=\"#f3b6cf\" stroke-width=\"3.6\" stroke-linecap=\"round\" fill=\"none\"/><rect x=\"8\" y=\"45\" width=\"48\" height=\"7\" rx=\"3.5\" fill=\"#fff\"/><path d=\"M32 21v-4\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"15.5\" r=\"3.8\" fill=\"#fff\"/><path d=\"M46.5 20.5 50 17M41.5 15.5l1.5-4.5M51 26.5l4.5-1.5\" stroke=\"#ffd34d\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>\n",
    "category": "tickets",
    "versions": [
+    {
+     "version": "1.0.1",
+     "sha256": "02170e65093209bf5fc3b1ac30af63d0b507d84a2f9ed9751ee8ab9e42e40457",
+     "size": 63898,
+     "file": "plugins/servicenow-1.0.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.593Z",
+     "notes": "Clearer names for settings, buttons and messages, such as *Ticket content* and *Webhook secret*.",
+     "minFlawtrail": "0.1.0-beta.12",
+     "permissions": [
+      "read:findings",
+      "write:remediation"
+     ],
+     "hosts": [
+      "{site}"
+     ],
+     "api": 1
+    },
     {
      "version": "1.0.0",
      "sha256": "fa05cb71b16343fd32091bcfb02a56f82eb6a2e6d56f7b186e9c685310a6f764",
@@ -624,6 +861,23 @@
    "category": "messages",
    "versions": [
     {
+     "version": "1.1.1",
+     "sha256": "189aef101ad9cd427249fb1148eb30c79485c470c7b5a6c06a488d4adf8cd13e",
+     "size": 155833,
+     "file": "plugins/slack-1.1.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.594Z",
+     "notes": "Shorter names for settings, and headlines that say what happened: *Retest requested*, *Risk accepted*.",
+     "permissions": [
+      "read:engagements",
+      "read:findings"
+     ],
+     "hosts": [
+      "hooks.slack.com"
+     ],
+     "api": 1
+    },
+    {
      "version": "1.1.0",
      "sha256": "3d159e3cffffff44a834bbfb5c1b7149c10e41399cd606b3d78018103d88225d",
      "size": 155868,
@@ -645,7 +899,7 @@
   {
    "id": "toolbox",
    "name": "Toolbox",
-   "description": "Names hashes, decodes text step by step and reads JWTs. Everything stays in the browser.",
+   "description": "Identifies hashes, decodes text step by step and reads JWTs. Everything stays in the browser.",
    "publisher": "Flawtrail",
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/toolbox",
@@ -653,6 +907,18 @@
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#0b6aa8\"/><path d=\"M23 23v-5a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.4\"/><path d=\"M13 22h38a5 5 0 0 1 5 5v8H8v-8a5 5 0 0 1 5-5z\" fill=\"#ffd34d\"/><path d=\"M8 37.5h48V46a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z\" fill=\"#f6b91a\"/><path d=\"M8 34.5h48v4H8z\" fill=\"#0a3b5e\"/><rect x=\"26.5\" y=\"30.5\" width=\"11\" height=\"12\" rx=\"2.5\" fill=\"#fff\"/><circle cx=\"32\" cy=\"36.5\" r=\"2.6\" fill=\"#dc2626\"/></svg>\n",
    "category": "tools",
    "versions": [
+    {
+     "version": "1.0.4",
+     "sha256": "c2ede8998a319b891dfb8f80209fe6b1e29c9ee53faf2cc47a95a75fb2ea3a6a",
+     "size": 533591,
+     "file": "plugins/toolbox-1.0.4.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-28T04:29:06.596Z",
+     "notes": "A clearer description of the tool that identifies hashes.",
+     "permissions": [],
+     "hosts": [],
+     "api": 1
+    },
     {
      "version": "1.0.3",
      "sha256": "ed8b95d423531ea1a9670cf86d03df81ede09e96af3d07a8943d439986c5deaa",

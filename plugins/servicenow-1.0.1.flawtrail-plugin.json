@@ -1,0 +1,330 @@
+{
+ "format": "flawtrail-plugin/1",
+ "manifest": {
+  "id": "servicenow",
+  "name": "ServiceNow",
+  "version": "1.0.1",
+  "api": 1,
+  "minFlawtrail": "0.1.0-beta.12",
+  "description": "Creates ServiceNow records for released findings and keeps the two in step. In the incident table, or in any other that you choose.",
+  "publisher": "Flawtrail",
+  "license": "MIT",
+  "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/servicenow",
+  "icon": "ticket",
+  "category": "tickets",
+  "permissions": [
+   "read:findings",
+   "write:remediation"
+  ],
+  "hosts": [
+   "{site}"
+  ],
+  "settings": [
+   {
+    "key": "site",
+    "label": "Instance address",
+    "help": "The address of the instance itself, not of a portal in front of it.",
+    "placeholder": "https://your-instance.service-now.com",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "signIn",
+    "label": "How to sign in",
+    "type": "select",
+    "options": [
+     {
+      "value": "password",
+      "label": "User name and password"
+     },
+     {
+      "value": "key",
+      "label": "API key"
+     }
+    ],
+    "default": "password"
+   },
+   {
+    "key": "user",
+    "label": "User name",
+    "help": "Only with a password. An API key belongs to a user already.",
+    "placeholder": "flawtrail",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "secret",
+    "label": "Password or API key",
+    "help": "Of an account for Flawtrail alone, with only the roles it needs in the table below.",
+    "type": "secret",
+    "required": true,
+    "hosts": [
+     "{site}"
+    ]
+   },
+   {
+    "key": "table",
+    "label": "Table",
+    "help": "Its name, not its label: incident, sn_vul_vulnerable_item, or one of your own. Another table can need other states and fields below.",
+    "type": "text",
+    "required": true,
+    "default": "incident"
+   },
+   {
+    "key": "group",
+    "label": "Assignment group",
+    "help": "The name of the group that gets the tickets. Leave it empty to let ServiceNow's own rules decide.",
+    "placeholder": "Security Operations",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "severity",
+    "label": "Impact and urgency",
+    "help": "For each severity in Flawtrail, the impact and then the urgency: 1 is high, 2 medium and 3 low. ServiceNow works out the priority from the two. Empty: ServiceNow chooses.",
+    "type": "textarea",
+    "required": false,
+    "default": "critical = 1, 1\nhigh = 1, 2\nmedium = 2, 2\nlow = 2, 3\ninfo = 3, 3"
+   },
+   {
+    "key": "fields",
+    "label": "Other fields",
+    "help": "One on each line, for what your ServiceNow wants filled in. Use the name of the field and the stored value, not the labels. For a person or another record, that is its sys_id.",
+    "placeholder": "category = software",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "state",
+    "label": "Field for the state",
+    "type": "text",
+    "required": true,
+    "default": "state"
+   },
+   {
+    "key": "progress",
+    "label": "States that mean in progress",
+    "help": "As numbers or as people see them, with commas between them. 2 is In Progress for an incident.",
+    "type": "text",
+    "required": false,
+    "default": "2"
+   },
+   {
+    "key": "done",
+    "label": "States that mean done",
+    "help": "As numbers or as people see them, with commas between them. 6 is Resolved and 7 is Closed for an incident.",
+    "type": "text",
+    "required": false,
+    "default": "6, 7"
+   },
+   {
+    "key": "notes",
+    "label": "Field for comments",
+    "help": "work_notes is for those who fix it. What is in comments can also be read by whoever reported the ticket.",
+    "type": "text",
+    "required": true,
+    "default": "work_notes"
+   },
+   {
+    "key": "mark",
+    "label": "Field for Flawtrail's mark",
+    "help": "A text field with room for 50 characters. Flawtrail finds its ticket again by what it writes there, so a finding never gets two.",
+    "type": "text",
+    "required": true,
+    "default": "correlation_id"
+   },
+   {
+    "key": "longest",
+    "label": "Room in the description",
+    "help": "In characters. ServiceNow keeps 4,000, unless somebody gave the field more.",
+    "type": "number",
+    "required": false,
+    "default": 4000,
+    "min": 500,
+    "max": 60000
+   },
+   {
+    "key": "content",
+    "label": "Ticket content",
+    "help": "The write-up says how to exploit the vulnerability. Choose the full text only when everyone who can read the table may know that.",
+    "type": "select",
+    "options": [
+     {
+      "value": "short",
+      "label": "Title, severity, targets and a link"
+     },
+     {
+      "value": "full",
+      "label": "The full write-up as well"
+     }
+    ],
+    "default": "short"
+   },
+   {
+    "key": "onRelease",
+    "label": "Create a ticket when a finding is released",
+    "help": "Without this, people press “Create ServiceNow ticket” on the finding.",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "key": "retest",
+    "label": "Request a retest when the ticket is done",
+    "help": "Flawtrail looks at the tickets every 15 minutes, or hears it at once through a business rule.",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "hookSecret",
+    "label": "Webhook secret",
+    "help": "Only for the business rule. The same long, random text as there. Use letters and digits. Without a business rule, Flawtrail looks every 15 minutes.",
+    "type": "secret",
+    "required": false,
+    "hosts": []
+   }
+  ],
+  "events": [
+   "released_finding",
+   "changed_remediation",
+   "requested_retest",
+   "retest_passed",
+   "retest_failed",
+   "accepted_risk",
+   "risk_acceptance_expired",
+   "marked_false_positive"
+  ],
+  "schedules": [
+   {
+    "id": "follow",
+    "label": "Check the tickets of open findings",
+    "every": "15m"
+   }
+  ],
+  "checks": [],
+  "hooks": [
+   {
+    "id": "changed",
+    "label": "Business rule in ServiceNow",
+    "help": "Where the business rule sends the sys_id of a ticket that changed. The plugin's README has the script.",
+    "methods": [
+     "POST"
+    ]
+   }
+  ],
+  "importers": [],
+  "exporters": [],
+  "actions": [
+   {
+    "id": "createTicket",
+    "label": "Create ServiceNow ticket",
+    "icon": "ticket",
+    "places": [
+     "finding"
+    ],
+    "who": "remediate",
+    "confirm": "This sends the finding's title, severity, CVSS, targets and a link to ServiceNow, and the write-up if an administrator chose that. Everyone who can read the table there can read the ticket."
+   },
+   {
+    "id": "test",
+    "label": "Test the connection to ServiceNow",
+    "icon": "plug",
+    "places": [
+     "palette"
+    ],
+    "who": "edit"
+   }
+  ],
+  "panels": [
+   {
+    "id": "ticket",
+    "title": "ServiceNow",
+    "icon": "ticket",
+    "place": "finding",
+    "audience": "everyone"
+   }
+  ],
+  "widgets": [
+   {
+    "id": "tickets",
+    "title": "ServiceNow tickets",
+    "about": "Open findings without a ticket, and those whose ticket is done.",
+    "icon": "ticket",
+    "column": "side",
+    "audience": "everyone",
+    "standard": false
+   }
+  ],
+  "views": [],
+  "tools": [
+   {
+    "id": "find_ticket",
+    "title": "Look up the ServiceNow ticket",
+    "description": "Says which record in ServiceNow follows a finding and where it stands: its name and address, its status, whether the work is to do, in progress or done, and who has it. Use it before you say that nobody works on a finding, and before you ask for a ticket. A ticket that is done doesn't mean that the vulnerability is fixed; only a retest shows that. When there is no ticket to look at, \"why\" says so.",
+    "level": "read",
+    "who": "edit",
+    "input": [
+     {
+      "key": "finding",
+      "label": "Finding",
+      "description": "Whose ticket to look up.",
+      "optional": false,
+      "filled": false,
+      "type": "finding"
+     }
+    ]
+   },
+   {
+    "id": "create_ticket",
+    "title": "Create a ServiceNow ticket",
+    "description": "Creates a record in ServiceNow for a released finding and saves it on the finding. Use it when a finding has to be fixed and has no ticket yet. The ticket is written from the finding, so there is nothing to fill in: title, severity, targets and a link, and the write-up if an administrator chose that. A finding gets one ticket.",
+    "level": "ask",
+    "button": "Create ticket",
+    "who": "remediate",
+    "input": [
+     {
+      "key": "finding",
+      "label": "Finding",
+      "description": "What the ticket is for.",
+      "optional": false,
+      "filled": false,
+      "type": "finding"
+     }
+    ]
+   },
+   {
+    "id": "comment",
+    "title": "Comment on the ServiceNow ticket",
+    "description": "Writes on the ServiceNow ticket of a finding, for the people who fix it: where the cause is, what a fix has to cover, a question. A link to the finding is added. Flawtrail already writes there automatically when the status changes and when a retest is requested, passes or fails, so don't repeat that.",
+    "level": "ask",
+    "button": "Send to ServiceNow",
+    "who": "remediate",
+    "input": [
+     {
+      "key": "finding",
+      "label": "Finding",
+      "description": "Whose ticket to write on.",
+      "optional": false,
+      "filled": false,
+      "type": "finding"
+     },
+     {
+      "key": "text",
+      "label": "Comment",
+      "description": "What to write, as Markdown. Leave out passwords, tokens and anything about other findings.",
+      "optional": false,
+      "filled": false,
+      "type": "text",
+      "long": true,
+      "max": 5000
+     }
+    ]
+   }
+  ],
+  "calls": [],
+  "components": []
+ },
+ "server": "\"use strict\";\nvar __plugin = (() => {\n  var __defProp = Object.defineProperty;\n  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;\n  var __getOwnPropNames = Object.getOwnPropertyNames;\n  var __hasOwnProp = Object.prototype.hasOwnProperty;\n  var __export = (target, all) => {\n    for (var name in all)\n      __defProp(target, name, { get: all[name], enumerable: true });\n  };\n  var __copyProps = (to, from, except, desc) => {\n    if (from && typeof from === \"object\" || typeof from === \"function\") {\n      for (let key of __getOwnPropNames(from))\n        if (!__hasOwnProp.call(to, key) && key !== except)\n          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n    }\n    return to;\n  };\n  var __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\n\n  // src/server.ts\n  var server_exports = {};\n  __export(server_exports, {\n    default: () => server_default\n  });\n\n  // kit:@flawtrail/plugin-kit\n  function definePlugin(plugin) {\n    return plugin;\n  }\n\n  // ../shared/src/text.ts\n  var line = (value, longest) => {\n    const s = String(value ?? \"\").toWellFormed().replace(/[\\s\\p{Cc}\\u202a-\\u202e\\u2066-\\u2069]+/gu, \" \").trim();\n    return s.length > longest ? `${s.slice(0, longest - 1).toWellFormed()}…` : s;\n  };\n\n  // ../shared/src/api.ts\n  var PlatformError = class extends Error {\n    constructor(message, status) {\n      super(message);\n      this.status = status;\n    }\n    status;\n  };\n  var ASK = \"An administrator checks this in Settings → Plugins.\";\n\n  // ../shared/src/secret.ts\n  async function hasSecret(headers, key, flawtrail) {\n    const [, way = \"\", given = \"\"] = /^(basic|bearer) +(\\S+)$/i.exec(headers.authorization?.trim() ?? \"\") ?? [];\n    const secret = way.toLowerCase() === \"bearer\" ? given : passwordIn(given);\n    return !!secret && flawtrail.secrets.matches(key, secret);\n  }\n  function passwordIn(basic) {\n    const pair = atob(basic);\n    const at = pair.indexOf(\":\");\n    return at < 0 ? \"\" : pair.slice(at + 1);\n  }\n\n  // ../shared/src/tickets.ts\n  var SHOWN = 5;\n  var PAGES = 50;\n  var WORST = [\"critical\", \"high\", \"medium\", \"low\", \"info\"];\n  async function ticketWidget(flawtrail, { site, word, ours, done, wanted = () => true }) {\n    const open = [];\n    let after;\n    for (let pages = PAGES; pages; pages--) {\n      const page = await flawtrail.findings.list({ status: [\"open\", \"in_progress\"], limit: 200, after });\n      open.push(...page.items.filter((f) => f.released));\n      if (!page.next) break;\n      after = page.next;\n    }\n    const sorted = open.sort((a, b) => WORST.indexOf(a.severity) - WORST.indexOf(b.severity));\n    const has = sorted.filter((f) => f.ticket && ours(f));\n    const without = sorted.filter((f) => !f.ticket && wanted(f));\n    const over = has.filter(done);\n    const one = word === \"issue\" ? \"an issue\" : \"a ticket\";\n    const list = (title, findings) => findings.length ? [\n      {\n        type: \"list\",\n        title: findings.length > SHOWN ? `${title}, the ${SHOWN} most serious` : title,\n        items: findings.slice(0, SHOWN).map((f) => ({ text: f.title.slice(0, 300), detail: [f.ref, f.system?.name].filter(Boolean).join(\", \").slice(0, 300), href: `/findings/${f.id}` }))\n      }\n    ] : [];\n    return {\n      blocks: [\n        {\n          type: \"numbers\",\n          items: [\n            { value: has.length, label: `With ${one}` },\n            { value: without.length, label: `Without ${one}`, tone: \"warning\" },\n            { value: over.length, label: `Done in ${site}, open here`, tone: \"warning\" }\n          ]\n        },\n        ...list(`Done in ${site}, but still open here`, over),\n        ...list(`No ${word} yet`, without)\n      ]\n    };\n  }\n\n  // ../jira/src/markdown.ts\n  var text = (value, ...marks) => ({ type: \"text\", text: value, ...marks.length && { marks } });\n  var link = (href) => ({ type: \"link\", attrs: { href } });\n  var paragraph = (...content) => ({ type: \"paragraph\", content });\n  var heading = (level, ...content) => ({ type: \"heading\", attrs: { level }, content });\n  var bullets = (items) => ({ type: \"bulletList\", content: items.map((content) => ({ type: \"listItem\", content })) });\n  var FENCE = /^ {0,3}(`{3,}|~{3,})/;\n  var HEADING = /^ {0,3}(#{1,6})[ \\t]+(.*)$/;\n  var RULE = /^ {0,3}([-*_])(?:[ \\t]*\\1){2,}[ \\t]*$/;\n  var QUOTE = /^ {0,3}> ?/;\n  var ITEM = /^( *)([-*+]|\\d{1,9}[.)])( +|$)/;\n  var ROW = /^ {0,3}\\|/;\n  var DIVIDER = /^[ \\t|:-]+$/;\n  var DEEPEST = 6;\n  function fromMarkdown(markdown) {\n    const clean = markdown.toWellFormed().replace(/[\\0-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]/g, \"\");\n    return blocks(clean.replace(/\\r\\n?/g, \"\\n\").split(\"\\n\"), 0);\n  }\n  function blocks(lines, depth) {\n    const out = [];\n    const table = (i2) => ROW.test(lines[i2]) && (lines[i2 + 1] ?? \"\").includes(\"-\") && DIVIDER.test(lines[i2 + 1] ?? \"\");\n    const starts = (i2) => {\n      const line2 = lines[i2];\n      return FENCE.test(line2) || HEADING.test(line2) || RULE.test(line2) || table(i2) || depth < DEEPEST && (QUOTE.test(line2) || ITEM.test(line2));\n    };\n    const take = (i2, belongs) => {\n      let end = i2;\n      while (end < lines.length && belongs(lines[end], end)) end++;\n      return lines.slice(i2, end);\n    };\n    let i = 0;\n    while (i < lines.length) {\n      const line2 = lines[i];\n      const fence = FENCE.exec(line2)?.[1];\n      const title = HEADING.exec(line2);\n      if (!line2.trim()) i++;\n      else if (fence) {\n        const code = take(i + 1, (l) => !(l.trim().startsWith(fence) && !l.trim().replaceAll(fence[0], \"\")));\n        const source = code.join(\"\\n\");\n        out.push({ type: \"codeBlock\", ...source && { content: [text(source)] } });\n        i += code.length + 2;\n      } else if (title) {\n        out.push(heading(title[1].length, ...inline(title[2])));\n        i++;\n      } else if (RULE.test(line2)) {\n        out.push({ type: \"rule\" });\n        i++;\n      } else if (table(i)) {\n        const rows = take(i, (l) => ROW.test(l));\n        out.push(tableOf(rows));\n        i += rows.length;\n      } else if (depth < DEEPEST && QUOTE.test(line2)) {\n        const quoted = take(i, (l) => QUOTE.test(l));\n        out.push({ type: \"blockquote\", content: nested(blocks(quoted.map((l) => l.replace(QUOTE, \"\")), depth + 1)) });\n        i += quoted.length;\n      } else if (depth < DEEPEST && ITEM.test(line2)) {\n        const [, , marker = \"\", gap = \"\"] = ITEM.exec(line2);\n        const before = line2.indexOf(marker);\n        const indent = \" \".repeat(before + marker.length + Math.max(1, Math.min(gap.length, 4)));\n        const rest = take(i + 1, (l, k) => l.startsWith(indent) || !l.trim() && !!lines[k + 1]?.startsWith(indent));\n        const item = { type: \"listItem\", content: nested(blocks([line2.slice(indent.length), ...rest.map((l) => l.slice(indent.length))], depth + 1)) };\n        const type = /\\d/.test(marker) ? \"orderedList\" : \"bulletList\";\n        const list = out.at(-1);\n        if (list?.type === type) list.content.push(item);\n        else out.push({ type, ...type === \"orderedList\" && { attrs: { order: Number(marker.slice(0, -1)) } }, content: [item] });\n        i += rest.length + 1;\n      } else {\n        const words = take(i, (l, k) => k === i || !!l.trim() && !starts(k));\n        out.push(paragraph(...inline(words.map((l) => l.trimStart()).join(\"\\n\"))));\n        i += words.length;\n      }\n    }\n    return out;\n  }\n  function nested(nodes) {\n    const out = nodes.flatMap((n) => {\n      if (n.type === \"heading\") return [paragraph(...n.content)];\n      if (n.type === \"blockquote\") return n.content;\n      if (n.type === \"table\") return n.content.map((row) => paragraph(...row.content.flatMap((cell, i) => [...i ? [text(\" | \")] : [], ...cell.content[0].content])));\n      return n.type === \"rule\" ? [] : [n];\n    });\n    return out[0]?.type === \"paragraph\" || out[0]?.type === \"codeBlock\" ? out : [paragraph(), ...out];\n  }\n  function tableOf([head = \"\", , ...rows]) {\n    const cells = (row) => row.trim().replace(/^\\|/, \"\").replace(/(?<!\\\\)\\|$/, \"\").split(/(?<!\\\\)\\|/).map((c) => c.replaceAll(\"\\\\|\", \"|\").trim());\n    const columns = cells(head).length;\n    const line2 = (type, row) => {\n      const found = cells(row);\n      return { type: \"tableRow\", content: Array.from({ length: columns }, (_, i) => ({ type, content: [paragraph(...inline(found[i] ?? \"\"))] })) };\n    };\n    return { type: \"table\", content: [line2(\"tableHeader\", head), ...rows.map((r) => line2(\"tableCell\", r))] };\n  }\n  var KINDS = { \"*\": \"em\", _: \"em\", \"**\": \"strong\", __: \"strong\", \"~~\": \"strike\" };\n  var TARGET = /\\]\\(\\s*<?((?:[^\\s<>()]|\\([^\\s<>()]*\\)){1,2000})>?(?:\\s+\"[^\"\\n]{0,300}\")?\\s*\\)/y;\n  var ADDRESS = /<(https?:\\/\\/[^\\s<>]{1,2000})>/y;\n  var WEB = /^(?:https?:\\/\\/|mailto:)/i;\n  var WORD = /[\\p{L}\\p{N}]/u;\n  function inline(source) {\n    const out = [];\n    const open = /* @__PURE__ */ new Map();\n    const brackets = [];\n    const alone = /* @__PURE__ */ new Set();\n    let plain2 = \"\";\n    const flush = () => {\n      if (plain2) out.push({ value: plain2, marks: /* @__PURE__ */ new Map() });\n      plain2 = \"\";\n    };\n    const place = (value) => {\n      flush();\n      return out.push({ value, marks: /* @__PURE__ */ new Map() }) - 1;\n    };\n    const mark = (from, m) => {\n      out[from].gone = true;\n      for (const part of out.slice(from + 1)) if (!part.literal || m.type === \"link\") part.marks.set(m.type, m);\n    };\n    const at = (pattern, i2) => {\n      pattern.lastIndex = i2;\n      return pattern.exec(source);\n    };\n    let i = 0;\n    while (i < source.length) {\n      const c = source[i];\n      const before = source[i - 1] ?? \" \";\n      if (c === \"\\\\\" && /[!-/:-@[-`{-~]/.test(source[i + 1] ?? \"\")) {\n        plain2 += source[i + 1];\n        i += 2;\n      } else if (c === \"\\n\" || c === \"\\\\\" && source[i + 1] === \"\\n\") {\n        const hard = c === \"\\\\\" || plain2.endsWith(\"  \");\n        plain2 = plain2.trimEnd();\n        if (hard) out[place(\"\\n\")].stop = true;\n        else plain2 += \" \";\n        i += c === \"\\n\" ? 1 : 2;\n      } else if (c === \"`\") {\n        const ticks = run(source, i);\n        const end = alone.has(ticks.length) ? -1 : closing(source, i + ticks.length, ticks.length);\n        if (end < 0) {\n          alone.add(ticks.length);\n          plain2 += ticks;\n          i += ticks.length;\n        } else {\n          const code = source.slice(i + ticks.length, end).replaceAll(\"\\n\", \" \");\n          const part = out[place(code.startsWith(\" \") && code.endsWith(\" \") && code.trim() ? code.slice(1, -1) : code)];\n          part.literal = true;\n          part.marks.set(\"code\", { type: \"code\" });\n          i = end + ticks.length;\n        }\n      } else if (c === \"*\" || c === \"_\" || c === \"~\") {\n        const all = run(source, i);\n        const after = source[i + all.length] ?? \" \";\n        const parts = c === \"~\" ? all === \"~~\" ? [all] : [] : [[c], [c + c], [c + c, c]][all.length - 1] ?? [];\n        const inWord = c === \"_\" && WORD.test(before) && WORD.test(after);\n        if (!parts.length || inWord) plain2 += all;\n        else\n          for (const part of parts) {\n            const from = open.get(part);\n            if (from !== void 0 && before.trim()) {\n              flush();\n              mark(from, { type: KINDS[part] });\n              open.delete(part);\n            } else if (from === void 0 && after.trim()) open.set(part, place(part));\n            else plain2 += part;\n          }\n        i += all.length;\n      } else if (c === \"[\" || c === \"!\" && source[i + 1] === \"[\") {\n        brackets.push(place(c === \"!\" ? \"![\" : \"[\"));\n        i += c === \"!\" ? 2 : 1;\n      } else if (c === \"]\" && brackets.length) {\n        const from = brackets.pop();\n        const target = at(TARGET, i);\n        if (target) {\n          flush();\n          if (out[from].value === \"[\" && WEB.test(target[1])) {\n            mark(from, link(target[1]));\n            brackets.length = 0;\n          } else out[from].gone = true;\n        } else plain2 += c;\n        i += target ? target[0].length : 1;\n      } else if (c === \"<\" && at(ADDRESS, i)) {\n        const address = at(ADDRESS, i)[1];\n        out[place(address)].marks.set(\"link\", link(address));\n        i += address.length + 2;\n      } else {\n        plain2 += c;\n        i++;\n      }\n    }\n    flush();\n    return out.filter((p) => !p.gone && p.value).map((p) => p.stop ? { type: \"hardBreak\" } : text(p.value, ...p.marks.values()));\n  }\n  function run(source, from) {\n    let end = from;\n    while (source[end] === source[from]) end++;\n    return source.slice(from, end);\n  }\n  function closing(source, from, length) {\n    for (let i = source.indexOf(\"`\", from); i >= 0; i = source.indexOf(\"`\", i)) {\n      const ticks = run(source, i).length;\n      if (ticks === length) return i;\n      i += ticks;\n    }\n    return -1;\n  }\n\n  // ../shared/src/write-up.ts\n  var SEVERITY = { critical: \"Critical\", high: \"High\", medium: \"Medium\", low: \"Low\", info: \"Info\" };\n  var MOST_TARGETS = 20;\n  var titleOf = (f) => `[${SEVERITY[f.severity]}] ${f.ref ?? \"\"}: ${f.title}`;\n  function contentOf(f, full) {\n    return [...facts(f), ...full ? writeUp(f) : [paragraph(text(\"The full write-up is in Flawtrail.\"))]];\n  }\n  function facts(f) {\n    const row = (label, value) => value ? [[paragraph(text(`${label}: `, { type: \"strong\" }), text(value))]] : [];\n    const more = f.affected.length - MOST_TARGETS;\n    const targets = [...f.affected.slice(0, MOST_TARGETS).map((a) => line(a, 500) || \"-\"), ...more > 0 ? [`And ${more} more in Flawtrail.`] : []];\n    return [\n      paragraph(text(`Open ${f.ref ?? \"the finding\"} in Flawtrail`, link(f.url))),\n      bullets([\n        ...row(\"Severity\", SEVERITY[f.severity]),\n        ...row(\"CVSS\", f.cvss && `${f.cvss.score} (${f.cvss.vector})`),\n        ...row(\"System\", f.system && line(f.system.name, 200)),\n        ...row(\"Fix before\", f.dueAt?.slice(0, 10))\n      ]),\n      ...targets.length ? [heading(3, text(\"Affected\")), bullets(targets.map((t) => [paragraph(text(t))]))] : []\n    ];\n  }\n  function writeUp(f) {\n    const part = (title, content) => content.length ? [heading(2, text(title)), ...content] : [];\n    const references = f.references.filter((r) => /^https?:\\/\\//i.test(r));\n    return [\n      ...part(\"Description\", fromMarkdown(f.description)),\n      ...part(\"Impact\", fromMarkdown(f.impact)),\n      ...part(\"Steps to reproduce\", fromMarkdown(f.steps)),\n      ...part(\"Recommendation\", fromMarkdown(f.recommendation)),\n      ...part(\"References\", references.length ? [bullets(references.map((r) => [paragraph(text(r, link(r)))]))] : [])\n    ];\n  }\n  var linkTo = (f) => text(`${f.ref ?? \"The finding\"} in Flawtrail`, link(f.url));\n  var newsOf = (message, f) => [paragraph(text(`${message} `), linkTo(f))];\n  var wordsOf = (markdown, f) => [...fromMarkdown(markdown), paragraph(linkTo(f))];\n  var REST = \"The rest didn't fit. It is in Flawtrail.\";\n\n  // ../shared/src/tracker.ts\n  var TrackerError = class extends PlatformError {\n    /** The system said no, so nothing was made or changed. After anything else nobody knows. */\n    get refused() {\n      return this.status >= 400 && this.status < 500 && this.status !== 408;\n    }\n  };\n  var DAY = 86400;\n  var FOLLOWED = [\"open\", \"in_progress\"];\n  var tracker = (connect) => definePlugin({\n    actions: {\n      createTicket: ({ findingId }, flawtrail) => createTicket(findingId, connect(flawtrail), flawtrail),\n      test: async (_input, flawtrail) => ({ message: (await connect(flawtrail).check()).slice(0, 300) })\n    },\n    tools: {\n      async find_ticket({ finding: id }, flawtrail) {\n        const { finding, ticket, why } = await ticketOf(id, connect(flawtrail), flawtrail);\n        if (!ticket) return { ticket: finding.ticket || null, why };\n        return { ticket: ticket.name, url: ticket.url, status: ticket.status, stage: STAGES[ticket.stage], assignee: ticket.assignee || null };\n      },\n      create_ticket: ({ finding }, flawtrail) => createTicket(finding, connect(flawtrail), flawtrail),\n      async comment({ finding: id, text: text2 }, flawtrail) {\n        const there = connect(flawtrail);\n        const { finding, ticket, why } = await ticketOf(id, there, flawtrail);\n        if (!ticket) throw new Error(why);\n        await there.comment(ticket.id, wordsOf(text2, finding));\n        return { message: `Commented on ${ticket.name}`, href: ticket.url };\n      }\n    },\n    reviews: {\n      async create_ticket({ finding }, flawtrail) {\n        const { ticket } = await flawtrail.findings.get(finding);\n        if (ticket) throw new Error(already(ticket));\n        const { name, place } = connect(flawtrail);\n        const full = flawtrail.settings.content === \"full\";\n        const gets = full ? \"the full write-up, which says how to exploit the vulnerability\" : \"the finding's title, severity, CVSS, targets and a link\";\n        return { notes: [{ tone: full ? \"warning\" : \"info\", text: `The ticket gets ${gets}. Everyone who can read ${place} in ${name} can read it, and ${name} may send it by email.` }] };\n      },\n      async comment({ finding }, flawtrail) {\n        const there = connect(flawtrail);\n        const { ticket, why } = await ticketOf(finding, there, flawtrail);\n        if (!ticket) throw new Error(why);\n        return {\n          notes: [\n            { tone: \"warning\", text: `Everyone who can read ${ticket.name} in ${there.name} can read this, and ${there.name} may send it by email.` },\n            ...ticket.stage === \"done\" ? [{ tone: \"info\", text: `${ticket.name} is ${ticket.status} in ${there.name}. A comment doesn't open it again.` }] : []\n          ]\n        };\n      }\n    },\n    events: {\n      async released_finding({ findingId }, flawtrail) {\n        if (!flawtrail.settings.onRelease) return;\n        const finding = await flawtrail.findings.get(findingId);\n        if (finding.ticket) return;\n        try {\n          const { left } = await ticketFor(finding, connect(flawtrail), flawtrail);\n          if (left) flawtrail.log.warn(left);\n        } catch (e) {\n          await flawtrail.storage.set(\"problem\", e.message, { finding: finding.id });\n          throw e;\n        }\n      },\n      changed_remediation: (event, flawtrail) => {\n        const { from, to } = event.details;\n        return from === to ? void 0 : tell(event, connect, flawtrail, () => `The status in Flawtrail changed from ${WORDS[from] ?? from} to ${WORDS[to] ?? to}.`);\n      },\n      requested_retest: (event, flawtrail) => tell(event, connect, flawtrail, () => \"Somebody requested a retest.\"),\n      retest_passed: (event, flawtrail) => tell(event, connect, flawtrail, () => \"The retest shows that the fix works. The finding is resolved.\"),\n      retest_failed: (event, flawtrail) => tell(event, connect, flawtrail, () => \"The retest shows that the finding is still open. The fix needs more work.\"),\n      accepted_risk: (event, flawtrail) => tell(event, connect, flawtrail, (f) => `The risk is accepted${f.riskUntil ? ` until ${f.riskUntil.slice(0, 10)}` : \"\"}.`),\n      risk_acceptance_expired: (event, flawtrail) => tell(event, connect, flawtrail, () => \"The risk acceptance expired. The finding is open again.\"),\n      marked_false_positive: (event, flawtrail) => tell(event, connect, flawtrail, () => \"The testers marked the finding as a false positive. Nothing has to be fixed.\")\n    },\n    schedules: {\n      /**\n       * Brings what happened to the tickets to Flawtrail. It acts when a ticket\n       * has moved since the last look, never on where it stands. So a ticket\n       * that stays closed after a failed retest doesn't ask for the next one,\n       * and a status that someone sets in Flawtrail isn't set back.\n       */\n      async follow(_input, flawtrail) {\n        const there = connect(flawtrail);\n        const kept = await allKept(flawtrail);\n        const open = [];\n        let after;\n        do {\n          const page = await flawtrail.findings.list({ ticket: true, status: [\"open\", \"in_progress\"], limit: 200, after });\n          for (const finding of page.items) {\n            const ref = refOf(finding, kept.get(finding.id), there);\n            if (ref) open.push({ finding, ref });\n          }\n          after = page.next ?? void 0;\n        } while (after);\n        const tickets = open.length ? await there.many([...new Set(open.map((o) => o.ref))]) : /* @__PURE__ */ new Map();\n        for (const { finding, ref } of open) {\n          const ticket = tickets.get(ref);\n          if (ticket) await moved(finding, ticket, kept.get(finding.id), there, flawtrail);\n        }\n      }\n    },\n    hooks: {\n      /**\n       * The call only says which ticket to look at. What became of it is read\n       * from the system itself, so an old call that is sent again does no harm.\n       */\n      async changed({ headers, body }, flawtrail) {\n        if (!await flawtrail.secrets.has(\"hookSecret\")) return { status: 403, body: \"Fill in the webhook secret in Flawtrail first.\" };\n        if (!await hasSecret(headers, \"hookSecret\", flawtrail)) return { status: 401, body: \"The secret is wrong. Is it the same as in Flawtrail?\" };\n        const there = connect(flawtrail);\n        let id;\n        try {\n          id = there.idIn(JSON.parse(body));\n        } catch {\n          return { status: 400, body: \"That isn't JSON.\" };\n        }\n        const about = id ? [...await allKept(flawtrail)].filter(([, k]) => k.id === id) : [];\n        if (!about.length) return { body: \"No finding has this ticket.\" };\n        for (const [findingId, known] of about) {\n          const finding = await flawtrail.findings.get(findingId);\n          if (finding.ticket !== known.ticket || !FOLLOWED.includes(finding.status ?? \"\")) continue;\n          const ticket = await there.get(known.id);\n          if (ticket) await moved(finding, ticket, known, there, flawtrail);\n        }\n        return { body: \"Thank you.\" };\n      }\n    },\n    widgets: {\n      async tickets(_input, flawtrail) {\n        const there = connect(flawtrail);\n        const kept = await allKept(flawtrail);\n        return ticketWidget(flawtrail, {\n          site: there.name,\n          word: \"ticket\",\n          ours: (f) => !!refOf(f, kept.get(f.id), there),\n          done: (f) => {\n            const known = kept.get(f.id);\n            return known?.ticket === f.ticket && known.stage === \"done\";\n          }\n        });\n      }\n    },\n    panels: {\n      async ticket({ findingId }, flawtrail) {\n        const finding = await flawtrail.findings.get(findingId);\n        const at = { finding: finding.id };\n        if (!finding.ticket) {\n          const problem = await flawtrail.storage.get(\"problem\", at);\n          return problem ? { blocks: [{ type: \"note\", tone: \"warning\", text: `There is no ticket yet. ${problem}`.slice(0, 1e3) }], actions: [\"createTicket\"] } : null;\n        }\n        const there = connect(flawtrail);\n        const ref = refOf(finding, await flawtrail.storage.get(\"ticket\", at), there);\n        if (!ref) return null;\n        try {\n          const ticket = await there.get(ref);\n          if (!ticket) return { blocks: [{ type: \"note\", tone: \"warning\", text: gone(finding, there) }] };\n          return {\n            blocks: [\n              {\n                type: \"facts\",\n                items: [{ label: \"Ticket\", value: ticket.name, href: ticket.url }, { label: \"Status\", value: ticket.status, tone: TONES[ticket.stage] }, { label: \"Assignee\", value: ticket.assignee || \"Nobody yet\" }]\n              }\n            ]\n          };\n        } catch (e) {\n          return { blocks: [{ type: \"facts\", items: [{ label: \"Ticket\", value: finding.ticket, href: there.linkTo(ref) }] }, { type: \"note\", tone: \"danger\", text: e.message.slice(0, 1e3) }] };\n        }\n      }\n    }\n  });\n  var STAGES = { other: \"to do\", progress: \"in progress\", done: \"done\" };\n  var TONES = { other: \"neutral\", progress: \"info\", done: \"success\" };\n  var WORDS = { open: \"open\", in_progress: \"in progress\", ready_for_retest: \"ready for retest\", resolved: \"resolved\", risk_accepted: \"risk accepted\", false_positive: \"false positive\" };\n  var already = (ticket) => `This finding already has the ticket ${ticket}.`.slice(0, 300);\n  var gone = (finding, there) => `${there.name} doesn't have ${line(finding.ticket, 200)}, or its account may not see it.`;\n  var allKept = async (flawtrail) => new Map((await flawtrail.storage.list(\"ticket\")).flatMap((s) => s.finding ? [[s.finding, s.value]] : []));\n  var refOf = (finding, kept, there) => kept?.ticket === finding.ticket ? kept.id : there.refIn(finding.ticket);\n  async function ticketOf(findingId, there, flawtrail) {\n    const finding = await flawtrail.findings.get(findingId);\n    const none = (why) => ({ finding, ticket: null, why });\n    if (!finding.ticket) return none(\"This finding has no ticket yet.\");\n    const ref = refOf(finding, await flawtrail.storage.get(\"ticket\", { finding: finding.id }), there);\n    if (!ref) return none(`The ticket ${line(finding.ticket, 200)} isn't in ${there.place} in ${there.name}, so Flawtrail doesn't follow it.`);\n    const ticket = await there.get(ref);\n    return ticket ? { finding, ticket, why: \"\" } : none(gone(finding, there));\n  }\n  async function moved(finding, ticket, last, there, flawtrail) {\n    const known = last?.ticket === finding.ticket ? last : null;\n    if (ticket.stage === known?.stage) return;\n    try {\n      if (ticket.stage === \"progress\" && finding.status === \"open\") await flawtrail.findings.update(finding.id, { status: \"in_progress\" });\n      if (ticket.stage === \"done\" && known && flawtrail.settings.retest) await flawtrail.findings.requestRetest(finding.id, `${ticket.name} is ${ticket.status} in ${there.name}.`);\n    } catch (e) {\n      flawtrail.log.warn(`${finding.ref}: ${e.message}`);\n      if (e.code !== \"conflict\") return;\n    }\n    await flawtrail.storage.set(\"ticket\", { ticket: finding.ticket, id: ticket.id, ours: !!known?.ours, stage: ticket.stage }, { finding: finding.id });\n  }\n  async function tell({ id: event, findingId }, connect, flawtrail, say) {\n    const finding = await flawtrail.findings.get(findingId);\n    if (!finding.ticket) return;\n    const at = { finding: finding.id };\n    const there = connect(flawtrail);\n    const kept = await flawtrail.storage.get(\"ticket\", at);\n    const ref = refOf(finding, kept, there);\n    if (!ref || await flawtrail.storage.get(`told:${event}`, at)) return;\n    const id = ref === kept?.id ? ref : (await there.get(ref))?.id;\n    if (!id) return flawtrail.log.warn(gone(finding, there));\n    await there.comment(id, newsOf(say(finding), finding));\n    await flawtrail.storage.set(`told:${event}`, true, { ...at, ttl: 7 * DAY });\n  }\n  var UNFINISHED_SECONDS = 10 * 60;\n  async function createTicket(findingId, there, flawtrail) {\n    const finding = await flawtrail.findings.get(findingId);\n    if (finding.ticket) {\n      const ref = there.refIn(finding.ticket);\n      return { message: already(finding.ticket), ...ref && { href: there.linkTo(ref) } };\n    }\n    const { ticket, made, left } = await ticketFor(finding, there, flawtrail);\n    return { message: (made ? `Created ${ticket.name}${left && `. ${left}`}` : `${ticket.name} was already in ${there.name}. It is linked now.`).slice(0, 300), href: ticket.url };\n  }\n  async function ticketFor(finding, there, flawtrail) {\n    const at = { finding: finding.id };\n    const mark = `flawtrail-${finding.id}`;\n    const save = async (ticket, stage) => {\n      const field = there.fieldFor(ticket);\n      await flawtrail.storage.set(\"ticket\", { ticket: field, id: ticket.id, ours: true, stage }, at);\n      try {\n        await flawtrail.findings.update(finding.id, { ticket: field });\n      } catch (e) {\n        throw new Error(`${ticket.name} is in ${there.name}, but Flawtrail couldn't save it on the finding: ${e.message} Try again to link it.`);\n      }\n      await flawtrail.storage.delete(\"problem\", at);\n    };\n    await flawtrail.findings.update(finding.id, {});\n    const kept = await flawtrail.storage.get(\"ticket\", at);\n    const known = kept?.ours && await there.get(kept.id) || await there.marked(mark);\n    if (known) {\n      await save(known, \"other\");\n      return { ticket: known, made: false, left: \"\" };\n    }\n    const first = await flawtrail.storage.add(\"making\", true, { ...at, ttl: UNFINISHED_SECONDS });\n    if (!first) throw new Error(`A ticket for this finding was asked for a moment ago, and ${there.name} may not show it yet. Look again in 10 minutes.`);\n    let made;\n    try {\n      made = await there.create({ title: titleOf(finding), content: contentOf(finding, flawtrail.settings.content === \"full\"), severity: finding.severity, mark });\n    } catch (e) {\n      if (e instanceof TrackerError && e.refused) await flawtrail.storage.delete(\"making\", at);\n      throw e;\n    }\n    await save(made.ticket, made.ticket.stage);\n    return { ...made, made: true };\n  }\n  var PAUSE = \"pause\";\n  var LONGEST_PAUSE = 2 * 3600;\n  function caller(flawtrail, name, auth) {\n    let until;\n    return async (url, o = {}) => {\n      until ??= await flawtrail.storage.get(PAUSE) ?? 0;\n      if (until > Date.now()) throw tooMany(name, until);\n      const answer = await flawtrail.fetch(url, { ...o, headers: { accept: \"application/json\", ...o.headers }, auth, timeout: 12 });\n      const after = Number(answer.headers[\"retry-after\"]);\n      if (answer.status !== 429 && !(answer.status === 503 && after > 0)) return answer;\n      const seconds = Math.min(Math.ceil(after > 0 ? after : 60), LONGEST_PAUSE);\n      until = Date.now() + seconds * 1e3;\n      await flawtrail.storage.set(PAUSE, until, { ttl: seconds });\n      throw tooMany(name, until);\n    };\n  }\n  function tooMany(name, until) {\n    const minutes = Math.max(1, Math.ceil((until - Date.now()) / 6e4));\n    return new TrackerError(`${name} is getting too many requests. Try again in ${minutes === 1 ? \"a minute\" : `${minutes} minutes`}.`, 429);\n  }\n  function jsonIn(answer) {\n    try {\n      return answer.json();\n    } catch {\n      return null;\n    }\n  }\n  var setting = (flawtrail, key) => String(flawtrail.settings[key] ?? \"\").trim();\n  var listIn = (text2) => text2.split(\",\").map((s) => s.trim()).filter(Boolean);\n  var linesIn = (text2) => text2.split(\"\\n\").map((l) => l.trim()).filter(Boolean).map((l) => {\n    const at = l.indexOf(\"=\");\n    if (at < 1) throw new TrackerError(`The line “${line(l, 80)}” in the settings has no =. Write it as name = value. ${ASK}`, 400);\n    return [l.slice(0, at).trim(), l.slice(at + 1).trim()];\n  });\n  var valuesFor = (severity, text2) => linesIn(text2).find(([name]) => name.toLowerCase() === severity)?.[1].split(\",\").map((v) => v.trim()) ?? [];\n  var stageOf = (names, { progress, done }, otherwise = \"other\") => {\n    const is = (list) => list.some((s) => names.some((n) => n.toLowerCase() === s.toLowerCase()));\n    return is(done) ? \"done\" : is(progress) ? \"progress\" : otherwise;\n  };\n\n  // src/plain.ts\n  var toText = (nodes) => plain(blocks2(nodes));\n  var blocks2 = (nodes) => nodes.map(block).join(\"\\n\\n\");\n  function block(n) {\n    const content = n.content ?? [];\n    switch (n.type) {\n      case \"codeBlock\":\n        return content.map((c) => c.text).join(\"\");\n      case \"blockquote\":\n        return behind(\"> \", \"> \", blocks2(content));\n      case \"rule\":\n        return \"----\";\n      case \"bulletList\":\n        return content.map((item) => behind(\"- \", \"  \", inItem(item))).join(\"\\n\");\n      case \"orderedList\": {\n        const from = Number(n.attrs.order);\n        return content.map((item, i) => behind(`${from + i}. `, \"   \", inItem(item))).join(\"\\n\");\n      }\n      case \"table\":\n        return content.map((row) => row.content.map((cell) => inline2(cell.content[0].content).replaceAll(\"\\n\", \" \")).join(\" | \")).join(\"\\n\");\n      default:\n        return inline2(content);\n    }\n  }\n  var inItem = (item) => item.content.map(block).join(\"\\n\");\n  var behind = (first, others, text2) => first + text2.replaceAll(\"\\n\", `\n${others}`);\n  var inline2 = (nodes) => nodes.map((n) => {\n    if (n.type === \"hardBreak\") return \"\\n\";\n    const code = n.marks?.some((m) => m.type === \"code\");\n    const shown = code ? `\\`${n.text}\\`` : n.text;\n    const to = n.marks?.find((m) => m.type === \"link\")?.attrs.href;\n    return to && to !== n.text ? `${shown} (${to})` : shown;\n  }).join(\"\");\n  var plain = (text2) => text2.replace(/\\[(?=[\\s/]*code)/gi, \"[ \");\n\n  // src/servicenow.ts\n  var BATCH = 80;\n  var TITLE = 160;\n  var NAME = /^[a-z][a-z0-9_]*$/;\n  var ID = /^[0-9a-f]{32}$/;\n  var NUMBER = /^[A-Z][A-Z_]{1,11}\\d{4,}$/;\n  function serviceNow(flawtrail) {\n    const site = new URL(setting(flawtrail, \"site\")).origin;\n    const user = setting(flawtrail, \"user\");\n    const withKey = setting(flawtrail, \"signIn\") === \"key\";\n    if (!withKey && !user) throw new TrackerError(`Signing in with a password needs a user name. ${ASK}`, 400);\n    const field = (key) => {\n      const name = setting(flawtrail, key).toLowerCase();\n      if (!NAME.test(name)) throw new TrackerError(`“${line(name, 60)}” in the settings isn't the name of a table or field. Use the name and not the label, such as incident or work_notes. ${ASK}`, 400);\n      return name;\n    };\n    const table = field(\"table\");\n    const [state, mark, notes] = [field(\"state\"), field(\"mark\"), field(\"notes\")];\n    const states = { progress: listIn(setting(flawtrail, \"progress\")), done: listIn(setting(flawtrail, \"done\")) };\n    const NEEDED = [\"sys_id\", \"number\", state, \"assigned_to\", mark];\n    const call = caller(flawtrail, \"ServiceNow\", withKey ? { header: [\"x-sn-apikey\", \"secret\"] } : { basic: [user, \"secret\"] });\n    async function request(path, query, o = {}) {\n      const asked = Object.entries(query).map(([k, v]) => `${k}=${encodeURIComponent(v)}`);\n      const answer = await call(`${site}/api/now/table/${path}?${asked.join(\"&\")}`, o);\n      const json = jsonIn(answer);\n      if (!answer.ok || !json || typeof json.result !== \"object\" || !json.result) throw explain(answer, json, table);\n      return json.result;\n    }\n    const VIEW = { sysparm_display_value: \"all\", sysparm_exclude_reference_link: \"true\" };\n    const search = (query, limit) => request(table, { sysparm_query: query, sysparm_fields: NEEDED.join(\",\"), sysparm_limit: limit, ...VIEW });\n    const linkTo2 = (ref) => `${site}/nav_to.do?uri=${encodeURIComponent(`${table}.do?${ID.test(ref) ? `sys_id=${ref}` : `sysparm_query=number=${ref}`}`)}`;\n    function read(raw) {\n      const id = valueOf(raw.sys_id).value;\n      const at = valueOf(raw[state]);\n      return {\n        id,\n        name: line(valueOf(raw.number).value, 60) || `${table} ${id.slice(0, 8)}`,\n        url: linkTo2(id),\n        status: line(at.shown || at.value, 100) || \"Unknown\",\n        stage: stageOf([at.value, at.shown], states),\n        assignee: line(valueOf(raw.assigned_to).shown, 100)\n      };\n    }\n    async function get(ref) {\n      if (!ID.test(ref)) {\n        const [raw] = await search(`number=${ref}`, 1);\n        return raw && valueOf(raw.number).value === ref ? read(raw) : null;\n      }\n      try {\n        return read(await request(`${table}/${ref}`, { sysparm_fields: NEEDED.join(\",\"), ...VIEW }));\n      } catch (e) {\n        if (e instanceof TrackerError && e.status === 404) return null;\n        throw e;\n      }\n    }\n    async function groupId() {\n      const group = setting(flawtrail, \"group\");\n      if (!group || ID.test(group)) return group;\n      const found = group.includes(\"^\") ? [] : await request(\"sys_user_group\", { sysparm_query: `name=${group}^active=true`, sysparm_fields: \"sys_id,name\", sysparm_limit: 5, ...VIEW });\n      const same = found.find((g) => valueOf(g.name).value.toLowerCase() === group.toLowerCase());\n      if (!same) throw new TrackerError(`ServiceNow has no active group “${line(group, 80)}”, or the account may not see it. ${ASK}`, 400);\n      return valueOf(same.sys_id).value;\n    }\n    const noField = (name) => new TrackerError(`The table ${table} has no field ${name}, or the account may not read it. ${ASK}`, 400);\n    return {\n      name: \"ServiceNow\",\n      place: `the table ${table}`,\n      refIn(ticket) {\n        const typed = ticket.trim();\n        const number = typed.toUpperCase();\n        if (NUMBER.test(number)) return number;\n        const url = URL.parse(typed);\n        if (url?.origin !== site) return null;\n        let rest = url.pathname + url.search;\n        for (let i = 0; i < 3 && rest.includes(\"%\"); i++) {\n          try {\n            rest = decodeURIComponent(rest);\n          } catch {\n            return null;\n          }\n        }\n        const [, of, id] = /(?:^|[/=])([a-z][a-z0-9_]*)(?:\\.do\\?(?:[^/?]*&)?sys_id=|\\/)([0-9a-f]{32})(?![0-9a-f])/.exec(rest) ?? [];\n        return of === table && id ? id : null;\n      },\n      linkTo: linkTo2,\n      fieldFor: ({ name, url }) => NUMBER.test(name) ? name : url.slice(0, 300),\n      get,\n      async many(refs) {\n        const found = /* @__PURE__ */ new Map();\n        for (let i = 0; i < refs.length; i += BATCH) {\n          const some = refs.slice(i, i + BATCH);\n          const [ids, numbers] = [some.filter((r) => ID.test(r)), some.filter((r) => !ID.test(r))];\n          const query = [ids.length && `sys_idIN${ids.join(\",\")}`, numbers.length && `numberIN${numbers.join(\",\")}`].filter(Boolean).join(\"^OR\");\n          for (const raw of await search(query, some.length)) {\n            const ticket = read(raw);\n            for (const name of [ticket.id, valueOf(raw.number).value]) if (some.includes(name)) found.set(name, ticket);\n          }\n        }\n        return found;\n      },\n      async marked(wanted) {\n        const [raw] = await search(`${mark}=${wanted}^ORDERBYsys_created_on`, 1);\n        if (raw && !(mark in raw)) throw noField(mark);\n        return raw && valueOf(raw[mark]).value === wanted ? read(raw) : null;\n      },\n      async create(ticket) {\n        const [impact, urgency] = valuesFor(ticket.severity, setting(flawtrail, \"severity\"));\n        const group = await groupId();\n        const body = {\n          ...impact && { impact },\n          ...urgency && { urgency },\n          ...group && { assignment_group: group }\n        };\n        for (const [name, value] of linesIn(setting(flawtrail, \"fields\"))) {\n          if (!NAME.test(name)) throw new TrackerError(`“${line(name, 60)}” under “Other fields” in the settings isn't the name of a field. Use the name and not the label, such as contact_type. ${ASK}`, 400);\n          body[name] = value;\n        }\n        Object.assign(body, { short_description: plain(line(ticket.title, TITLE)).slice(0, TITLE), description: fit(toText(ticket.content), Number(flawtrail.settings.longest) || 4e3), [mark]: ticket.mark });\n        const raw = await request(table, { sysparm_fields: [.../* @__PURE__ */ new Set([...NEEDED, ...Object.keys(body)])].join(\",\"), ...VIEW }, { method: \"POST\", body });\n        if (!ID.test(valueOf(raw.sys_id).value)) throw new TrackerError(\"ServiceNow didn't say which record it created.\", 200);\n        const left = Object.keys(body).filter((name) => body[name] && !valueOf(raw[name]).value);\n        return { ticket: read(raw), left: left.length ? `ServiceNow left out ${left.join(\", \")}: ${table} doesn't have that, or the account may not fill it in.` : \"\" };\n      },\n      async comment(id, content) {\n        const raw = await request(`${table}/${id}`, { sysparm_fields: `sys_id,${notes}` }, { method: \"PATCH\", body: { [notes]: toText(content) } });\n        if (!(notes in raw)) throw noField(notes);\n      },\n      async check() {\n        await groupId();\n        valuesFor(\"high\", setting(flawtrail, \"severity\"));\n        linesIn(setting(flawtrail, \"fields\"));\n        const [raw] = await request(table, { sysparm_fields: [...NEEDED, notes].join(\",\"), sysparm_limit: 1, ...VIEW });\n        const missing = raw && [state, mark, notes].find((name) => !(name in raw));\n        if (missing) throw noField(missing);\n        return `Flawtrail can read ${table} in ServiceNow.${raw ? \"\" : \" It shows no records, so check that the account may see them.\"} Whether it can create a ticket shows with the first one.`;\n      },\n      idIn(message) {\n        const { sys_id: id } = message ?? {};\n        return typeof id === \"string\" && ID.test(id) ? id : null;\n      }\n    };\n  }\n  function valueOf(raw) {\n    const { value, display_value: shown } = raw && typeof raw === \"object\" ? raw : { value: raw, display_value: raw };\n    return { value: String(value ?? \"\"), shown: String(shown ?? value ?? \"\") };\n  }\n  function fit(text2, longest) {\n    if (text2.length <= longest) return text2;\n    const end = `…\n\n${REST}`;\n    return text2.slice(0, longest - end.length).toWellFormed() + end;\n  }\n  function explain(answer, json, table) {\n    const { status, headers } = answer;\n    const { message, detail } = json?.error ?? {};\n    const said = line([message, detail].filter(Boolean).join(\": \"), 300);\n    const says = said && ` ServiceNow says: ${said}`;\n    const to = status >= 300 && status < 400 ? headers.location ?? \"\" : \"\";\n    if (to) return new TrackerError(`The address sends requests on to ${line(URL.parse(to)?.origin ?? to, 100)}. Fill in the address of the instance itself, such as https://your-instance.service-now.com. ${ASK}`, 400);\n    if (answer.ok && said) return new TrackerError(`ServiceNow couldn't finish this.${says}`, status);\n    if (answer.ok) return new TrackerError(`The address answers with a page instead of data. The instance may be asleep, or the address isn't the instance itself, such as https://your-instance.service-now.com. ${ASK}`, status);\n    const wanted = /mandatory:? *(.+)$/i.exec(said)?.[1];\n    if (wanted) return new TrackerError(`ServiceNow wants something in ${line(wanted, 200)}. Fill it in under “Other fields” in the settings. ${ASK}`, status);\n    if (/invalid table/i.test(said)) return new TrackerError(`ServiceNow has no table ${table}. Use its name and not its label, such as incident. ${ASK}`, status);\n    const reasons = {\n      400: \"ServiceNow refused this.\",\n      401: `ServiceNow doesn't accept the user and password, or the API key. ${ASK}`,\n      403: `The ServiceNow account may not do this in ${table}. Somebody who manages ServiceNow can give it the right role.`,\n      404: \"ServiceNow can't find this, or the account may not see it.\"\n    };\n    return new TrackerError(`${reasons[status] ?? `ServiceNow answered with status ${status}.`}${says}`, status);\n  }\n\n  // src/server.ts\n  var server_default = tracker(serviceNow);\n  return __toCommonJS(server_exports);\n})();\n",
+ "views": {},
+ "readme": "# ServiceNow\n\nMakes ServiceNow records for released findings and keeps the two in step. They go in the incident table, or in any other that you choose: vulnerable items (`sn_vul_vulnerable_item`), or a table of your own.\n\n## What it does\n\n- **Create ServiceNow ticket** on a released finding makes a record and saves its number, such as INC0010023, on the finding. It can also happen automatically when a finding is released.\n- **The ServiceNow panel** on the finding shows the ticket, its state and who has it. System owners see it too.\n- **The ServiceNow tickets widget** for your home page counts the open findings with and without a ticket. It lists the most serious ones without, and those whose ticket is done but that are still open here. It asks ServiceNow nothing: it goes by what the plugin last heard.\n- **From Flawtrail to ServiceNow:** a work note on the ticket when the status changes, a retest is requested, passes or fails, a risk is accepted or the acceptance expires, or the finding turns out to be a false positive.\n- **From ServiceNow to Flawtrail:** when a ticket moves to a state that means in progress, an open finding becomes in progress. When it moves to one that means done, Flawtrail asks for a retest, if you left that on. It looks every 15 minutes, or hears it at once through a business rule. Only a retest closes a finding.\n\nYou can also link a ticket that is already there: type its number or its address in the finding's **Ticket** field. It has to be in the table from the settings.\n\n### One finding, one ticket\n\nBefore it makes a ticket, the plugin looks at the finding, at what it remembers, and in ServiceNow for the mark `flawtrail-<finding id>`, which every ticket gets in **Correlation ID**. So if ServiceNow made the ticket but the answer got lost, the next try finds it. If it doesn't show yet, the plugin waits 10 minutes rather than make a second one. Leave the mark on the ticket. If something else of yours uses Correlation ID, choose another text field in the settings.\n\n### No ping-pong\n\nThe plugin acts when a ticket **moves**, not on where it stands, and once for each move. If a retest fails while the ticket is still resolved, no new retest is requested until someone reopens the ticket and resolves it again. If someone sets a finding back to open, it stays open. What the plugin changes in Flawtrail doesn't come back to ServiceNow as a work note.\n\nA ticket that was already done when you linked it doesn't ask for a retest.\n\n## For AI agents\n\nAgents get three tools, for released findings on the engagements they are on:\n\n- **Look up the ServiceNow ticket.** Which ticket a finding has, its state and who has it. It changes nothing.\n- **Create a ServiceNow ticket.** The same as the button. A person says yes first.\n- **Comment on the ServiceNow ticket.** Such as where the cause is, or a question. A person says yes first.\n\nWhat an agent asks for waits under **Requests**, and in the plugin's panel on the finding, until somebody who may follow the fix has read it. They see who can read it afterwards, can change the text, and say yes or no. A comment gets a link to the finding under it.\n\n## What leaves Flawtrail\n\nEverything goes to the instance you fill in, and nowhere else. Only released findings do.\n\n| Setting | A ticket has |\n|---|---|\n| Title, severity, targets and a link (the default) | Title, reference, severity, CVSS, system, date to fix it by, up to 20 targets, a link to Flawtrail |\n| The full write-up as well | Also the description, impact, steps to reproduce, recommendation and references, as far as there is room |\n\nWork notes that Flawtrail writes automatically say what changed, with a link. They don't have the reason for accepting a risk, or anyone's name. A comment that an agent wrote is sent as the person who approved it saw it. Evidence, screenshots and discussions are never sent. Everything is plain text, and `[code]` in a finding, which ServiceNow would show as HTML, is broken up.\n\n**Everyone who can read the table can read the ticket,** and ServiceNow may send it by email. The write-up says how to exploit the vulnerability, so choose the full text only when few people can read the table. In many organisations everybody in IT can read incidents.\n\nFrom ServiceNow, the plugin reads the number, state, assignee and mark of a ticket, and the sys_id of the assignment group.\n\n## Set it up\n\n### The account\n\n1. Make a user for Flawtrail alone, and tick **Web service access only**.\n2. Give it the roles to read, create and change records in the table, and to write work notes. For incidents that is usually `itil`, or a smaller role that your administrators made for it. It also has to be able to read groups (`sys_user_group`) if you fill in an assignment group by name.\n\nThen choose how it signs in:\n\n- **User name and password.** Fill in both.\n- **API key.** This needs the ServiceNow plugin “API Key and HMAC Authentication”. Under **System Web Services → API Access Policies**, make an **Inbound Authentication Profile** of the kind API key with the auth parameter `x-sn-apikey: Auth Header`. Then make a **REST API Key** for the user, and a **REST API Access Policy** for the **Table API** with that profile. Choose **API key** in the plugin's settings and paste the token of the key.\n\n### The table\n\nFor **incident**, the defaults are right, unless your organisation changed the states. For another table, look at its form and fill in:\n\n- **States that mean in progress** and **done,** as numbers or as people see them. For vulnerable items that can be `Under Investigation` and `Closed`.\n- **Impact and urgency:** a line for each severity in Flawtrail. `high = 1, 2` gives a high finding impact 1 and urgency 2, and ServiceNow works out the priority. Empty the setting if the table doesn't have those fields.\n- **Other fields:** a line for each field your ServiceNow wants filled in, with the name of the field and the stored value: `category = software`, or `caller_id =` and the sys_id of a person.\n- **Field for comments** and **Field for Flawtrail's mark,** if the table calls them something else. A table that isn't made from Task has neither of the usual ones.\n\nThen open the search (Ctrl K) and choose **Try the connection to ServiceNow**. It says whether the account can sign in, read the table, its fields and the group. It makes nothing, so whether the account may make a ticket shows with the first one.\n\nIf the instance is on your own network, the operator also has to allow its host in `PLUGIN_ALLOWED_HOSTS`.\n\n### The business rule\n\nYou can leave it out. With it, a change is noticed at once. ServiceNow has to reach Flawtrail for this.\n\n1. Make up a long, random text of letters and digits and fill it in as **Webhook secret**. Save.\n2. Copy the address under **Incoming webhooks** on the plugin's page.\n3. In ServiceNow, open **System Web Services → Outbound → REST Message** and make one called `Flawtrail`, with the address as its endpoint. Under **Authentication**, choose **Basic**, and make a basic auth profile with the user name `flawtrail` and the secret as the password.\n4. In that REST message, make an HTTP method called `changed`: **POST**, with the same endpoint.\n5. Make a business rule on the table. Tick **Advanced**, choose **async** and **Update**, and set the condition to **State changes** and **Correlation ID starts with** `flawtrail-`. Give it this script:\n\n```js\n(function executeRule(current) {\n  var message = new sn_ws.RESTMessageV2(\"Flawtrail\", \"changed\");\n  message.setRequestHeader(\"Content-Type\", \"application/json\");\n  message.setRequestBody(JSON.stringify({ sys_id: current.getUniqueValue() }));\n  message.execute();\n})(current);\n```\n\nThe plugin checks the secret, uses the call only to know which ticket to look at, and asks ServiceNow itself what became of it. Tickets that were linked by hand have no mark, so for those it looks every 15 minutes, or you leave the second half of the condition out.\n\n## When something fails\n\nThe message says what to do, with ServiceNow's own words where they help. When a ticket couldn't be made automatically, the finding's ServiceNow panel says why and has the button to try again. Everything else is under **Recent runs** on the plugin's page.\n\n- **ServiceNow left out impact, urgency.** ServiceNow says nothing when a table doesn't have a field, or when the account may not fill it in. The plugin compares, and the ticket is made without it. Take the field out of the settings, or give the account the right.\n- **ServiceNow wants something in “Business service”.** A data policy says that a field must be filled in. Add it under **Other fields**.\n- **The address answers with a page instead of data.** A developer instance that sleeps does that, and so does a portal or single sign-on in front of the instance.\n- **ServiceNow is getting too many requests.** The plugin leaves it alone for as long as it asks.\n\n## What it doesn't do\n\n- Move, resolve or reopen tickets. A work note says what happened, and people move the ticket.\n- Change the ticket when the finding's text changes later.\n- Send pictures or evidence. A picture in the write-up becomes its description.\n- Link the ticket to a configuration item. You can give every ticket the same one under **Other fields**: `cmdb_ci =` and its sys_id.\n- Sign in with OAuth. Flawtrail never shows a plugin a password or key, and with OAuth the plugin would have to handle the access token itself.\n",
+ "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#a8245c\"/><path d=\"M12 42a20 20 0 0 1 40 0z\" fill=\"#fff\"/><path d=\"M19.5 37a13 13 0 0 1 7-8.5\" stroke=\"#f3b6cf\" stroke-width=\"3.6\" stroke-linecap=\"round\" fill=\"none\"/><rect x=\"8\" y=\"45\" width=\"48\" height=\"7\" rx=\"3.5\" fill=\"#fff\"/><path d=\"M32 21v-4\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"15.5\" r=\"3.8\" fill=\"#fff\"/><path d=\"M46.5 20.5 50 17M41.5 15.5l1.5-4.5M51 26.5l4.5-1.5\" stroke=\"#ffd34d\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>\n"
+}
