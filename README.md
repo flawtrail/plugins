@@ -30,6 +30,7 @@ only [an example](examples) to start your own from.
 | [HackerOne](https://github.com/flawtrail/flawtrail/tree/main/plugins/hackerone) | Brings accepted bug bounty reports, and shows where they stand |
 | [Bugcrowd](https://github.com/flawtrail/flawtrail/tree/main/plugins/bugcrowd) | The same for submissions on Bugcrowd |
 | [Bug bounty](https://github.com/flawtrail/flawtrail/tree/main/plugins/bounty) | For hunters: your reports to HackerOne and Bugcrowd in one place, whose turn it is and what each paid |
+| [Letterbox](https://github.com/flawtrail/flawtrail/tree/main/plugins/letterbox) | Vulnerability reports from [your own page](https://github.com/flawtrail/vdp), decrypted in Flawtrail and answered from there |
 | [CVE lookup](https://github.com/flawtrail/flawtrail/tree/main/plugins/cve-lookup) | Severity, likelihood of attacks and known attacks for the CVEs in a finding |
 | [More scanners](https://github.com/flawtrail/flawtrail/tree/main/plugins/scanners) | Imports Nmap, Qualys, Nexpose, OpenVAS, Prowler, ScoutSuite, PingCastle and more, and any CSV file once you say what its columns are |
 | [BloodHound](https://github.com/flawtrail/flawtrail/tree/main/plugins/bloodhound) | Turns BloodHound data into findings and attack paths |

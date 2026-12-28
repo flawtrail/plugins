@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: flawtrail/flawtrail
-          ref: 561ca7e85738f59902c36f915e0e8a34a9b627d1 # 0.1.0-beta.12
+          ref: 27e642fc83d62739cf9c9a1bef24089526fbe80b # 0.1.0-beta.16
           path: flawtrail
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
