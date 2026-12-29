@@ -1,9 +1,9 @@
 {
  "format": "flawtrail-catalog/1",
  "name": "Flawtrail",
- "sequence": 10,
- "issued": "2026-12-28T11:25:44.503Z",
- "expires": "2027-03-28T11:25:44.503Z",
+ "sequence": 11,
+ "issued": "2026-12-29T03:52:49.905Z",
+ "expires": "2027-03-29T03:52:49.905Z",
  "plugins": [
   {
    "id": "azure-devops",
@@ -96,12 +96,38 @@
    "name": "Bug bounty",
    "description": "Your reports to HackerOne and Bugcrowd in one place: their status, what you have to do, and what they paid.",
    "publisher": "Flawtrail",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bounty",
    "icon": "target",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#123a30\"/><circle cx=\"32\" cy=\"32\" r=\"19\" fill=\"none\" stroke=\"#f2b544\" stroke-width=\"4\"/><path d=\"M32 22v24M24 30h16M26 24l3 4M38 24l-3 4M24 42l4-4M40 42l-4-4\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"32\" cy=\"35\" rx=\"6\" ry=\"8.5\" fill=\"#fff\"/></svg>\n",
    "category": "bounty",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bounty",
    "versions": [
+    {
+     "version": "1.6.0",
+     "sha256": "f2ada884cda5fe9625786c285b1368091e7d5762ace1da84b9519f5f117e8d1f",
+     "size": 1149275,
+     "file": "plugins/bounty-1.6.0.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-29T03:52:49.900Z",
+     "notes": "- **The scope of a programme is in its engagement.** What is in scope and what isn't comes from HackerOne or Bugcrowd as soon as an engagement belongs to a programme, with what the programme says about each target and whether it pays for it. Engagements that you have already get theirs with the first fetch.\n- **It follows when the programme changes it**, within an hour. *To do* and the panel on the engagement say what is out of scope now and what is new, and it stays there until you have seen it.\n- What you wrote in the scope yourself stays as it is. *Keep the scope up to date*, in *Programme settings* and under *Programmes*, turns it off for one programme. Its targets then stay, and you can change them.\n- A button always does what it says. When the page got news while you pressed one, such as *Import* during a fetch, nothing happened.\n- The plugin asks for a new permission, to keep the scope of engagements up to date. It needs Flawtrail 0.1.0-beta.18.",
+     "minFlawtrail": "0.1.0-beta.18",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "read:drafts",
+      "read:evidence",
+      "write:engagements",
+      "write:scope",
+      "write:comments",
+      "write:triage",
+      "write:accept"
+     ],
+     "hosts": [
+      "api.hackerone.com",
+      "hacker-api.bugcrowd.com"
+     ],
+     "api": 1
+    },
     {
      "version": "1.5.0",
      "sha256": "9230dfadd2d71bb244cd0e06876d92d674bd967e3d044442c29f15c2da9e5c21",
