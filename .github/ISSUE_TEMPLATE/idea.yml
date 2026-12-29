@@ -1,0 +1,20 @@
+name: A plugin or a report theme you miss
+description: A tool to connect, a file to import, or a look for reports
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What should it do, and for whom?
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Which tool or file is it about?
+      description: With a link to its API or to what its files look like, if there is one.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      options: [I can build it, I can test it, I can only wish for it]

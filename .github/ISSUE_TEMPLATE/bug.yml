@@ -1,0 +1,45 @@
+name: A plugin or a report theme doesn't work
+description: One from this list, an official one too
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **A security vulnerability? Please don't write it here.** [Report it in private](https://github.com/flawtrail/flawtrail/security/advisories/new).
+
+        Leave out real findings, names, addresses and tokens, in screenshots too.
+  - type: input
+    id: which
+    attributes:
+      label: Which one, and which version?
+      description: Both are under Settings, in Plugins or in Report themes.
+      placeholder: Jira 1.4.0
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Flawtrail
+      description: Under your name in the sidebar, choose *About Flawtrail*.
+      placeholder: 0.1.0-beta.19
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: For a report theme, a picture of the page helps the most. Use example data.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages
+      description: "For a plugin they are under *Settings, Plugins*, the plugin, *Recent runs*. Take out names and addresses."
+      render: text
