@@ -1,9 +1,9 @@
 {
  "format": "flawtrail-catalog/1",
  "name": "Flawtrail",
- "sequence": 11,
- "issued": "2026-12-29T03:52:49.905Z",
- "expires": "2027-03-29T03:52:49.905Z",
+ "sequence": 12,
+ "issued": "2026-12-29T11:14:45.277Z",
+ "expires": "2027-03-29T11:14:45.277Z",
  "plugins": [
   {
    "id": "azure-devops",
@@ -102,6 +102,32 @@
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/bounty",
    "versions": [
+    {
+     "version": "1.6.1",
+     "sha256": "51e37018f2afcd61f5a12f457a0da395a23022de36100aafa255f3da46eeb689",
+     "size": 1149334,
+     "file": "plugins/bounty-1.6.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-29T11:14:45.264Z",
+     "notes": "A line marks what is chosen of *Open* and *Closed*, and a switch that is off stands out better from the page.",
+     "minFlawtrail": "0.1.0-beta.18",
+     "permissions": [
+      "read:engagements",
+      "read:findings",
+      "read:drafts",
+      "read:evidence",
+      "write:engagements",
+      "write:scope",
+      "write:comments",
+      "write:triage",
+      "write:accept"
+     ],
+     "hosts": [
+      "api.hackerone.com",
+      "hacker-api.bugcrowd.com"
+     ],
+     "api": 1
+    },
     {
      "version": "1.6.0",
      "sha256": "f2ada884cda5fe9625786c285b1368091e7d5762ace1da84b9519f5f117e8d1f",
@@ -596,12 +622,31 @@
    "name": "Letterbox",
    "description": "Vulnerability reports from your own page, decrypted in Flawtrail and answered from here.",
    "publisher": "Flawtrail",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/letterbox",
    "icon": "inbox",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#2b2350\"/><path d=\"M14 33l7-15a4 4 0 0 1 3.600-2.300h14.800A4 4 0 0 1 43 18l7 15\" fill=\"none\" stroke=\"#b7a6ff\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 33h10.500l2.500 5h10l2.500-5H50v11a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z\" fill=\"#fff\"/><path d=\"M32 13v13m-5-5l5 5 5-5\" fill=\"none\" stroke=\"#ff7a5c\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n",
    "category": "bounty",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/letterbox",
    "versions": [
+    {
+     "version": "1.0.1",
+     "sha256": "69e10fe268bca0a55f4f21d089c2b0935d8e6259478cbdabb99f83206b327ba1",
+     "size": 1174926,
+     "file": "plugins/letterbox-1.0.1.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-29T11:14:45.275Z",
+     "notes": "A line marks which reports are chosen.",
+     "minFlawtrail": "0.1.0-beta.16",
+     "permissions": [
+      "read:findings",
+      "read:drafts",
+      "write:inbox"
+     ],
+     "hosts": [
+      "{address}"
+     ],
+     "api": 1
+    },
     {
      "version": "1.0.0",
      "sha256": "71daed106bd54d39daf76b7a1da4691e6aa6001778010545a2f5ebd2054c8c46",
@@ -818,12 +863,28 @@
    "name": "Planning",
    "description": "Shows who tests what and when on a time line, warns when somebody is booked twice or away, and assigns testers.",
    "publisher": "Flawtrail",
-   "license": "MIT",
-   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/planner",
    "icon": "calendar-days",
    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#5a3fd6\"/><rect x=\"9\" y=\"12\" width=\"46\" height=\"43\" rx=\"7\" fill=\"#fff\"/><path d=\"M9 19a7 7 0 0 1 7-7h32a7 7 0 0 1 7 7v5H9z\" fill=\"#d9d2fb\"/><path d=\"M20 8v8M44 8v8\" stroke=\"#fff\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><g stroke-width=\"5.4\" stroke-linecap=\"round\"><path d=\"M17 31.5h14\" stroke=\"#5a3fd6\"/><path d=\"M28 39.5h19\" stroke=\"#10b981\"/><path d=\"M17 47.5h9\" stroke=\"#f59e0b\"/></g><circle cx=\"45\" cy=\"31.5\" r=\"3.6\" fill=\"#ef4444\"/></svg>\n",
    "category": "tools",
+   "license": "MIT",
+   "source": "https://github.com/flawtrail/flawtrail/tree/main/plugins/planner",
    "versions": [
+    {
+     "version": "1.7.2",
+     "sha256": "d2921f3358338f52541ee0a1eee6afde6015f4a38dedf9eeed39ec1983ed14d2",
+     "size": 255725,
+     "file": "plugins/planner-1.7.2.flawtrail-plugin.json",
+     "trust": "official",
+     "published": "2026-12-29T11:14:45.276Z",
+     "notes": "A line marks what is chosen above the plan, and engagements that are done stand out better from the page.",
+     "permissions": [
+      "read:engagements",
+      "read:people",
+      "read:away"
+     ],
+     "hosts": [],
+     "api": 1
+    },
     {
      "version": "1.7.1",
      "sha256": "4f0125041a754aae4a2aa0ae4b01b05b433de131b4c10c808ae5ce37419693ce",
@@ -1059,6 +1120,16 @@
    "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/fathom",
    "versions": [
     {
+     "version": "1.1.1",
+     "sha256": "be7b670e7a7d50c9f0661cb2dc2f42b3bd09b1607fc31d93c9c1c0d7140389be",
+     "size": 57111,
+     "file": "themes/fathom-1.1.1.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-29T11:14:45.277Z",
+     "notes": "- Some numbers on the chart stand closer to their point, where they can be read. Most of them are only there when there are many findings.",
+     "minFlawtrail": "0.1.0-beta.12"
+    },
+    {
      "version": "1.1.0",
      "sha256": "2c132d52419dc311b9120415a6bdeaf431e110067779b495936367f1f883900e",
      "size": 56803,
@@ -1078,6 +1149,16 @@
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/flawtrail",
    "versions": [
+    {
+     "version": "1.1.1",
+     "sha256": "a6422e63f4e081e51e61eaf5cf686ac257d742607d317172c1b1075cbfe5cbba",
+     "size": 71095,
+     "file": "themes/flawtrail-1.1.1.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-29T11:14:45.277Z",
+     "notes": "- The colour for medium is a little darker, and so are the dots on the cover when there are many of them: the white numbers on them are easier to read.",
+     "minFlawtrail": "0.1.0-beta.12"
+    },
     {
      "version": "1.1.0",
      "sha256": "30498cffab52cb4fdf2ffa941d051f8b7a5346c7252a9b62bb796cb5376af8fc",
@@ -1157,6 +1238,16 @@
    "license": "MIT",
    "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/perimeter",
    "versions": [
+    {
+     "version": "1.1.1",
+     "sha256": "ebd9ef1f049459fe0bf689733a1cac57fb6f568f43ebd3b3fcc1dceeab339d40",
+     "size": 44376,
+     "file": "themes/perimeter-1.1.1.report-theme.json",
+     "trust": "official",
+     "published": "2026-12-29T11:14:45.277Z",
+     "notes": "- The colour for low is a little darker, so that the white numbers on it are easier to read.",
+     "minFlawtrail": "0.1.0-beta.12"
+    },
     {
      "version": "1.1.0",
      "sha256": "3c73e37dbf2c23a3067b8f1156d5e00ac79a1358d21e1e63584094c1c54f3256",

@@ -1,0 +1,269 @@
+{
+ "format": "report-theme/1",
+ "id": "perimeter",
+ "name": "Perimeter",
+ "version": "1.1.1",
+ "description": "For firms that test others: a floor plan with every finding as an open door, how you got in, and a statement the customer can show.",
+ "publisher": "Flawtrail",
+ "license": "MIT",
+ "source": "https://github.com/flawtrail/flawtrail/tree/main/themes/perimeter",
+ "minFlawtrail": "0.1.0-beta.12",
+ "demo": [
+  "identity.companyName"
+ ],
+ "tokens": {
+  "code": {
+   "format": "flawtrail-theme-code@1",
+   "settings": {
+    "groups": [
+     {
+      "description": "Your own firm: on the cover, on every page and on the statement.",
+      "fields": [
+       {
+        "token": "identity.companyName"
+       },
+       {
+        "token": "identity.logo"
+       },
+       {
+        "token": "identity.logoHeight"
+       }
+      ],
+      "icon": "stamp",
+      "section": "Brand",
+      "title": "Identity"
+     },
+     {
+      "fields": [
+       {
+        "label": "Cover and markings",
+        "token": "colors.accent"
+       },
+       {
+        "label": "Walls",
+        "token": "colors.primary"
+       },
+       {
+        "label": "The way in",
+        "token": "colors.secondary"
+       },
+       {
+        "token": "colors.heading"
+       },
+       {
+        "token": "colors.link"
+       }
+      ],
+      "section": "Brand",
+      "title": "Colours"
+     },
+     {
+      "fields": [
+       {
+        "default": 80,
+        "help": "Long titles are set smaller by themselves.",
+        "key": "titleSize",
+        "label": "Title size",
+        "max": 88,
+        "min": 32,
+        "type": "number",
+        "unit": "pt"
+       },
+       {
+        "default": true,
+        "help": "Turn it off when the cover may be seen by people who shouldn't know the result.",
+        "key": "coverFindings",
+        "label": "Findings on the plan",
+        "type": "boolean"
+       },
+       {
+        "token": "cover.showCustomer"
+       },
+       {
+        "token": "cover.showDate"
+       },
+       {
+        "token": "cover.showVersion"
+       },
+       {
+        "token": "cover.showAuthor"
+       },
+       {
+        "token": "cover.showReference"
+       },
+       {
+        "token": "cover.showLabel"
+       }
+      ],
+      "icon": "map",
+      "title": "Cover"
+     },
+     {
+      "fields": [
+       {
+        "default": true,
+        "help": "One page after the cover: the way in, step by step, and what to fix first.",
+        "key": "brief",
+        "label": "How we got in",
+        "type": "boolean"
+       },
+       {
+        "default": true,
+        "key": "contents",
+        "label": "Table of contents",
+        "type": "boolean"
+       },
+       {
+        "token": "page.h1NewPage"
+       }
+      ],
+      "icon": "panel-top",
+      "title": "Pages"
+     },
+     {
+      "description": "The last page. Your customer can show it to theirs: it says what was tested, without a word about where the flaws are.",
+      "fields": [
+       {
+        "default": true,
+        "key": "statement",
+        "label": "Add the statement",
+        "type": "boolean"
+       },
+       {
+        "help": "Empty: “Statement about a security test”, in the report's language.",
+        "key": "statementTitle",
+        "label": "Heading",
+        "type": "text"
+       },
+       {
+        "help": "Empty: that it may be shown to others, and that no test can promise a system without flaws.",
+        "key": "statementText",
+        "label": "Small print",
+        "type": "textarea"
+       },
+       {
+        "key": "statementEmail",
+        "label": "Email address",
+        "type": "text"
+       }
+      ],
+      "icon": "badge-check",
+      "title": "Statement"
+     },
+     {
+      "builtin": "severity"
+     },
+     {
+      "builtin": "type"
+     },
+     {
+      "builtin": "page"
+     },
+     {
+      "builtin": "tables"
+     },
+     {
+      "builtin": "watermark"
+     },
+     {
+      "builtin": "labels"
+     }
+    ]
+   },
+   "styles": "/* Walls are thick and black, doors are gaps in them. */\n.pe-cover, .pe-statement, .sk-page, .sk-prose { --pe-wall: 2.4mm; --pe-text: 138mm; }\n\n/* Cover */\n.pe-cover { color: var(--d-primary); background: var(--d-accent); font-family: var(--d-font-body); }\n.pe-cover-top { position: absolute; inset: 14mm 14mm auto; display: flex; align-items: baseline; justify-content: space-between; gap: 10mm; font-size: 10pt; font-weight: 600; line-height: 1.3; }\n.pe-cover-top strong { font-family: var(--d-font-heading); font-size: 15pt; font-weight: 850; letter-spacing: -0.02em; }\n.pe-logo { display: block; height: var(--d-logo-h); max-width: 70mm; object-fit: contain; object-position: left center; }\n.pe-cover-title { position: absolute; inset: 31mm 14mm auto; height: 72mm; overflow: hidden; }\n.pe-cover-title h1 { margin: 0; font-family: var(--d-font-heading); font-weight: 900; line-height: 0.96; letter-spacing: -0.045em; word-spacing: 0.06em; text-wrap: balance; }\n.pe-cover-title p { margin: 4.5mm 0 0; font-size: 16pt; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }\n.pe-cover-plan { position: absolute; inset: 104mm 0 auto; }\n.pe-plan { display: block; width: 210mm; height: 150mm; }\n.pe-tally { position: absolute; inset: 122mm 14mm auto; margin: 0; padding: 0; list-style: none; font-family: var(--d-font-heading); font-size: 40pt; font-weight: 900; line-height: 1; letter-spacing: -0.04em; word-spacing: 0.06em; }\n.pe-tally li { display: flex; align-items: baseline; gap: 6mm; margin: 0; padding: 4mm 0 8mm; border-top: 3mm solid var(--d-primary); }\n.pe-tally strong { min-width: 28mm; font-weight: 900; font-variant-numeric: tabular-nums; }\n.pe-plan-note { max-width: 170mm; margin: 0 14mm; font-size: 9pt; font-weight: 500; line-height: 1.4; }\n.pe-cover-rows { position: absolute; inset: auto 14mm 11mm; display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: space-between; gap: 6mm; margin: 0; font-size: 9pt; line-height: 1.35; }\n.pe-cover-rows dd { margin: 0; font-weight: 750; }\n\n/* The page after it */\n.pe-brief { font-family: var(--d-font-body); color: var(--d-text); }\n.pe-title, .sk-toc-title { margin: 0 0 4mm; font-family: var(--d-font-heading); font-size: 34pt; font-weight: 900; line-height: 1; letter-spacing: -0.04em; word-spacing: 0.06em; color: var(--d-heading); }\n.pe-lead { margin: 0; font-size: 14pt; font-weight: 500; line-height: 1.35; color: var(--d-heading); }\n.pe-way { margin: 9mm 0 0; }\n.pe-way h2, .pe-sub { margin: 0 0 3mm; font-family: var(--d-font-heading); font-size: 14pt; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; color: var(--d-heading); text-wrap: balance; }\n.pe-corridor { display: block; width: 100%; height: auto; }\n.pe-way ol { display: grid; margin: 2.5mm 0 0; padding: 0 0 0 18.5mm; list-style: none; font-size: 10pt; line-height: 1.35; }\n.pe-way li { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; margin: 0 5mm 0 0; text-wrap: balance; color: var(--d-heading); }\n.pe-way > p { margin: 2mm 0 0 18.5mm; font-size: 9pt; color: var(--d-muted); }\n.pe-sub { margin-top: 11mm; }\n.pe-first { width: 100%; border-top: var(--pe-wall) solid var(--d-primary); border-collapse: separate; border-spacing: 0; font-size: 9.5pt; line-height: 1.35; }\n.pe-first td { padding: 2.4mm 5mm 2.4mm 0; border-bottom: 0.75pt solid var(--d-primary); vertical-align: top; white-space: nowrap; }\n.pe-quiet { color: var(--d-muted); }\n.pe-first .pe-first-title { white-space: normal; }\n.pe-first-title strong { display: block; text-wrap: balance; font-size: 10.5pt; font-weight: 750; color: var(--d-heading); }\n.pe-first .pe-first-page { padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; }\n.pe-number { display: block; width: 8mm; height: 8mm; }\n\n.pe-people { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-between; gap: 8mm; margin: 0; font-size: 9pt; line-height: 1.4; }\n.pe-people dt { color: var(--d-muted); }\n.pe-people dd { margin: 0; font-weight: 750; color: var(--d-heading); }\n\n/* Contents */\n.sk-toc-title { margin-bottom: 8mm; }\n.sk-toc-entry[data-level=\"1\"] { margin-top: 0; padding: 2.6mm 0 1.6mm; border-top: 0.75pt solid var(--d-primary); font-family: var(--d-font-heading); font-size: 13pt; font-weight: 800; letter-spacing: -0.015em; color: var(--d-heading); }\n.sk-toc-entry[data-level=\"2\"] { margin: 0; padding: 0 0 1.6mm; font-size: 10pt; }\n\n/* Body: a wall runs across the page before every main section, with a gap over its number. */\n.sk-prose > :is(p, ul, ol:not(.sk-toc-list), h2, h3, h4, blockquote) { max-width: var(--pe-text); }\n.sk-prose > h1 { --pe-hang: 15mm; position: relative; padding-top: 7mm; line-height: 1.02; }\n.sk-prose > h1::before { content: \"\"; position: absolute; top: 0; right: calc(-1 * {{ tokens.page.margins.right }}mm); left: calc(-1 * {{ tokens.page.margins.left }}mm); height: var(--pe-wall); --pe-gap: {{ tokens.page.margins.left }}mm; background: linear-gradient(to right, var(--d-primary) calc(var(--pe-gap) - 1.5mm), transparent 0 calc(var(--pe-gap) + 9mm), var(--d-primary) 0); }\n.sk-prose > h2 { --pe-hang: 13mm; line-height: 1.15; }\n.sk-prose > :is(h1, h2) { word-spacing: 0.05em; }\n.sk-prose > :is(h1, h2):has(.sk-hnum) { padding-left: var(--pe-hang); text-indent: calc(-1 * var(--pe-hang)); }\n.sk-prose > :is(h1, h2) > .sk-hnum { display: inline-block; min-width: var(--pe-hang); margin: 0; text-indent: 0; }\n.sk-prose > h1 > .sk-hnum { color: var(--d-heading); }\n.sk-prose > .sk-cmp { margin-bottom: 5mm; }\n\n.sk-prose .sk-callout:not([data-tone=\"success\"], [data-tone=\"warning\"], [data-tone=\"danger\"]) { background: color-mix(in srgb, var(--d-accent) 26%, var(--d-bg)); }\n\n/* A finding */\n.pe-head { display: grid; grid-template-columns: minmax(0, 1fr) 27mm; gap: 6mm; align-items: start; margin: 4mm 0 5mm; font-family: var(--d-font-body); }\n.pe-head[data-plan=\"true\"] { grid-template-columns: 38mm minmax(0, 1fr) 27mm; }\n.pe-key { display: block; width: 38mm; height: 29mm; }\n.pe-who { margin: -0.8mm 0 3mm; font-size: 12.5pt; font-weight: 700; line-height: 1.28; letter-spacing: -0.012em; color: var(--d-heading); text-wrap: pretty; }\n.pe-facts { margin: 0; font-size: 9pt; line-height: 1.4; }\n.pe-facts > div { display: grid; grid-template-columns: 18mm minmax(0, 1fr); column-gap: 3mm; padding: 0.5mm 0; }\n.pe-facts dt { color: var(--d-muted); }\n.pe-facts dd { margin: 0; color: var(--d-heading); overflow-wrap: anywhere; }\n.pe-mono { font-family: var(--d-font-mono); font-size: 7.5pt; line-height: 1.65; }\n.pe-score { display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; min-height: 29mm; padding: 2.6mm; background: var(--d-sev); color: var(--d-sev-on); }\n.pe-score strong { font-family: var(--d-font-heading); font-size: 36pt; font-weight: 900; line-height: 0.9; letter-spacing: -0.05em; }\n.pe-score span { margin-top: 1.5mm; font-size: 9pt; font-weight: 700; line-height: 1.2; }\n{{#each [\"critical\", \"high\", \"medium\", \"low\", \"info\"] as level}}\n.pe-finding[data-sev=\"{{ level }}\"] { --d-sev: var(--d-sev-{{ level }}); --d-sev-on: var(--d-sev-{{ level }}-on); }\n{{/each}}\n.pe-part { padding-top: 4.5mm; }\n.pe-part[data-split=\"tail\"], .pe-part[data-split=\"mid\"] { padding-top: 0; }\n.pe-part > :is(p, ul, ol) { max-width: var(--pe-text); }\n.pe-part > :last-child { margin-bottom: 0; }\n/* What a part is called is marked as with a pen. */\n.pe-part > h4 { width: fit-content; margin: 0 0 2mm; padding: 0.4mm 1.6mm; background: var(--d-accent); font-family: var(--d-font-heading); font-size: 10pt; font-weight: 800; line-height: 1.35; letter-spacing: -0.005em; color: var(--d-primary); }\n/* How to close the door: a room with its name in the wall. */\n.pe-close { position: relative; margin-top: 8mm; padding: 6mm 6mm 5mm; border: var(--pe-wall) solid var(--d-primary); }\n.pe-close[data-split] { padding: 5mm 6mm; }\n.pe-close[data-split=\"head\"] { border-bottom-width: 0; }\n.pe-close[data-split=\"mid\"] { margin-top: 0; border-width: 0 var(--pe-wall); }\n.pe-close[data-split=\"tail\"] { margin-top: 0; border-top-width: 0; }\n.pe-close > h4 { position: absolute; top: calc(-0.5 * var(--pe-wall)); left: 4mm; margin: 0; padding: 0 2mm; background: var(--d-bg); font-size: 12pt; line-height: 1.2; transform: translateY(-50%); }\n\n/* An attack path is the line of the plan. */\n.sk-c-path-steps > li::before { background: var(--d-secondary); }\n.sk-c-path .sk-c-path-n { border-color: var(--d-secondary); background: var(--d-bg); color: var(--d-heading); }\n.sk-c-path .sk-c-path-end .sk-c-path-n { background: var(--d-secondary); }\n\n.pe-header, .pe-footer { font-family: var(--d-font-body); }\n.pe-header strong { font-weight: 800; color: var(--d-heading); }\n.pe-header > :last-child, .pe-footer > :last-child { text-align: right; }\n.pe-footer > :nth-child(2) { text-align: center; }\n.pe-page { justify-self: end; min-width: 7mm; padding: 1mm 1.4mm; box-sizing: border-box; background: var(--d-primary); font-weight: 800; line-height: 1.2; color: {{ onColor(tokens.colors.primary) }}; font-variant-numeric: tabular-nums; }\n.pe-footer > .pe-page { text-align: center; }\n\n/* The statement: one room, with a door at the bottom to sign in. */\n.pe-statement { color: var(--d-text); background: var(--d-bg); font-family: var(--d-font-body); }\n.pe-statement-page { position: absolute; inset: 14mm; box-sizing: border-box; padding: 16mm 16mm 0; border: 3mm solid var(--d-primary); font-size: 10.5pt; line-height: 1.5; }\n.pe-statement-from { font-family: var(--d-font-heading); font-size: 15pt; font-weight: 850; letter-spacing: -0.02em; color: var(--d-heading); }\n.pe-statement-page h1 { margin: 24mm 0 9mm; font-family: var(--d-font-heading); font-size: 32pt; font-weight: 900; line-height: 1; letter-spacing: -0.04em; word-spacing: 0.06em; color: var(--d-heading); text-wrap: balance; }\n.pe-statement-what { margin: 0; font-size: 15pt; line-height: 1.4; color: var(--d-heading); text-wrap: pretty; }\n.pe-statement-what strong { font-weight: 750; }\n.pe-statement-page table { width: 100%; margin: 10mm 0 0; border-collapse: collapse; font-size: 10pt; line-height: 1.35; font-variant-numeric: tabular-nums; }\n.pe-statement-page :is(th, td) { padding: 1.9mm 5mm 1.9mm 0; border-bottom: 0.75pt solid var(--d-border); text-align: left; }\n.pe-statement-page th { border-bottom: 0.75pt solid var(--d-primary); font-weight: 750; color: var(--d-heading); }\n.pe-statement-limits { max-width: 118mm; margin: 9mm 0 0; white-space: pre-line; }\n.pe-sign { position: absolute; right: 16mm; bottom: 12mm; left: 16mm; display: grid; grid-template-columns: 78mm auto; justify-content: space-between; align-items: end; font-size: 9.5pt; line-height: 1.45; }\n.pe-sign-line { display: flex; flex-direction: column; padding-top: 2mm; border-top: 0.75pt solid var(--d-primary); }\n.pe-sign strong { color: var(--d-heading); }\n.pe-sign a { color: inherit; }\n.pe-sign dl { margin: 0; }\n.pe-sign dl > div { display: grid; grid-template-columns: 22mm auto; }\n.pe-sign dt { color: var(--d-muted); }\n.pe-sign dd { margin: 0; font-weight: 600; color: var(--d-heading); }\n",
+   "templates": {
+    "brief": "<div class=\"sk-page-body pe-brief\">\n  <h1 class=\"pe-title\"><template v-if=\"report.attackPaths.length\">{{ t(\"perimeter.howWeGotIn\") }}</template><template v-else>{{ t(\"perimeter.whatWeFound\") }}</template></h1>\n  <p class=\"pe-lead\"><theme-counts /></p>\n  <theme-corridor v-for=\"p in report.attackPaths.slice(0, 2)\" :path=\"p\" />\n  <h2 class=\"pe-sub\"><template v-if=\"findings.length === 1\">{{ t(\"perimeter.fixOne\") }}</template><template v-else-if=\"report.attackPaths.length\">{{ t(\"perimeter.closeFirst\") }}</template><template v-else>{{ t(\"perimeter.fixFirst\") }}</template></h2>\n  <table class=\"pe-first\">\n    <colgroup><col style=\"width: 8%\" /><col style=\"width: 62%\" /><col style=\"width: 18%\" /><col style=\"width: 12%\" /></colgroup>\n    <tbody>\n      <tr v-for=\"f in findings.slice(0, report.attackPaths.length > 1 ? 3 : report.attackPaths.length ? 5 : 8)\">\n        <td class=\"pe-first-n\"><theme-number :finding=\"f\" /></td>\n        <td class=\"pe-first-title\"><div><strong>{{ f.title }}</strong></div><div v-if=\"f.cvss\" class=\"pe-quiet\"><theme-who :vector=\"f.cvss.vector\" /></div></td>\n        <td><div>{{ f.severityLabel }}</div><div v-if=\"report.sla[f.severity]\" class=\"pe-quiet\">{{ t(\"perimeter.within\", { count: report.sla[f.severity] }) }}</div></td>\n        <td class=\"pe-first-page\"><template v-for=\"e in toc.filter((e) => e.title.startsWith(f.ref + ' ')).slice(0, 1)\">{{ lower(t(\"page\")) }} <span :data-for=\"e.id\"></span></template></td>\n      </tr>\n    </tbody>\n  </table>\n  <dl class=\"pe-people\">\n    <div v-if=\"report.engagement.startDate\"><dt>{{ t(\"testPeriod\") }}</dt><dd>{{ formatDate(report.engagement.startDate) }}<template v-if=\"report.engagement.endDate\">{{ \" – \" }}{{ formatDate(report.engagement.endDate) }}</template></dd></div>\n    <div v-if=\"report.team.length\"><dt>{{ t(\"team\") }}</dt><dd>{{ report.team.slice(0, 5).map((x) => x.name).join(\", \") }}</dd></div>\n    <div v-if=\"s.statementEmail\"><dt>{{ t(\"perimeter.questions\") }}</dt><dd>{{ s.statementEmail }}</dd></div>\n  </dl>\n</div>\n",
+    "contents": "<div class=\"sk-toc-title\" role=\"heading\" aria-level=\"1\">{{ t(\"contents\") }}</div>\n<ol class=\"sk-toc-list\">\n  <li v-for=\"e in toc\" class=\"sk-toc-entry\" :data-level=\"e.level\">\n    <a :href=\"e.href\">\n      <span v-if=\"e.number\" class=\"sk-toc-num\">{{ e.number }}</span>\n      <span class=\"sk-toc-text\">{{ e.title }}</span>\n      <span class=\"sk-toc-leader\" aria-hidden=\"true\"></span>\n      <span class=\"sk-toc-page\" :data-for=\"e.id\"></span>\n    </a>\n  </li>\n</ol>\n",
+    "corridor": "<template v-for=\"steps in [props.path.steps.slice(0, 4)]\">\n  <template v-for=\"wide in [1500 / (steps.length + 1)]\">\n    <section class=\"pe-way\">\n      <h2>{{ props.path.title }}</h2>\n      <svg class=\"pe-corridor\" viewBox=\"0 0 1700 210\" width=\"642\" height=\"79\" role=\"img\" :aria-label=\"props.path.title\">\n        <rect x=\"200\" y=\"15\" width=\"1485\" height=\"180\" fill=\"var(--d-accent)\" />\n        <rect v-for=\"(step, i) in steps\" :x=\"200 + wide * i\" y=\"15\" :width=\"1485 - wide * i\" height=\"180\" fill=\"#ffffff\" fill-opacity=\"0.45\" />\n        <path d=\"M185 15H1700M185 195H1700M1685 15V195\" stroke=\"var(--d-primary)\" stroke-width=\"30\" />\n        <template v-for=\"x in steps.map((step, i) => 200 + wide * i)\">\n          <path :d=\"'M' + x + ' 15v48m0 84v48'\" stroke=\"var(--d-primary)\" stroke-width=\"30\" />\n          <path :d=\"'M' + (x + 69) + ' 63A84 84 0 0 1 ' + (x - 15) + ' 147'\" fill=\"none\" stroke=\"var(--d-primary)\" stroke-width=\"3\" />\n          <path :d=\"'M' + (x - 15) + ' 59H' + (x + 69)\" stroke=\"var(--d-primary)\" stroke-width=\"9\" />\n        </template>\n        <path :d=\"'M0 105H' + (200 + wide * steps.length + 90)\" stroke=\"#ffffff\" stroke-width=\"25\" />\n        <path :d=\"'M0 105H' + (200 + wide * steps.length + 90)\" stroke=\"var(--d-secondary)\" stroke-width=\"14\" />\n        <template v-for=\"(step, i) in steps\">\n          <template v-for=\"f in findings.filter((f) => f.ref === step.ref).slice(0, 1)\">\n            <circle :cx=\"128 + wide * i\" :cy=\"105\" r=\"36\" :fill=\"'var(--d-sev-' + f.severity + ')'\" stroke=\"#ffffff\" stroke-width=\"7\" />\n            <text :x=\"128 + wide * i\" :y=\"105 + 13\" text-anchor=\"middle\" :fill=\"'var(--d-sev-' + f.severity + '-on)'\" font-family=\"var(--d-font-heading)\" :font-size=\"f.number > 99 ? 28 : 38\" font-weight=\"800\">{{ f.number }}</text>\n          </template>\n        </template>\n        <circle :cx=\"200 + wide * steps.length + 90\" cy=\"105\" r=\"44\" fill=\"var(--d-secondary)\" stroke=\"#ffffff\" stroke-width=\"8\" />\n        <path :d=\"'M' + (275 + wide * steps.length) + ' 90l30 30m0 -30l-30 30'\" stroke=\"#ffffff\" stroke-width=\"10\" stroke-linecap=\"round\" />\n      </svg>\n      <ol :style=\"{ gridTemplateColumns: 'repeat(' + (steps.length + 1) + ', 1fr)' }\">\n        <li v-for=\"step in steps\">{{ step.title }}</li>\n        <li><strong>{{ props.path.outcome }}</strong></li>\n      </ol>\n      <p v-if=\"props.path.steps.length > 4\">{{ t(\"perimeter.firstSteps\") }}</p>\n    </section>\n  </template>\n</template>\n",
+    "counts": "<template v-for=\"parts in [['critical', 'high', 'medium', 'low', 'info'].map((level) => ({ level: level, n: count(findings, (f) => f.severity === level) })).filter((x) => x.n)]\">{{ t(\"countFindings\", { count: findings.length }) }}: <template v-for=\"(x, i) in parts\">{{ i ? (i === parts.length - 1 ? \" \" + t(\"and\") + \" \" : \", \") : \"\" }}{{ t(\"perimeter.counted.\" + x.level, { count: x.n }) }}</template>.</template>\n",
+    "cover": "<report-page kind=\"cover\" class=\"pe-cover\">\n  <div class=\"pe-cover-top\">\n    <img v-if=\"cover.logo\" :src=\"cover.logo\" alt=\"\" class=\"pe-logo\" />\n    <strong v-else>{{ tokens.identity.companyName }}</strong>\n    <span v-if=\"cover.label\">{{ cover.label.name }}</span>\n  </div>\n  <div class=\"pe-cover-title\">\n    <h1 :style=\"{ fontSize: round(s.titleSize * (doc.title.length > 70 ? 0.42 : doc.title.length > 44 ? 0.55 : doc.title.length > 24 ? 0.72 : 1), 1) + 'pt' }\">{{ doc.title }}</h1>\n    <p v-if=\"doc.subtitle\">{{ doc.subtitle }}</p>\n  </div>\n  <!-- Without a CVSS vector no finding has a wall, and closed walls would say that nothing was found. -->\n  <ol v-if=\"s.coverFindings && findings.length && !findings.some((f) => (f.cvss ? ['/PR:N', '/PR:L', '/PR:H'].findIndex((r) => f.cvss.vector.includes(r)) : -1) >= 0)\" class=\"pe-tally\">\n    <li v-for=\"level in ['critical', 'high', 'medium', 'low', 'info'].filter((level) => findings.some((f) => f.severity === level))\"><strong>{{ count(findings, (f) => f.severity === level) }}</strong> {{ t(level) }}</li>\n  </ol>\n  <div v-else class=\"pe-cover-plan\">\n    <theme-plan :findings=\"s.coverFindings ? findings : []\" :path=\"s.coverFindings ? report.attackPaths[0] : null\" />\n  </div>\n  <dl class=\"pe-cover-rows\">\n    <div v-for=\"r in cover.rows.filter((r) => !r.chip)\">\n      <dt>{{ r.label }}</dt>\n      <dd>{{ r.value }}</dd>\n    </div>\n  </dl>\n</report-page>\n",
+    "document": "<theme-cover />\n\n<report-page v-if=\"s.brief && findings.length\">\n  <theme-brief />\n</report-page>\n\n<report-flow v-if=\"s.contents && toc.length\" kind=\"toc\">\n  <theme-contents />\n</report-flow>\n\n<report-flow>\n  <report-body />\n</report-flow>\n\n<report-page v-if=\"s.statement\" kind=\"cover\" class=\"pe-statement\">\n  <theme-statement />\n</report-page>\n",
+    "evidence": "<template v-for=\"e in finding.evidence\">\n  <figure v-if=\"e.image\" class=\"sk-figure sk-c-evidence-img\" data-align=\"center\">\n    <img :src=\"e.image\" :alt=\"e.caption\" decoding=\"sync\" />\n    <figcaption v-if=\"e.caption\">{{ e.caption }}</figcaption>\n  </figure>\n  <div v-else class=\"sk-c-evidence\" :data-kind=\"e.kind\">\n    <p v-if=\"e.caption\" class=\"sk-c-evidence-caption\" data-keep>{{ e.caption }}</p>\n    <template v-if=\"e.kind === 'http'\">\n      <template v-if=\"e.request\">\n        <p class=\"sk-c-evidence-label\" data-keep>{{ t(\"request\") }}</p>\n        <pre class=\"sk-c-raw\"><code class=\"hljs\"><report-code language=\"http\" :content=\"e.request\" /></code></pre>\n      </template>\n      <template v-if=\"e.response\">\n        <p class=\"sk-c-evidence-label\" data-keep>{{ t(\"response\") }}</p>\n        <pre class=\"sk-c-raw\"><code class=\"hljs\"><report-code language=\"http\" :content=\"e.response\" /></code></pre>\n      </template>\n    </template>\n    <template v-else-if=\"e.kind === 'text'\">\n      <pre v-if=\"e.body\" class=\"sk-c-raw\"><code>{{ e.body }}</code></pre>\n    </template>\n    <p v-else-if=\"e.body\">{{ e.body }}</p>\n  </div>\n</template>\n",
+    "finding": "<div class=\"pe-finding\" :data-sev=\"finding.severity\">\n  <div class=\"pe-head\" :data-plan=\"string((finding.cvss ? ['/PR:N', '/PR:L', '/PR:H'].findIndex((r) => finding.cvss.vector.includes(r)) : -1) >= 0)\" data-atom>\n    <theme-key :finding=\"finding\" />\n    <div>\n      <p v-if=\"finding.cvss && (finding.cvss ? ['/PR:N', '/PR:L', '/PR:H'].findIndex((r) => finding.cvss.vector.includes(r)) : -1) >= 0\" class=\"pe-who\"><theme-who :vector=\"finding.cvss.vector\" /></p>\n      <dl class=\"pe-facts\">\n        <div v-if=\"finding.ratingNote\"><dt>{{ t(\"rating\") }}</dt><dd>{{ finding.ratingNote }}</dd></div>\n        <div v-if=\"finding.affected.length\"><dt>{{ t(\"affected\") }}</dt><dd class=\"pe-mono\">{{ finding.affected.slice(0, 6).join(\", \") }}<template v-if=\"finding.affected.length > 6\">, +{{ finding.affected.length - 6 }}</template></dd></div>\n        <div v-for=\"x in finding.asked\"><dt>{{ x.label }}</dt><dd><a v-if=\"x.url\" :href=\"x.url\">{{ x.text }}</a><template v-else>{{ x.text }}</template></dd></div>\n        <div v-if=\"finding.system\"><dt>{{ t(\"system\") }}</dt><dd>{{ finding.system }}</dd></div>\n        <div v-if=\"finding.cwe\"><dt>{{ t(\"cwe\") }}</dt><dd>{{ finding.cwe }}</dd></div>\n        <div v-if=\"finding.owasp\"><dt>{{ t(\"owasp\") }}</dt><dd>{{ finding.owasp }}</dd></div>\n        <div v-if=\"finding.status\"><dt>{{ t(\"status\") }}</dt><dd>{{ finding.statusLabel }}</dd></div>\n        <div v-if=\"finding.cvss\"><dt>{{ t(\"cvss\") }} {{ finding.cvss.version }}</dt><dd class=\"pe-mono\">{{ finding.cvss.vector }}</dd></div>\n      </dl>\n    </div>\n    <div class=\"pe-score\">\n      <strong v-if=\"finding.cvss\">{{ finding.cvss.scoreText }}</strong>\n      <span>{{ finding.severityLabel }}</span>\n    </div>\n  </div>\n  <div v-for=\"part in [{ name: 'description', text: finding.description }, { name: 'impact', text: finding.impact }, { name: 'stepsToReproduce', text: finding.steps }].filter((x) => x.text)\" class=\"pe-part\">\n    <h4>{{ t(part.name) }}</h4>\n    <report-rich :content=\"part.text\" />\n  </div>\n  <div v-if=\"finding.evidence.length\" class=\"pe-part\">\n    <h4>{{ t(\"evidence\") }}</h4>\n    <theme-evidence />\n  </div>\n  <div v-if=\"finding.affected.length > 6\" class=\"pe-part\">\n    <h4>{{ t(\"affected\") }}</h4>\n    <ul class=\"pe-mono\"><li v-for=\"a in finding.affected\">{{ a }}</li></ul>\n  </div>\n  <div v-if=\"finding.recommendation\" class=\"pe-part pe-close\">\n    <h4>{{ t(\"recommendation\") }}</h4>\n    <report-rich :content=\"finding.recommendation\" />\n  </div>\n  <div v-if=\"finding.references.length\" class=\"pe-part\">\n    <h4>{{ t(\"references\") }}</h4>\n    <ul class=\"sk-c-refs\">\n      <li v-for=\"r in finding.references\"><a v-if=\"r.url\" :href=\"r.url\">{{ r.text }}</a><template v-else>{{ r.text }}</template></li>\n    </ul>\n  </div>\n  <div v-if=\"finding.retest\" class=\"pe-part\">\n    <h4>{{ t(\"retest\") }}</h4>\n    <p class=\"sk-c-retest\" :data-result=\"finding.retest.result\"><strong>{{ t(finding.retest.passed ? \"fixed\" : \"notFixed\") }}.</strong> {{ t(\"retested\") }}{{ finding.retest.dateText ? \" \" + finding.retest.dateText : \"\" }}{{ finding.retest.tester ? \" \" + t(\"by\") + \" \" + finding.retest.tester : \"\" }}.</p>\n    <report-rich :content=\"finding.retest.note\" />\n  </div>\n</div>\n",
+    "footer": "<div class=\"sk-chrome sk-page-footer pe-footer\">\n  <span>{{ doc.reference }}</span>\n  <span>{{ doc.label }}</span>\n  <span class=\"pe-page\">{{ page.number }}</span>\n</div>\n",
+    "header": "<div class=\"sk-chrome sk-page-header pe-header\">\n  <strong>{{ tokens.identity.companyName }}</strong>\n  <span></span>\n  <span>{{ doc.title }}</span>\n</div>\n",
+    "key": "<template v-for=\"wall in [(props.finding.cvss ? ['/PR:N', '/PR:L', '/PR:H'].findIndex((r) => props.finding.cvss.vector.includes(r)) : -1)]\">\n  <svg v-if=\"wall >= 0\" class=\"pe-key\" viewBox=\"0 0 380 290\" width=\"144\" height=\"110\" role=\"img\" :aria-label=\"([t('perimeter.rooms.anybody'), t('perimeter.rooms.users'), t('perimeter.rooms.admins'), t('perimeter.rooms.nobody')])[wall + 1]\">\n    <rect width=\"380\" height=\"290\" fill=\"var(--d-accent)\" />\n    <template v-for=\"(r, i) in [{ x: 92, y: 22, w: 266, h: 246 }, { x: 182, y: 60, w: 146, h: 170 }, { x: 260, y: 96, w: 46, h: 98 }]\">\n      <rect :x=\"r.x\" :y=\"r.y\" :width=\"r.w\" :height=\"r.h\" fill=\"#ffffff\" fill-opacity=\"0.6\" />\n      <rect :x=\"r.x\" :y=\"r.y\" :width=\"r.w\" :height=\"r.h\" fill=\"none\" stroke=\"var(--d-primary)\" :stroke-width=\"i === wall ? 13 : 5\" />\n    </template>\n    <template v-for=\"x in [[92, 182, 260][wall]]\">\n      <path :d=\"'M' + x + ' 122v46'\" stroke=\"#ffffff\" stroke-width=\"15\" />\n      <path :d=\"'M' + (x - 46) + ' 145h68'\" stroke=\"var(--d-secondary)\" stroke-width=\"9\" />\n      <path :d=\"'M' + (x + 15) + ' 128l19 17l-19 17z'\" fill=\"var(--d-secondary)\" />\n      <circle :cx=\"x - 46\" cy=\"145\" r=\"15\" fill=\"var(--d-secondary)\" stroke=\"#ffffff\" stroke-width=\"5\" />\n    </template>\n  </svg>\n</template>\n",
+    "number": "<svg class=\"pe-number\" viewBox=\"0 0 80 80\" width=\"30\" height=\"30\" role=\"img\" :aria-label=\"props.finding.ref\">\n  <circle cx=\"40\" cy=\"40\" r=\"40\" :fill=\"'var(--d-sev-' + props.finding.severity + ')'\" />\n  <text x=\"40\" y=\"54\" text-anchor=\"middle\" :fill=\"'var(--d-sev-' + props.finding.severity + '-on)'\" font-family=\"var(--d-font-heading)\" :font-size=\"props.finding.number > 99 ? 32 : 40\" font-weight=\"800\">{{ props.finding.number }}</text>\n</svg>\n",
+    "plan": "<!-- The plan. Doors on the way in stand on the left, where the way comes from. -->\n<template v-for=\"steps in [(props.path ? props.path.steps : []).map((x) => x.ref)]\">\n  <template v-for=\"placed in [[0, 1, 2].map((w) => props.findings.filter((f) => (f.cvss ? ['/PR:N', '/PR:L', '/PR:H'].findIndex((r) => f.cvss.vector.includes(r)) : -1) === w))]\">\n    <template v-for=\"ways in [placed.map((list, w) => list.filter((f) => steps.includes(f.ref)).slice(0, 3).map((f, i) => ({ ref: f.ref, wall: w, number: f.number, severity: f.severity, x: [[{x:420,y:980,turn:270},{x:420,y:840,turn:270},{x:420,y:700,turn:270}],[{x:930,y:740,turn:270},{x:930,y:880,turn:270},{x:930,y:1020,turn:270}],[{x:1440,y:880,turn:270},{x:1440,y:740,turn:270},{x:1440,y:1010,turn:270}]][w][i].x, y: [[{x:420,y:980,turn:270},{x:420,y:840,turn:270},{x:420,y:700,turn:270}],[{x:930,y:740,turn:270},{x:930,y:880,turn:270},{x:930,y:1020,turn:270}],[{x:1440,y:880,turn:270},{x:1440,y:740,turn:270},{x:1440,y:1010,turn:270}]][w][i].y, turn: 270 })))]\"><template v-for=\"way in [ways[0].concat(ways[1], ways[2])]\">\n      <template v-for=\"others in [placed.map((list, w) => list.filter((f) => !way.some((d) => d.ref === f.ref)).slice(0, [22,12,3][w]).map((f, i) => ({ ref: f.ref, wall: w, number: f.number, severity: f.severity, x: [[{x:940,y:140,turn:0},{x:1950,y:660,turn:90},{x:1130,y:1370,turn:180},{x:1510,y:140,turn:0},{x:1950,y:1020,turn:90},{x:1700,y:1370,turn:180},{x:560,y:140,turn:0},{x:1950,y:300,turn:90},{x:750,y:1370,turn:180},{x:1320,y:140,turn:0},{x:1950,y:840,turn:90},{x:1860,y:1370,turn:180},{x:1860,y:140,turn:0},{x:1950,y:1200,turn:90},{x:1320,y:1370,turn:180},{x:750,y:140,turn:0},{x:1950,y:480,turn:90},{x:560,y:1370,turn:180},{x:1700,y:140,turn:0},{x:1510,y:1370,turn:180},{x:1130,y:140,turn:0},{x:940,y:1370,turn:180}],[{x:1225,y:310,turn:0},{x:1810,y:750,turn:90},{x:1415,y:1240,turn:180},{x:1605,y:310,turn:0},{x:1810,y:1110,turn:90},{x:1035,y:1240,turn:180},{x:1035,y:310,turn:0},{x:1810,y:570,turn:90},{x:1605,y:1240,turn:180},{x:1415,y:310,turn:0},{x:1810,y:930,turn:90},{x:1225,y:1240,turn:180}],[{x:1525,y:480,turn:0},{x:1670,y:1015,turn:90},{x:1525,y:1090,turn:180}]][w][i].x, y: [[{x:940,y:140,turn:0},{x:1950,y:660,turn:90},{x:1130,y:1370,turn:180},{x:1510,y:140,turn:0},{x:1950,y:1020,turn:90},{x:1700,y:1370,turn:180},{x:560,y:140,turn:0},{x:1950,y:300,turn:90},{x:750,y:1370,turn:180},{x:1320,y:140,turn:0},{x:1950,y:840,turn:90},{x:1860,y:1370,turn:180},{x:1860,y:140,turn:0},{x:1950,y:1200,turn:90},{x:1320,y:1370,turn:180},{x:750,y:140,turn:0},{x:1950,y:480,turn:90},{x:560,y:1370,turn:180},{x:1700,y:140,turn:0},{x:1510,y:1370,turn:180},{x:1130,y:140,turn:0},{x:940,y:1370,turn:180}],[{x:1225,y:310,turn:0},{x:1810,y:750,turn:90},{x:1415,y:1240,turn:180},{x:1605,y:310,turn:0},{x:1810,y:1110,turn:90},{x:1035,y:1240,turn:180},{x:1035,y:310,turn:0},{x:1810,y:570,turn:90},{x:1605,y:1240,turn:180},{x:1415,y:310,turn:0},{x:1810,y:930,turn:90},{x:1225,y:1240,turn:180}],[{x:1525,y:480,turn:0},{x:1670,y:1015,turn:90},{x:1525,y:1090,turn:180}]][w][i].y, turn: [[{x:940,y:140,turn:0},{x:1950,y:660,turn:90},{x:1130,y:1370,turn:180},{x:1510,y:140,turn:0},{x:1950,y:1020,turn:90},{x:1700,y:1370,turn:180},{x:560,y:140,turn:0},{x:1950,y:300,turn:90},{x:750,y:1370,turn:180},{x:1320,y:140,turn:0},{x:1950,y:840,turn:90},{x:1860,y:1370,turn:180},{x:1860,y:140,turn:0},{x:1950,y:1200,turn:90},{x:1320,y:1370,turn:180},{x:750,y:140,turn:0},{x:1950,y:480,turn:90},{x:560,y:1370,turn:180},{x:1700,y:140,turn:0},{x:1510,y:1370,turn:180},{x:1130,y:140,turn:0},{x:940,y:1370,turn:180}],[{x:1225,y:310,turn:0},{x:1810,y:750,turn:90},{x:1415,y:1240,turn:180},{x:1605,y:310,turn:0},{x:1810,y:1110,turn:90},{x:1035,y:1240,turn:180},{x:1035,y:310,turn:0},{x:1810,y:570,turn:90},{x:1605,y:1240,turn:180},{x:1415,y:310,turn:0},{x:1810,y:930,turn:90},{x:1225,y:1240,turn:180}],[{x:1525,y:480,turn:0},{x:1670,y:1015,turn:90},{x:1525,y:1090,turn:180}]][w][i].turn })))]\"><template v-for=\"rest in [others[0].concat(others[1], others[2])]\">\n        <svg class=\"pe-plan\" viewBox=\"0 0 2100 1500\" width=\"400\" height=\"286\" role=\"img\" :aria-label=\"t('perimeter.plan')\">\n          <rect width=\"2100\" height=\"1500\" fill=\"var(--d-accent)\" />\n          <rect x=\"420\" y=\"140\" width=\"1530\" height=\"1230\" fill=\"#ffffff\" fill-opacity=\"0.55\" stroke=\"none\" />\n          <rect x=\"420\" y=\"140\" width=\"1530\" height=\"1230\" fill=\"none\" stroke=\"var(--d-primary)\" stroke-width=\"30\" />\n          <rect x=\"930\" y=\"310\" width=\"880\" height=\"930\" fill=\"#ffffff\" fill-opacity=\"0.6\" stroke=\"none\" />\n          <rect x=\"930\" y=\"310\" width=\"880\" height=\"930\" fill=\"none\" stroke=\"var(--d-primary)\" stroke-width=\"30\" />\n          <rect x=\"1440\" y=\"480\" width=\"230\" height=\"610\" fill=\"#ffffff\" fill-opacity=\"1\" stroke=\"none\" />\n          <rect x=\"1440\" y=\"480\" width=\"230\" height=\"610\" fill=\"none\" stroke=\"var(--d-primary)\" stroke-width=\"30\" />\n          <template v-for=\"rooms in [[t('perimeter.rooms.anybody'), t('perimeter.rooms.users'), t('perimeter.rooms.admins'), t('perimeter.rooms.nobody')]]\">\n            <text x=\"140\" y=\"305\" fill=\"var(--d-primary)\" font-family=\"var(--d-font-heading)\" font-size=\"53\" font-weight=\"800\" letter-spacing=\"-1\">{{ rooms[0] }}</text>\n            <text x=\"465\" y=\"305\" fill=\"var(--d-primary)\" font-family=\"var(--d-font-heading)\" font-size=\"53\" font-weight=\"800\" letter-spacing=\"-1\">{{ rooms[1] }}</text>\n            <text x=\"975\" y=\"475\" fill=\"var(--d-primary)\" font-family=\"var(--d-font-heading)\" font-size=\"53\" font-weight=\"800\" letter-spacing=\"-1\">{{ rooms[2] }}</text>\n            <text x=\"1474\" y=\"632\" fill=\"var(--d-primary)\" font-family=\"var(--d-font-heading)\" font-size=\"45\" font-weight=\"800\" letter-spacing=\"-1\">{{ rooms[3] }}</text>\n          </template>\n          <!-- Somebody who got further than the next wall in one go walks through that wall. -->\n          <template v-for=\"(d, i) in way\">\n            <path v-for=\"w in [0, 1, 2].filter((w) => w < d.wall && w > (i ? way[i - 1].wall : -1))\" :d=\"'M' + [420,930,1440][w] + ' ' + (d.y - 30) + 'v60'\" stroke=\"#ffffff\" stroke-width=\"32\" />\n          </template>\n          <g v-for=\"d in way.concat(rest)\" :transform=\"'translate(' + d.x + ' ' + d.y + ') rotate(' + d.turn + ')'\">\n            <path d=\"M-42 0H42\" stroke=\"#ffffff\" stroke-width=\"32\" />\n            <path d=\"M42 0A84 84 0 0 1 -42 84\" fill=\"none\" stroke=\"var(--d-primary)\" stroke-width=\"3\" />\n            <path d=\"M-42 -15V84\" stroke=\"var(--d-primary)\" stroke-width=\"9\" />\n          </g>\n          <template v-if=\"way.length\">\n            <template v-for=\"last in [way[way.length - 1]]\">\n              <template v-for=\"end in [{ x: [690, 1200, 1545][last.wall], y: last.y }]\">\n                <template v-for=\"d in ['M-20 ' + way[0].y + way.map((d, i) => i && way[i - 1].wall !== d.wall ? 'H' + (d.x - 250) + 'V' + d.y + 'H' + (d.x - 72) : i ? 'V' + d.y : 'H' + (d.x - 72)).join('') + 'H' + end.x]\">\n                  <path :d=\"d\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"27\" stroke-linejoin=\"round\" />\n                  <path :d=\"d\" fill=\"none\" stroke=\"var(--d-secondary)\" stroke-width=\"15\" stroke-linejoin=\"round\" />\n                </template>\n                <circle :cx=\"end.x\" :cy=\"end.y\" r=\"44\" fill=\"var(--d-secondary)\" stroke=\"#ffffff\" stroke-width=\"8\" />\n                <path :d=\"'M' + (end.x - 15) + ' ' + (end.y - 15) + 'l30 30m0 -30l-30 30'\" stroke=\"#ffffff\" stroke-width=\"10\" stroke-linecap=\"round\" />\n              </template>\n            </template>\n          </template>\n          <template v-for=\"d in way.concat(rest)\">\n            <template v-for=\"at in [{ x: d.x + (d.turn === 90 ? 72 : d.turn === 270 ? -72 : 0), y: d.y + (d.turn === 0 ? -72 : d.turn === 180 ? 72 : 0) }]\">\n              <circle :cx=\"at.x\" :cy=\"at.y\" r=\"36\" :fill=\"'var(--d-sev-' + d.severity + ')'\" stroke=\"#ffffff\" stroke-width=\"7\" />\n              <text :x=\"at.x\" :y=\"at.y + 13\" text-anchor=\"middle\" :fill=\"'var(--d-sev-' + d.severity + '-on)'\" font-family=\"var(--d-font-heading)\" :font-size=\"d.number > 99 ? 28 : 38\" font-weight=\"800\">{{ d.number }}</text>\n            </template>\n          </template>\n        </svg>\n        <p class=\"pe-plan-note\">\n          {{ t(\"perimeter.words\") }}\n          <template v-if=\"props.findings.length\">{{ \" \" }}{{ t(\"perimeter.doors\") }}</template>\n          <template v-if=\"way.length\">{{ \" \" }}{{ t(\"perimeter.way\") }}</template>\n          <template v-for=\"unrated in [props.findings.filter((f) => (f.cvss ? ['/PR:N', '/PR:L', '/PR:H'].findIndex((r) => f.cvss.vector.includes(r)) : -1) < 0)]\">\n            <template v-if=\"unrated.length\">{{ \" \" }}{{ unrated.length === 1 ? t(\"perimeter.oneUnrated\", { ref: unrated[0].ref }) : t(\"perimeter.unrated\", { count: unrated.length }) }}</template>\n            <template v-for=\"more in [props.findings.length - unrated.length - way.length - rest.length]\"><template v-if=\"more\">{{ \" \" }}{{ t(\"perimeter.more\", { count: more }) }}</template></template>\n          </template>\n        </p>\n      </template></template>\n    </template></template>\n  </template>\n</template>\n",
+    "statement": "<!-- Can be taken out of the report and shown to others: it says what was tested, not what was found where. -->\n<div class=\"pe-statement-page\">\n  <strong class=\"pe-statement-from\"><img v-if=\"tokens.identity.logo\" :src=\"tokens.identity.logo\" alt=\"\" class=\"pe-logo\" /><template v-else>{{ tokens.identity.companyName }}</template></strong>\n  <h1>{{ s.statementTitle || t('perimeter.statement.title') }}</h1>\n  <template v-for=\"customer in [doc.customer || report.engagement.customer]\">\n    <p class=\"pe-statement-what\"><template v-for=\"(part, i) in t('perimeter.statement.tested' + (customer ? 'For' : '') + (report.engagement.startDate && report.engagement.endDate ? 'When' : ''), {\n      who: tokens.identity.companyName || t('perimeter.statement.we'),\n      what: report.systems.length ? report.systems.slice(0, 3).map((x) => x.name).join(', ') : doc.title,\n      customer: customer || '',\n      from: formatDate(report.engagement.startDate),\n      to: formatDate(report.engagement.endDate),\n    }).split('<strong>')\"><template v-if=\"i\"><strong>{{ part.split(\"</strong>\")[0] }}</strong>{{ part.split(\"</strong>\")[1] }}</template><template v-else>{{ part }}</template></template></p>\n  </template>\n  <table v-if=\"findings.length\">\n    <thead><tr><th>{{ t(\"severity\") }}</th><th>{{ t('perimeter.statement.found') }}</th><th v-if=\"findings.some((f) => (f.status === 'resolved' || (f.retest && f.retest.result === 'passed')))\">{{ t('perimeter.statement.fixed') }}</th></tr></thead>\n    <tbody>\n      <tr v-for=\"level in ['critical', 'high', 'medium', 'low', 'info']\">\n        <td>{{ t(level) }}</td>\n        <td>{{ count(findings, (f) => f.severity === level) }}</td>\n        <td v-if=\"findings.some((f) => (f.status === 'resolved' || (f.retest && f.retest.result === 'passed')))\">{{ count(findings, (f) => f.severity === level && (f.status === 'resolved' || (f.retest && f.retest.result === 'passed'))) }}</td>\n      </tr>\n    </tbody>\n  </table>\n  <p v-else>{{ t(\"perimeter.statement.nothing\") }}</p>\n  <p class=\"pe-statement-limits\">{{ s.statementText || t('perimeter.statement.limits') }}</p>\n  <div class=\"pe-sign\">\n    <div class=\"pe-sign-line\">\n      <strong>{{ report.engagement.lead || doc.author }}</strong>\n      <span>{{ tokens.identity.companyName }}</span>\n      <a v-if=\"s.statementEmail\" :href=\"'mailto:' + s.statementEmail\">{{ s.statementEmail }}</a>\n    </div>\n    <dl>\n      <div v-if=\"doc.date\"><dt>{{ t(\"date\") }}</dt><dd>{{ formatDate(doc.date) }}</dd></div>\n      <div v-if=\"doc.reference\"><dt>{{ t(\"reference\") }}</dt><dd>{{ doc.reference }}</dd></div>\n      <div v-if=\"doc.version\"><dt>{{ t(\"version\") }}</dt><dd>{{ doc.version }}</dd></div>\n    </dl>\n  </div>\n</div>\n",
+    "who": "<!-- Who can use a finding, from its CVSS vector. -->\n<template v-for=\"wall in [['/PR:N', '/PR:L', '/PR:H'].findIndex((r) => props.vector.includes(r))]\">\n  <template v-if=\"wall >= 0\">\n    <template v-for=\"where in [['/AV:N', '/AV:A', '/AV:L', '/AV:P'].findIndex((r) => props.vector.includes(r))]\">{{ where < 0 ? \"\" : t(\"perimeter.can.\" + [\"network\", \"adjacent\", \"local\", \"physical\"][where] + \".\" + [\"anybody\", \"users\", \"admins\"][wall]) }}</template>\n    <template v-for=\"victim in [['/UI:R', '/UI:P', '/UI:A'].some((v) => props.vector.includes(v))]\">\n      <template v-for=\"luck in [['/AC:H', '/AT:P'].some((v) => props.vector.includes(v))]\">\n        <template v-if=\"victim && luck\">{{ \" \" }}{{ t(\"perimeter.takesBoth\") }}</template>\n        <template v-else-if=\"victim\">{{ \" \" }}{{ t(\"perimeter.takesVictim\") }}</template>\n        <template v-else-if=\"luck\">{{ \" \" }}{{ t(\"perimeter.takesLuck\") }}</template>\n      </template>\n    </template>\n  </template>\n</template>\n"
+   }
+  },
+  "colors": {
+   "accent": "#ffd21c",
+   "border": "#d9d5c8",
+   "heading": "#16140f",
+   "link": "#2a35d8",
+   "muted": "#68645a",
+   "palette": [
+    "#16140f",
+    "#ffd21c",
+    "#2a35d8",
+    "#d9361a",
+    "#8b867a",
+    "#f0922b"
+   ],
+   "primary": "#16140f",
+   "secondary": "#2a35d8",
+   "surface": "#f6f4ec",
+   "text": "#2b2922"
+  },
+  "components": {
+   "calloutStyle": "tinted",
+   "radius": 0
+  },
+  "fonts": {
+   "body": "Schibsted Grotesk",
+   "heading": "Schibsted Grotesk"
+  },
+  "identity": {
+   "companyName": "Fjellvakt Security"
+  },
+  "page": {
+   "h1NewPage": false,
+   "margins": {
+    "bottom": 26,
+    "left": 20,
+    "right": 20,
+    "top": 26
+   }
+  },
+  "severity": {
+   "critical": "#7d0d1c",
+   "high": "#d9361a",
+   "info": "#c2c8ca",
+   "low": "#4c7d90",
+   "medium": "#f0922b",
+   "style": "solid"
+  },
+  "tables": {
+   "borderColor": "#d9d5c8",
+   "headerBackground": "#f6f4ec",
+   "stripe": "#faf9f4",
+   "style": "minimal"
+  },
+  "typography": {
+   "baseSize": 10,
+   "h1": {
+    "letterSpacing": -0.035,
+    "size": 28,
+    "spaceAfter": 12,
+    "spaceBefore": 36,
+    "weight": 900
+   },
+   "h2": {
+    "size": 16,
+    "spaceAfter": 7,
+    "spaceBefore": 22,
+    "weight": 800
+   },
+   "h3": {
+    "size": 12,
+    "weight": 750
+   },
+   "lineHeight": 1.5
+  }
+ },
+ "components": [],
+ "assets": []
+}
