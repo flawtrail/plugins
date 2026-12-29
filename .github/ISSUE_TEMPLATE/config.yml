@@ -1,8 +1,6 @@
 blank_issues_enabled: false
+# GitHub adds the line for vulnerabilities itself.
 contact_links:
-  - name: A security vulnerability
-    url: https://github.com/flawtrail/flawtrail/security/advisories/new
-    about: Please report it in private, with those of Flawtrail itself. Only the maintainers see it.
   - name: Share a plugin or a report theme
     url: https://github.com/flawtrail/plugins#readme
     about: That takes a pull request and no issue. The README says what goes in it.
