@@ -54,19 +54,17 @@ only [an example](examples) to start your own from.
 | [Monogram](https://github.com/flawtrail/flawtrail/tree/main/themes/monogram) | For any brand: your initial, as large as the page and cut off by it |
 | [Mosaic](https://github.com/flawtrail/flawtrail/tree/main/themes/mosaic) | For any brand: your name in squares, and after it a dot for each finding |
 
-The last six need Flawtrail 0.1.0-beta.12. An older one lists them too, but can't open their files.
-
 ## How Flawtrail reads this list
 
-From version 0.1.0-beta.11, Flawtrail reads the list every six hours. It tells administrators
+Flawtrail reads the list every six hours. It tells administrators
 when a plugin they have has a newer version, and changes nothing until one of them allows it.
-From 0.1.0-beta.12 the same goes for the report themes that come with it: a new version goes into a
+The same goes for the report themes that come with it: a new version goes into a
 draft, with the pages before and after beside each other, and no report changes until you publish that.
 It sends nothing about the installation. Turn it off under **Settings → Plugins → Sources**, or
 for good with `PLUGIN_CATALOG_URL=off`. [More about that](https://github.com/flawtrail/flawtrail/blob/main/docs/PLUGINS.md#the-signed-list).
 
-An older Flawtrail reads it with these two settings, and so does one that reads a copy of this
-repository from another address:
+To read a copy of this repository from another address, set that address in the first of these,
+and the key that signed it in the second:
 
 ```sh
 PLUGIN_CATALOG_URL=https://raw.githubusercontent.com/flawtrail/plugins/main/catalog.json

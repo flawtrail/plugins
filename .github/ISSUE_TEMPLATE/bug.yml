@@ -21,7 +21,7 @@ body:
     attributes:
       label: Version of Flawtrail
       description: Under your name in the sidebar, choose *About Flawtrail*.
-      placeholder: 0.1.0-beta.19
+      placeholder: 0.1.0
     validations:
       required: true
   - type: textarea
